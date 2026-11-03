@@ -650,14 +650,14 @@ Le wiki peut dire 10 000 €, le rapport, lui, ne peut pas mentir
   <div class="ia-icon"><ph-code-duotone /></div>
   <div class="ia-label">Glue code</div>
   <div class="ia-detail">Les step definitions qui relient le Gherkin au code</div>
-  <div class="ia-who">IA</div>
+  <div class="ia-who">IA + Humain</div>
 </div>
 <div v-click class="ia-card">
   <div class="ia-step">4. Analyser</div>
   <div class="ia-icon"><ph-chart-bar-duotone /></div>
   <div class="ia-label">Analyse des rapports</div>
   <div class="ia-detail">Résumer les échecs et pointer la règle cassée</div>
-  <div class="ia-who">IA</div>
+  <div class="ia-who">IA + Humain</div>
 </div>
 </div>
 
