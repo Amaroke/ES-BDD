@@ -262,40 +262,28 @@ Feature: Validation des virements par un conseiller
 ```
 
 <div class="gk-legend">
-  <div><code>Feature</code> la fonctionnalité</div>
-  <div><code>Scenario</code> un exemple concret</div>
-  <div><code>Given</code> le contexte</div>
-  <div><code>When</code> l'action</div>
-  <div><code>Then</code> le résultat attendu</div>
-  <div><code>And</code> <code>But</code> enchaîner sans répéter</div>
+  <div :class="{ 'gk-on': $clicks === 1 }"><code>Feature</code> la fonctionnalité</div>
+  <div :class="{ 'gk-on': $clicks === 2 }"><code>Scenario</code> un exemple concret</div>
+  <div :class="{ 'gk-on': $clicks === 3 }"><code>Given</code> le contexte</div>
+  <div :class="{ 'gk-on': $clicks === 4 }"><code>When</code> l'action</div>
+  <div :class="{ 'gk-on': $clicks === 5 }"><code>Then</code> le résultat attendu</div>
+  <div :class="{ 'gk-on': $clicks === 3 || $clicks === 6 }"><code>And</code> <code>But</code> enchaîner sans répéter</div>
 </div>
 
 </div>
-
-<style>
-.gk-legend {
-  @apply flex flex-col gap-3 text-base;
-}
-.gk-legend code {
-  @apply font-bold mr-2;
-  color: #e54600;
-}
-</style>
 
 ---
 
-# Gherkin : Background, Outline, tags
+# Gherkin : Background, Outline
 
 <div class="grid grid-cols-[3fr_2fr] gap-8 mt-2 items-center">
 
-```gherkin {all|4-5|8-11|9-11|13-17|1,7|all}
-@virement
+```gherkin {all|3-4|6-9|7-9|11-15|all}
 Feature: Validation des virements par un conseiller
 
   Background:
     Given le seuil sans validation est de 10 000 €
 
-  @cumul
   Scenario Outline: Cumul de la journée
     Given un client a déjà viré <cumul> aujourd'hui
     When il émet un nouveau virement de <montant>
@@ -309,11 +297,10 @@ Feature: Validation des virements par un conseiller
 ```
 
 <div class="gk-legend">
-  <div><code>Background</code> le contexte commun à tous les scénarios</div>
-  <div><code>Scenario Outline</code> un modèle de scénario</div>
-  <div><code>&lt;cumul&gt;</code> un paramètre du modèle</div>
-  <div><code>Examples</code> une ligne, un scénario exécuté</div>
-  <div><code>@tag</code> classer et filtrer les scénarios</div>
+  <div :class="{ 'gk-on': $clicks === 1 }"><code>Background</code> le contexte commun à tous les scénarios</div>
+  <div :class="{ 'gk-on': $clicks === 2 }"><code>Scenario Outline</code> un modèle de scénario</div>
+  <div :class="{ 'gk-on': $clicks === 3 }"><code>&lt;cumul&gt;</code> un paramètre du modèle</div>
+  <div :class="{ 'gk-on': $clicks === 4 }"><code>Examples</code> une ligne, un scénario exécuté</div>
 </div>
 
 </div>

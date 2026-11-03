@@ -82,17 +82,15 @@ But fonctionne comme And, il précise un résultat qui pourrait surprendre. Le p
 
 Ce scénario, le métier peut le lire et le contester. C'est exactement l'exemple qui manquait dans notre histoire, et on verra avec Cucumber qu'il est aussi exécutable.
 
-## Gherkin : Background, Outline, tags
+## Gherkin : Background, Outline
 
-Avec les mots-clés de base on écrit déjà des scénarios. Mais dès qu'on en a plusieurs sur la même règle, on se répète. Gherkin propose trois outils pour ça.
+Avec les mots-clés de base on écrit déjà des scénarios. Mais dès qu'on en a plusieurs sur la même règle, on se répète. Gherkin propose deux outils pour ça.
 
 Background, c'est le contexte commun à tous les scénarios de la feature. Le seuil de 10 000 € est vrai pour tous nos exemples, on l'écrit une seule fois. Il est rejoué avant chaque scénario.
 
 Scenario Outline, c'est un modèle de scénario. Les phrases ne changent pas, seules les valeurs changent. Les valeurs variables sont écrites entre chevrons, cumul, montant, statut.
 
 Examples, c'est le tableau qui alimente le modèle. Chaque ligne devient un scénario à part entière. Ici on retrouve les cas que le trio aurait dû poser sur la table. Un seul virement de 9 000 €, il passe. 9 000 € puis 1 000 €, on atteint pile 10 000 €, il passe aussi puisque la règle dit plus de 10 000 €. 9 000 € puis 9 000 €, il attend un conseiller. Le tableau se lit comme une table de décision, le métier peut ajouter une ligne sans toucher au reste.
-
-Les tags, c'est le @ devant une feature ou un scénario. Ils servent à classer et à filtrer. On peut lancer uniquement les scénarios @cumul, ou exclure ceux marqués @wip. Un tag posé sur la feature s'applique à tous ses scénarios.
 
 Attention quand même, un Background trop long ou un tableau de cinquante lignes rendent le scénario illisible. Si le Background dépasse quelques lignes, c'est souvent qu'il cache des détails qui n'intéressent pas le lecteur.
 

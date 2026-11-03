@@ -10,7 +10,7 @@ La présentation se déroule en deux parties.
 
 - le problème que résout le BDD et le trio métier, dev, test/QA
 - le BDD comme méthode de collaboration, à décider dès le début du projet
-- Gherkin : mots-clés, Background, Scenario Outline, tags et bonnes pratiques
+- Gherkin : mots-clés, Background, Scenario Outline et bonnes pratiques
 - Cucumber : step definitions, Cucumber Expressions, rapports et documentation vivante
 - la place de l'IA dans le cycle BDD
 
@@ -56,7 +56,7 @@ npm run export
 | `slides.md` | Contenu des slides |
 | `script.md` | Discours de l'orateur, une section par slide |
 | `global-top.vue` | Logo affiché sur chaque slide |
-| `style.css` | Style global des titres |
+| `style.css` | Style global des titres et des légendes Gherkin |
 | `public/` | Images et vidéos servies par le site |
 | `.gitlab-ci.yml` | Déploiement sur GitLab Pages |
 
