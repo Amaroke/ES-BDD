@@ -6,14 +6,16 @@ Présentation sur le Behaviour-Driven Development, réalisée avec [Slidev](http
 
 La présentation se déroule en deux parties.
 
-**Théorie**
+### Théorie
+
 - le problème que résout le BDD et le trio métier, dev, test/QA
 - le BDD comme méthode de collaboration, à décider dès le début du projet
 - Gherkin : mots-clés, Background, Scenario Outline, tags et bonnes pratiques
 - Cucumber : step definitions, Cucumber Expressions, rapports et documentation vivante
 - la place de l'IA dans le cycle BDD
 
-**Démo Java**
+### Démo Java
+
 - projet Maven avec Cucumber et JUnit 5 sur un domaine de virement bancaire
 - des skills d'agent IA pour rédiger le Gherkin, le relire, générer les step definitions et produire le rapport
 - présentée en séquences enregistrées
@@ -25,7 +27,7 @@ La présentation se déroule en deux parties.
 
 ## Lancer la présentation
 
-```
+```bash
 npm install
 npm run dev
 ```
@@ -34,7 +36,7 @@ La présentation s'ouvre sur `http://localhost:3030`.
 
 ## Construire le site
 
-```
+```bash
 npm run build
 ```
 
@@ -42,7 +44,7 @@ Le site statique est généré dans `dist/`.
 
 ## Exporter en PDF
 
-```
+```bash
 npm install -D playwright-chromium
 npm run export
 ```
