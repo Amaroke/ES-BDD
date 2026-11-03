@@ -1,48 +1,44 @@
 # Script
 
-Discours de l'orateur, une section par slide, dans l'ordre du deck.
+## Page de garde
 
-## Parler le même langage, du besoin au code
+Pour ceux qui me connaisse pas Hugo Mathieu Steinbach, analyste développeur à la BIL aujourd'hui je vous fais une présentation sur le BDD, le Behavior Driven Development. Dans le cadre de l'Explore & Share.
 
-## Vous avez sûrement déjà vécu ça
+## Une règle limpide
 
-Je vais vous raconter une histoire. Elle s'est passée à la Banque, mais je suis sûr que vous en avez déjà vécu une version chez vous.
+À la Banque, une demande arrive de la conformité : « tout virement de plus de 10 000 € doit être validé par un conseiller ». Difficile de faire plus clair.
 
-Un jour, le métier remonte un besoin simple : « le client doit pouvoir annuler un virement ». La phrase est claire, tout le monde est d'accord, le ticket part en développement.
+Le dev implémente : si le montant dépasse 10 000 €, le virement part en validation. Les tests unitaires couvrent 9 999 €, 10 000 € et 10 001 €. La recette valide. On livre.
 
-Le dev fait exactement ce qui est écrit. Il ajoute un bouton « Annuler » sur l'écran de détail de chaque virement. Les tests passent, la recette valide l'écran, on livre.
+Six mois plus tard, un audit remonte un cas : un client a envoyé trois virements de 9 000 € au même bénéficiaire, dans la même journée. 27 000 € sont partis sans qu'aucun conseiller ne les voie.
 
-Quelques jours après la mise en production, les premiers appels arrivent au service client. Des clients ont cliqué sur « Annuler », l'application leur a affiché « Virement annulé », et pourtant l'argent est bien arrivé chez le bénéficiaire. Un virement immédiat, une fois émis, ne se rappelle pas.
+Pour la conformité, la règle portait évidemment sur le cumul, c'est tout l'intérêt d'un contrôle anti-fraude. Pour le dev, la phrase parlait d'un virement. Les deux lectures sont défendables. Personne n'a mal travaillé.
 
-En réalité, le métier pensait uniquement aux virements programmés, ceux qui n'ont pas encore été exécutés. Pour lui, c'était évident. Pour le dev, rien dans la phrase ne le disait. Et personne n'a pensé à poser la question avec un exemple concret.
-
-Résultat : un correctif en urgence, le bouton masqué en production, deux sprints pour refaire la fonctionnalité correctement, et des clients mécontents.
-
-Personne n'avait tort. Chacun a fait son travail sérieusement. Simplement, personne ne parlait du même virement. C'est exactement ce problème que le BDD cherche à résoudre.
+Ce qui a manqué, c'est une seule question posée au bon moment, avec un exemple : « et trois virements de 9 000 € dans la journée, on fait quoi ? ». Cinq minutes de discussion avant le développement, contre un incident d'audit après.
 
 ## Le problème que résout le BDD
 
-Sur un projet, on retrouve souvent les trois mêmes symptômes.
+Cette histoire n'est pas un accident isolé. Elle combine trois problèmes qu'on retrouve sur la plupart des projets.
 
-Premier symptôme, des specs floues. Le métier écrit « le virement est plafonné ». Le dev lit la phrase et doit deviner : plafonné à combien, par jour ou par opération, pour tous les comptes ou seulement certains ? Chacun comble les trous avec sa propre interprétation.
+Les specs floues. Une phrase en langage naturel paraît précise à celui qui l'écrit, parce qu'il la lit avec son contexte. Le lecteur, lui, la complète avec le sien.
 
-Deuxième symptôme, des tests que le métier ne peut pas lire. Le dev a bien testé le plafond, mais son test ressemble à `assertEquals(100000L, transfer.getLimit())`. Personne côté métier ne peut confirmer que c'est la bonne règle, ni même que c'est la règle qui est testée.
+Les tests illisibles par le métier. Le dev avait des tests, mais ils ressemblaient à `assertEquals(3, result.getStatus())`. La conformité n'aurait jamais pu les relire et dire « il manque le cumul ».
 
-Troisième symptôme, une documentation obsolète. Le wiki indique un plafond de 1 000 €, le code applique 1 500 € depuis une évolution l'an dernier. La documentation a été écrite une fois puis oubliée.
+La documentation obsolète. Même quand la règle est écrite quelque part, le wiki dérive. Il annonce 10 000 €, le seuil a été relevé à 15 000 € depuis, et seul le code fait foi.
 
-Ces trois problèmes ont la même racine : le métier, le dev et le test ne partagent pas une description commune du comportement attendu.
+Le point commun : il n'existe pas de description du comportement attendu que le métier, le dev et le test partagent et peuvent tous vérifier.
 
 ## Le trio
 
-Le BDD répond à ce problème en réunissant trois rôles autour de chaque comportement : c'est le trio.
+Le BDD part de ce constat et réunit trois rôles avant d'écrire du code.
 
-Le métier apporte le besoin et les règles. Il sait pourquoi le plafond existe et quelle valeur il doit avoir.
+Le métier explique pourquoi la règle existe. Ici, lutter contre la fraude, ce qui rend le cumul évident pour lui.
 
-Le dev apporte la faisabilité et les choix techniques. Il voit ce qui est simple, ce qui est coûteux, et les contraintes du système existant.
+Le dev demande comment la mettre en œuvre et à quel coût. Calculer un cumul journalier n'a pas le même impact qu'un simple test sur un montant.
 
-Le test ou la QA apporte les cas limites et les exemples. C'est lui qui demande : et si le virement fait 1 000,01 € ? et si deux virements partent dans la même journée ?
+Le test ou la QA cherche les cas qui cassent : « et si… ? ». C'est exactement la question qui manquait dans l'histoire.
 
-Ensemble, ils définissent le comportement avant de le coder. Pas chacun dans son coin, pas l'un après l'autre, mais autour de la même table et sur les mêmes exemples.
+Ces trois regards ne se croisent pas sur un document, mais sur des exemples concrets. Un exemple, on peut le discuter, le contester, et plus tard l'exécuter.
 
 ## Le BDD
 

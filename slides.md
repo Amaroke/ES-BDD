@@ -39,34 +39,22 @@ class: text-left
 
 ---
 
-# Vous avez sûrement déjà vécu ça
+# Une règle limpide
 
-<div class="grid grid-cols-3 gap-6 mt-10">
-<div v-click class="p-5 rounded-lg bg-blue-50">
-
-**Le métier demande**
-
-« Le client doit pouvoir annuler un virement »
-
-</div>
-<div v-click class="p-5 rounded-lg bg-blue-50">
-
-**Le dev comprend**
-
-Un bouton « Annuler » sur tous les virements
-
-</div>
-<div v-click class="p-5 rounded-lg bg-red-50">
-
-**En production**
-
-Le virement « annulé » est déjà parti
-
-</div>
+<div class="text-2xl italic mt-8 mb-10">
+« Tout virement de plus de 10 000 € doit être validé par un conseiller. »
 </div>
 
-<div v-click class="mt-12 text-center text-xl">
-Personne n'avait tort. Personne ne parlait du même virement.
+<v-clicks>
+
+- **Implémenté** : si montant > 10 000 €, alors validation
+- **Testé, recetté, livré** : tout est vert
+- **Six mois plus tard** : trois virements de 9 000 € le même jour, aucune validation
+
+</v-clicks>
+
+<div v-click class="mt-10 text-center text-xl">
+Le métier parlait d'un cumul. Le code, d'un virement.
 </div>
 
 ---
@@ -75,11 +63,15 @@ Personne n'avait tort. Personne ne parlait du même virement.
 
 <v-clicks>
 
-- **Specs floues** : « le virement est plafonné », à combien ? par jour ? par opération ?
-- **Tests illisibles par le métier** : `assertEquals(100000L, transfer.getLimit())`
-- **Documentation obsolète** : le wiki dit 1 000 €, le code applique 1 500 €
+- **Specs floues** : chacun complète la phrase avec sa propre évidence
+- **Tests illisibles par le métier** : `assertEquals(3, result.getStatus())`
+- **Documentation obsolète** : le wiki dit 10 000 €, le code applique 15 000 €
 
 </v-clicks>
+
+<div v-click class="mt-12 text-center text-xl">
+Pas de description partagée du comportement attendu
+</div>
 
 ---
 
@@ -90,27 +82,27 @@ Personne n'avait tort. Personne ne parlait du même virement.
 
 ### Métier
 
-Le besoin et les règles
+Pourquoi cette règle ?
 
 </div>
 <div v-click>
 
 ### Dev
 
-La faisabilité et les choix techniques
+Comment, et à quel coût ?
 
 </div>
 <div v-click>
 
 ### Test / QA
 
-Les cas limites et les exemples
+Et si… ?
 
 </div>
 </div>
 
 <div v-click class="mt-12 text-center text-xl">
-Ensemble, ils définissent un comportement avant de le coder
+Avant le code, autour d'exemples concrets
 </div>
 
 ---
