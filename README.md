@@ -55,7 +55,7 @@ npm run export
 | --- | --- |
 | `slides.md` | Contenu des slides |
 | `script.md` | Discours de l'orateur, une section par slide |
-| `global-bottom.vue` | Logo affiché sur chaque slide |
+| `global-top.vue` | Logo affiché sur chaque slide |
 | `public/` | Images et vidéos servies par le site |
 | `.github/workflows/deploy.yml` | Déploiement sur GitHub Pages |
 
