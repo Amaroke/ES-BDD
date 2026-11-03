@@ -17,9 +17,45 @@ layout: cover
 
 # Le problème que résout le BDD
 
+<v-clicks>
+
+- **Specs floues** : « le virement est plafonné », à combien ? par jour ? par opération ?
+- **Tests illisibles par le métier** : `assertEquals(100000L, transfer.getLimit())`
+- **Documentation obsolète** : le wiki dit 1 000 €, le code applique 1 500 €
+
+</v-clicks>
+
 ---
 
 # Le trio
+
+<div class="grid grid-cols-3 gap-8 mt-12">
+<div v-click>
+
+### Métier
+
+Le besoin et les règles
+
+</div>
+<div v-click>
+
+### Dev
+
+La faisabilité et les choix techniques
+
+</div>
+<div v-click>
+
+### Test / QA
+
+Les cas limites et les exemples
+
+</div>
+</div>
+
+<div v-click class="mt-12 text-center text-xl">
+Ensemble, ils définissent un comportement avant de le coder
+</div>
 
 ---
 
