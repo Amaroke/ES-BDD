@@ -1,5 +1,7 @@
 # Script
 
+À REVOIR UNE FOIS TOUT PRÉPARÉ AVEC LES ENTRAÎNEMENTS.
+
 ## Page de garde
 
 Pour ceux qui me connaisse pas, Hugo, analyste développeur à la BIL aujourd'hui je vous fais une présentation sur le BDD, le Behavior Driven Development. Dans le cadre de l'Explore & Share.
@@ -64,7 +66,7 @@ Cucumber, Gherkin, l'IA, tout ce qu'on va voir ensuite, ce sont des outils. Sans
 
 ## Gherkin
 
-Pour écrire ces exemples, le BDD s'appuie sur un langage, Gherkin. Ce n'est pas un langage de programmation, c'est du texte structuré par quelques mots-clés. Les mots-clés sont en anglais, les phrases sont en français, dans la langue du métier.
+Pour écrire ces exemples, le BDD s'appuie sur un langage, Gherkin. Ce n'est pas un langage de programmation, c'est du texte structuré par quelques mots-clés. Les mots-clés sont en anglais, les phrases sont dans la langue du métier, ici en français.
 
 Feature, c'est la fonctionnalité qu'on décrit. Ici, la validation des virements par un conseiller.
 
