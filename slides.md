@@ -286,6 +286,38 @@ Feature: Validation des virements par un conseiller
 
 # Gherkin : Background, Outline, tags
 
+<div class="grid grid-cols-[3fr_2fr] gap-8 mt-2 items-center">
+
+```gherkin {all|4-5|8-11|9-11|13-17|1,7|all}
+@virement
+Feature: Validation des virements par un conseiller
+
+  Background:
+    Given le seuil sans validation est de 10 000 €
+
+  @cumul
+  Scenario Outline: Cumul de la journée
+    Given un client a déjà viré <cumul> aujourd'hui
+    When il émet un nouveau virement de <montant>
+    Then le virement est <statut>
+
+    Examples:
+      | cumul   | montant | statut                   |
+      | 0 €     | 9 000 € | exécuté                  |
+      | 9 000 € | 1 000 € | exécuté                  |
+      | 9 000 € | 9 000 € | en attente de validation |
+```
+
+<div class="gk-legend">
+  <div><code>Background</code> le contexte commun à tous les scénarios</div>
+  <div><code>Scenario Outline</code> un modèle de scénario</div>
+  <div><code>&lt;cumul&gt;</code> un paramètre du modèle</div>
+  <div><code>Examples</code> une ligne, un scénario exécuté</div>
+  <div><code>@tag</code> classer et filtrer les scénarios</div>
+</div>
+
+</div>
+
 ---
 
 # Gherkin : bonnes pratiques
