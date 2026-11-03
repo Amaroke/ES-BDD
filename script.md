@@ -30,8 +30,6 @@ La documentation obsolète. Même quand la règle est écrite quelque part, le w
 
 Le point commun, il n'existe pas de description du comportement attendu que le métier, le dev et le test partagent et peuvent tous vérifier.
 
-Et le coût de ce manque est très déséquilibré. Avant le développement, lever l'ambiguïté prend cinq minutes de discussion. Après la mise en production, c'est un incident, un correctif en urgence et parfois un audit.
-
 ## Le trio
 
 Le BDD part de ce constat et réunit trois rôles avant d'écrire du code.
