@@ -46,13 +46,21 @@ Ces trois perspectives se croisent sur des exemples concrets. Dans notre histoir
 
 Le BDD n'est pas né de nulle part, c'est une évolution du TDD. Avec le TDD, on écrit le test avant le code. C'est une très bonne pratique, mais le test parle uniquement pour le développeur comme on a vu dans l'exemple même avec du TDD et des tests solides, on ne vérifie pas que le système se comporte comme on l'attend. Il vérifie que le code fait ce que le dev a compris, pas forcément ce que le métier voulait.
 
-Le BDD déplace la question. On ne se demande plus "est-ce que mon code fonctionne ?" mais "est-ce que le système se comporte comme on l'attend ?"". On part du comportement attendu, décrit avec des exemples concrets, et l'implémentation vient après.
+Le BDD déplace la question. On ne se demande plus "est-ce que mon code fonctionne ?" mais "est-ce que le système se comporte comme on l'attend ?". On part du comportement attendu, décrit avec des exemples concrets, et l'implémentation vient après.
 
 Ces exemples sont écrits dans la langue du métier. "Trois virements de 9 000 € le même jour déclenchent une validation", tout le monde peut le lire, le contester et le valider, y compris la conformité.
 
 Et surtout, le BDD est une méthode de collaboration avant d'être une technique de test. Le trio se réunit, discute la règle, s'accorde sur les exemples, et seulement ensuite on écrit le code. Les tests automatisés ne sont qu'une conséquence de cette conversation.
 
-## Une stratégie, pas un outil (partie théorique)
+## Une stratégie, pas un outil
+
+Un point avant de passer aux outils. Le BDD ne s'installe pas comme une librairie. C'est une stratégie d'équipe, et elle se décide au début du projet.
+
+Décidé dès le début, le trio se réunit à chaque nouvelle règle, les scénarios sont écrits avant le code et évoluent avec lui. Quand le seuil passe de 10 000 € à 15 000 €, on modifie d'abord le scénario, puis le code. Les scénarios restent vrais et protègent le comportement.
+
+Ajouté en cours de route, ça se passe autrement. On écrit les scénarios après le code, pour cocher une case. Au premier rush, plus personne ne les met à jour, ils échouent ou sont désactivés, et on finit avec des tests de décoration non maintenus. Ils donnent l'illusion d'une spec partagée sans en avoir la valeur. C'est un peu ce qui est arrivé là ou je travaille sur le papier super idée puis les équipes QA n'ont pas été impliquées, et on a fini avec des scénarios écris par les devs, pour les devs, et qui ne reflétaient pas le comportement attendu. Et c'est exactement ce qu'on veut éviter avec le BDD.
+
+Cucumber, Gherkin, l'IA, tout ce qu'on va voir ensuite, ce sont des outils. Sans l'engagement du trio du début à la fin, ils ne servent à rien.
 
 ## Gherkin
 

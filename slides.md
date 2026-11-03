@@ -190,6 +190,60 @@ Pas de description partagée du comportement attendu
 
 # Une stratégie, pas un outil
 
+<div class="grid grid-cols-2 gap-8 mt-8">
+<div v-click class="strat-card">
+  <div class="strat-icon"><ph-flag-checkered-duotone /></div>
+  <div class="strat-label">Décidé dès le début</div>
+  <div class="strat-detail">Tenu jusqu'au bout, à chaque règle et chaque évolution</div>
+  <div class="strat-result">Des scénarios qui protègent</div>
+</div>
+<div v-click class="strat-card strat-card-accent">
+  <div class="strat-icon strat-icon-accent"><ph-warning-duotone /></div>
+  <div class="strat-label">Ajouté en cours de route</div>
+  <div class="strat-detail">Écrit après le code, oublié au premier rush</div>
+  <div class="strat-result strat-result-accent">Des tests de décoration non maintenus</div>
+</div>
+</div>
+
+<div v-click class="mt-12 text-center text-xl">
+Cucumber et la suite de la présentation sont des outils, le BDD est un engagement d'équipe, s'il n'est pas respecté les outils ne servent à rien.
+</div>
+
+<style>
+.strat-card {
+  @apply p-6 rounded-xl bg-white shadow-md border-t-4 text-center;
+  border-top-color: #002536;
+}
+.strat-card-accent {
+  border-top-color: #e54600;
+}
+.strat-icon {
+  @apply mx-auto mb-3 w-14 h-14 rounded-full flex items-center justify-center text-3xl;
+  background: #e6eef2;
+  color: #002536;
+}
+.strat-icon-accent {
+  background: #fde8dd;
+  color: #e54600;
+}
+.strat-label {
+  @apply text-xl font-bold;
+  color: #002536;
+}
+.strat-detail {
+  @apply mt-2 text-sm opacity-70;
+}
+.strat-result {
+  @apply mt-4 mx-auto w-fit px-4 py-1 rounded-full text-sm font-bold;
+  background: #e6eef2;
+  color: #002536;
+}
+.strat-result-accent {
+  background: #fde8dd;
+  color: #e54600;
+}
+</style>
+
 ---
 
 # Gherkin
