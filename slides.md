@@ -248,6 +248,40 @@ Cucumber et la suite de la présentation sont des outils, le BDD est un engageme
 
 # Gherkin
 
+<div class="grid grid-cols-[3fr_2fr] gap-8 mt-4 items-center">
+
+```gherkin {all|1|3|4-5|6|7|8|all}
+Feature: Validation des virements par un conseiller
+
+  Scenario: Le cumul de la journée dépasse 10 000 €
+    Given un client a déjà viré 9 000 € aujourd'hui
+    And son seuil sans validation est de 10 000 €
+    When il émet un nouveau virement de 9 000 €
+    Then le virement attend la validation d'un conseiller
+    But le premier virement reste exécuté
+```
+
+<div class="gk-legend">
+  <div><code>Feature</code> la fonctionnalité</div>
+  <div><code>Scenario</code> un exemple concret</div>
+  <div><code>Given</code> le contexte</div>
+  <div><code>When</code> l'action</div>
+  <div><code>Then</code> le résultat attendu</div>
+  <div><code>And</code> <code>But</code> enchaîner sans répéter</div>
+</div>
+
+</div>
+
+<style>
+.gk-legend {
+  @apply flex flex-col gap-3 text-base;
+}
+.gk-legend code {
+  @apply font-bold mr-2;
+  color: #e54600;
+}
+</style>
+
 ---
 
 # Gherkin : Background, Outline, tags

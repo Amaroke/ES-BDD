@@ -64,6 +64,22 @@ Cucumber, Gherkin, l'IA, tout ce qu'on va voir ensuite, ce sont des outils. Sans
 
 ## Gherkin
 
+Pour écrire ces exemples, le BDD s'appuie sur un langage, Gherkin. Ce n'est pas un langage de programmation, c'est du texte structuré par quelques mots-clés. Les mots-clés sont en anglais, les phrases sont en français, dans la langue du métier.
+
+Feature, c'est la fonctionnalité qu'on décrit. Ici, la validation des virements par un conseiller.
+
+Scenario, c'est un exemple concret de cette règle. On reprend celui de l'histoire, le cumul de la journée qui dépasse 10 000 €.
+
+Given pose le contexte, ce qui est vrai avant l'action. Le client a déjà viré 9 000 € aujourd'hui, et son seuil est de 10 000 €. Le And évite de répéter Given.
+
+When, c'est l'action, l'événement qu'on teste. Un seul When par scénario, il émet un nouveau virement de 9 000 €.
+
+Then, c'est le résultat attendu, ce que le métier veut vérifier. Le virement attend la validation d'un conseiller.
+
+But fonctionne comme And, il précise un résultat qui pourrait surprendre. Le premier virement, lui, reste exécuté, on ne revient pas en arrière.
+
+Ce scénario, le métier peut le lire et le contester. C'est exactement l'exemple qui manquait dans notre histoire, et on verra avec Cucumber qu'il est aussi exécutable.
+
 ## Gherkin : Background, Outline, tags
 
 ## Gherkin : bonnes pratiques
