@@ -54,7 +54,9 @@ npm run export
 | Chemin | Rôle |
 | --- | --- |
 | `slides.md` | Contenu des slides |
-| `global-bottom.vue` | Logo affiché sur chaque slide |
+| `script.md` | Discours de l'orateur, une section par slide |
+| `global-top.vue` | Logo affiché sur chaque slide |
+| `style.css` | Style global des titres |
 | `public/` | Images et vidéos servies par le site |
 | `.gitlab-ci.yml` | Déploiement sur GitLab Pages |
 

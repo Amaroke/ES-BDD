@@ -1,0 +1,21 @@
+.slidev-layout h1 {
+  color: #002536;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.5rem;
+}
+
+.slidev-layout h1::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin-top: 0.75rem;
+  border-radius: 2px;
+  background: #e54600;
+}
+
+.slidev-layout.center h1::after {
+  margin-left: auto;
+  margin-right: auto;
+}
