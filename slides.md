@@ -156,8 +156,8 @@ Pas de description partagée du comportement attendu
 <v-clicks>
 
 - **Comportement attendu** avant l'implémentation
-- **Exemples concrets** dans la langue du métier
-- **Collaboration** : le trio s'accorde avant d'écrire le code
+- **Exemples** dans la langue du métier
+- Le trio **collabore** avant d'écrire le code
 
 </v-clicks>
 
