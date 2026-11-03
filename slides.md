@@ -24,7 +24,11 @@ class: text-left
 .slidev-layout.cover {
   background: radial-gradient(circle at 85% 15%, #bfdbfe 0%, transparent 50%),
     linear-gradient(135deg, #ffffff 0%, #eef4ff 100%) !important;
-  color: #0f172a;
+}
+.slidev-layout.cover,
+.slidev-layout.cover h1,
+.slidev-layout.cover div {
+  color: #0f172a !important;
 }
 .slidev-layout.cover h1 {
   font-size: 3.2rem;
