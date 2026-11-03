@@ -460,22 +460,14 @@ public void attendValidation() {
 </div>
 
 <div v-click="5" class="cu-flow">
-  <span><code>.feature</code> le métier lit</span>
-  <ph-arrow-right-bold />
-  <span><code>@Given</code> <code>@When</code> <code>@Then</code> le texte fait le lien</span>
-  <ph-arrow-right-bold />
-  <span><code>compte</code> le code métier</span>
+Même phrase des deux côtés : Cucumber appelle la méthode dont l'annotation correspond au step
 </div>
 
 <style>
 .cu-flow {
-  @apply mt-8 mx-auto w-fit px-6 py-3 rounded-full flex items-center gap-4 text-base;
+  @apply mt-8 mx-auto w-fit px-6 py-3 rounded-full text-lg;
   background: #e6eef2;
   color: #002536;
-}
-.cu-flow code {
-  @apply font-bold;
-  color: #e54600;
 }
 </style>
 
