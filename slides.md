@@ -557,7 +557,7 @@ cucumber.plugin=html:target/cucumber-report.html
   <ph-arrow-right-bold />
   <span>PROD</span>
 </div>
-<div v-after class="mt-2 text-center text-sm opacity-70">Mêmes scénarios, un rapport par environnement, en prod avec un user sonde</div>
+<div v-after class="mt-2 text-center text-sm opacity-70">Mêmes scénarios, un rapport par environnement</div>
 
 </div>
 
