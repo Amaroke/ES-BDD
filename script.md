@@ -160,9 +160,21 @@ Autre avantage, les scénarios ne sont pas liés à un environnement. Ce sont le
 
 ## L'IA dans le cycle BDD
 
-## Les skills de la démo
+Dernier sujet avant la démo, la place de l'IA. On a vu le cycle du BDD, on découvre la règle avec le trio, on la formule en Gherkin, on l'automatise avec Cucumber, et on analyse les rapports. La question, c'est où l'IA aide vraiment, et où elle ne remplace rien.
+
+Découvrir, c'est la conversation métier. Le trio autour de la table, la question « et si trois virements de 9 000 € le même jour ? ». Ça, l'IA ne le fait pas à notre place. Elle ne connaît pas l'intention de la conformité, elle ne sait pas que la règle sert à lutter contre la fraude. Si on saute cette étape, l'IA produira des scénarios propres sur une règle mal comprise, et on retombe exactement dans l'histoire du début.
+
+Formuler, c'est là que l'IA commence à être utile. À partir des exemples notés pendant la discussion, elle rédige le Gherkin. Elle peut aussi relire un scénario existant et appliquer les bonnes pratiques qu'on a vues, déclaratif, un comportement par scénario, le langage du métier. Elle repère vite un scénario impératif ou fourre-tout.
+
+Automatiser, c'est le glue code, les step definitions. C'est du code répétitif, très structuré, avec les annotations et les Cucumber Expressions. L'IA le génère très bien, mais le dev reste aux commandes, il relit, corrige et assume ce code comme n'importe quel autre.
+
+Analyser, ce sont les rapports. Quand une campagne a des dizaines de scénarios rouges, l'IA peut résumer les échecs, les regrouper, et pointer quelle règle métier est cassée, plutôt que de tout lire ligne par ligne. Mais c'est un humain qui décide si l'échec vient du code, du scénario ou de l'environnement.
+
+Au final, l'IA fait gagner du temps, mais chaque résultat est relu par l'équipe. Le scénario rédigé par l'IA est relu par le métier, le code généré est relu par le dev, l'analyse du rapport est vérifiée. C'est ce qu'on va voir maintenant dans la démo.
 
 ## Démo Java
+
+## Les skills de la démo
 
 ## Ce que l'IA a fait, ce que le dev a validé
 

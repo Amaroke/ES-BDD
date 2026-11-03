@@ -460,22 +460,14 @@ public void attendValidation() {
 </div>
 
 <div v-click="5" class="cu-flow">
-  <span><code>.feature</code> le métier lit</span>
-  <ph-arrow-right-bold />
-  <span><code>@Given</code> <code>@When</code> <code>@Then</code> le texte fait le lien</span>
-  <ph-arrow-right-bold />
-  <span><code>compte</code> le code métier</span>
+Même phrase des deux côtés : Cucumber appelle la méthode dont l'annotation correspond au step
 </div>
 
 <style>
 .cu-flow {
-  @apply mt-8 mx-auto w-fit px-6 py-3 rounded-full flex items-center gap-4 text-base;
+  @apply mt-8 mx-auto w-fit px-6 py-3 rounded-full text-lg;
   background: #e6eef2;
   color: #002536;
-}
-.cu-flow code {
-  @apply font-bold;
-  color: #e54600;
 }
 </style>
 
@@ -503,9 +495,12 @@ public BigDecimal montant(String valeur) {
   <div :class="{ 'gk-on': $clicks === 1 }"><code>{int}</code> 3 → <code>int</code></div>
   <div :class="{ 'gk-on': $clicks === 2 }"><code>{string}</code> "Épargne" → <code>String</code></div>
   <div :class="{ 'gk-on': $clicks === 3 }"><code>{montant}</code> 9 000 € → <code>BigDecimal</code></div>
-  <div class="opacity-60 text-sm">Aussi <code>{float}</code> <code>{word}</code> <code>{}</code></div>
 </div>
 
+</div>
+
+<div class="gk-legend mt-6 items-center">
+  <div>Aussi <code>{float}</code> <code>{word}</code> <code>{}</code></div>
 </div>
 
 ---
@@ -564,7 +559,7 @@ cucumber.plugin=html:target/cucumber-report.html
 </div>
 
 <div v-click class="mt-6 text-center text-xl">
-Le wiki peut dire 10 000 €, le rapport, lui, ne peut pas mentir
+Contrairement au wiki, le rapport est vérifié à chaque exécution et peut être ajouté à un workflow
 </div>
 
 <style>
@@ -630,15 +625,88 @@ Le wiki peut dire 10 000 €, le rapport, lui, ne peut pas mentir
 
 # L'IA dans le cycle BDD
 
----
+<div class="grid grid-cols-4 gap-4 mt-4">
+<div v-click class="ia-card ia-card-human">
+  <div class="ia-step">1. Découvrir</div>
+  <div class="ia-icon ia-icon-human"><ph-users-three-duotone /></div>
+  <div class="ia-label">Conversations métier</div>
+  <div class="ia-detail">Le trio discute la règle et ses exemples</div>
+  <div class="ia-who ia-who-human">Humain</div>
+</div>
+<div v-click class="ia-card">
+  <div class="ia-step">2. Formuler</div>
+  <div class="ia-icon"><ph-pencil-simple-line-duotone /></div>
+  <div class="ia-label">Rédaction et revue</div>
+  <div class="ia-detail">Les exemples deviennent du Gherkin, relu selon les bonnes pratiques</div>
+  <div class="ia-who">IA + Humain</div>
+</div>
+<div v-click class="ia-card">
+  <div class="ia-step">3. Automatiser</div>
+  <div class="ia-icon"><ph-code-duotone /></div>
+  <div class="ia-label">Glue code</div>
+  <div class="ia-detail">Les step definitions qui relient le Gherkin au code</div>
+  <div class="ia-who">IA + Humain</div>
+</div>
+<div v-click class="ia-card">
+  <div class="ia-step">4. Analyser</div>
+  <div class="ia-icon"><ph-chart-bar-duotone /></div>
+  <div class="ia-label">Analyse des rapports</div>
+  <div class="ia-detail">Détecter les problèmes</div>
+  <div class="ia-who">IA + Humain</div>
+</div>
+</div>
 
-# Les skills de la démo
+<div v-click class="mt-10 text-center text-xl">
+L'IA fait gagner du temps, mais chaque résultat est relu par l'équipe
+</div>
+
+<style>
+.ia-card {
+  @apply p-4 rounded-xl bg-white shadow-md border-t-4 text-center flex flex-col items-center;
+  border-top-color: #002536;
+}
+.ia-card-human {
+  border-top-color: #e54600;
+}
+.ia-step {
+  @apply text-xs uppercase tracking-widest opacity-60 mb-3;
+}
+.ia-icon {
+  @apply w-12 h-12 rounded-full flex items-center justify-center text-2xl mb-3;
+  background: #e6eef2;
+  color: #002536;
+}
+.ia-icon-human {
+  background: #fde8dd;
+  color: #e54600;
+}
+.ia-label {
+  @apply text-lg font-bold leading-tight;
+  color: #002536;
+}
+.ia-detail {
+  @apply mt-2 text-sm opacity-70 flex-1;
+}
+.ia-who {
+  @apply mt-4 px-3 py-1 rounded-full text-xs font-bold;
+  background: #e6eef2;
+  color: #002536;
+}
+.ia-who-human {
+  background: #fde8dd;
+  color: #e54600;
+}
+</style>
 
 ---
 layout: cover
 ---
 
 # Démo Java
+
+---
+
+# Les skills de la démo
 
 ---
 
