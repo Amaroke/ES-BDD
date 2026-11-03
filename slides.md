@@ -559,7 +559,7 @@ cucumber.plugin=html:target/cucumber-report.html
 </div>
 
 <div v-click class="mt-6 text-center text-xl">
-Contrairement au wiki, le rapport est vérifié à chaque exécution
+Contrairement au wiki, le rapport est vérifié à chaque exécution et peut être ajouté à un workflow
 </div>
 
 <style>
