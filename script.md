@@ -154,7 +154,9 @@ Et elle est vraie. Si le code change et que la doc ne correspond plus, le build 
 
 Repensez au wiki du début, qui annonçait 10 000 € alors que le code appliquait 15 000 €. Avec des scénarios exécutés, cet écart ne peut pas passer inaperçu. Le rapport ne peut pas mentir sur ce que fait le système.
 
-Ce rapport, on peut le publier à chaque build, en HTML, et le partager avec le métier. On verra dans la démo comment l'IA peut aussi aider à le lire et à le résumer.
+Ce rapport, on peut le publier à chaque build, en HTML, et le partager avec le métier.
+
+Autre avantage, les scénarios ne sont pas liés à un environnement. Ce sont les mêmes fichiers feature, on change seulement la cible. On génère un rapport en TST, puis en UAT pour la recette, et chaque rapport montre l'état du comportement sur cet environnement. On peut même aller jusqu'à la production, sur les données réelles, à condition d'avoir un user sonde, un compte technique dédié qui ne touche à aucun client réel. On vérifie alors que la règle du cumul tient vraiment là où elle compte. On verra dans la démo comment l'IA peut aussi aider à le lire et à le résumer.
 
 ## L'IA dans le cycle BDD
 

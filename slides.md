@@ -540,10 +540,25 @@ cucumber.plugin=html:target/cucumber-report.html
 
 </div>
 
-<div class="gk-legend">
-  <div v-click><code>Lisible</code> les phrases du trio, pas du code</div>
-  <div v-click><code>Exécutée</code> vérifiée à chaque build</div>
-  <div v-click><code>Vraie</code> sinon le build est rouge</div>
+<div>
+
+<v-clicks>
+
+- **Lisible** : les phrases du trio
+- **Exécutée** : vérifiée à chaque build
+- **Vraie** : sinon le build est rouge
+
+</v-clicks>
+
+<div v-click class="rp-envs">
+  <span>TST</span>
+  <ph-arrow-right-bold />
+  <span>UAT</span>
+  <ph-arrow-right-bold />
+  <span>PROD</span>
+</div>
+<div v-after class="mt-2 text-center text-sm opacity-70">Mêmes scénarios, un rapport par environnement, en prod avec un user sonde</div>
+
 </div>
 
 </div>
@@ -564,6 +579,14 @@ Le wiki peut dire 10 000 €, le rapport, lui, ne peut pas mentir
 }
 .rp-summary {
   @apply flex gap-3;
+}
+.rp-envs {
+  @apply mt-6 mx-auto w-fit flex items-center gap-3 text-sm;
+  color: #002536;
+}
+.rp-envs span {
+  @apply px-3 py-1 rounded-full font-bold;
+  background: #e6eef2;
 }
 .rp-stats {
   @apply flex items-center gap-3 px-4 py-2 text-xs border-b border-gray-100;
