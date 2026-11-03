@@ -432,9 +432,81 @@ Then le virement attend un conseiller
 
 # Cucumber
 
+<div class="grid grid-cols-2 gap-6 mt-2 items-center">
+
+```gherkin {all|1|2|3|all}{at:1}
+Given un client a déjà viré 9 000 € aujourd'hui
+When il émet un nouveau virement de 9 000 €
+Then le virement attend un conseiller
+```
+
+```java {all|1-4|6-9|11-14|all}{at:1}
+@Given("un client a déjà viré {montant} aujourd'hui")
+public void dejaVire(BigDecimal montant) {
+    compte.enregistrerVirement(montant);
+}
+
+@When("il émet un nouveau virement de {montant}")
+public void emet(BigDecimal montant) {
+    virement = compte.emettre(montant);
+}
+
+@Then("le virement attend un conseiller")
+public void attendValidation() {
+    assertEquals(EN_ATTENTE, virement.statut());
+}
+```
+
+</div>
+
+<div v-click="5" class="cu-flow">
+  <span><code>.feature</code> le métier lit</span>
+  <ph-arrow-right-bold />
+  <span><code>@Given</code> <code>@When</code> <code>@Then</code> le texte fait le lien</span>
+  <ph-arrow-right-bold />
+  <span><code>compte</code> le code métier</span>
+</div>
+
+<style>
+.cu-flow {
+  @apply mt-8 mx-auto w-fit px-6 py-3 rounded-full flex items-center gap-4 text-base;
+  background: #e6eef2;
+  color: #002536;
+}
+.cu-flow code {
+  @apply font-bold;
+  color: #e54600;
+}
+</style>
+
 ---
 
 # Cucumber Expressions
+
+```gherkin
+When il émet 3 virements de 9 000 € vers le compte "Épargne"
+```
+
+<div class="grid grid-cols-[3fr_2fr] gap-6 mt-4 items-center">
+
+```java {all|1-2|1-2|4-7|all}{at:1}
+@When("il émet {int} virements de {montant} vers le compte {string}")
+public void emettre(int nombre, BigDecimal montant, String compte) {}
+
+@ParameterType("(\\d{1,3}(?: \\d{3})*) €")
+public BigDecimal montant(String valeur) {
+    return new BigDecimal(valeur.replace(" ", ""));
+}
+```
+
+<div class="gk-legend">
+  <div :class="{ 'gk-on': $clicks === 1 }"><code>{int}</code> 3 → <code>int</code></div>
+  <div :class="{ 'gk-on': $clicks === 2 }"><code>{string}</code> "Épargne" → <code>String</code></div>
+  <div :class="{ 'gk-on': $clicks === 3 }"><code>{montant}</code> 9 000 € → <code>BigDecimal</code></div>
+  <div class="opacity-60 text-sm">Aussi <code>{float}</code> <code>{word}</code> <code>{}</code></div>
+</div>
+
+</div>
 
 ---
 

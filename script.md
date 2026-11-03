@@ -106,7 +106,33 @@ Troisième règle, le langage du métier. À gauche, une table, un montant en ce
 
 ## Cucumber
 
+Le scénario Gherkin, le métier le lit. Mais tel quel, il ne s'exécute pas. C'est le rôle de Cucumber, faire le pont entre le texte du fichier feature et du code Java.
+
+Le pont, ce sont les step definitions. Une méthode Java annotée avec Given, When ou Then, et dans l'annotation, le texte du step.
+
+Le Given, un client a déjà viré 9 000 € aujourd'hui. Côté Java, la même phrase dans l'annotation. Le montant est remplacé par un paramètre entre accolades, on y revient juste après. Cucumber le capture et le passe en argument à la méthode, qui enregistre le virement sur le compte.
+
+Le When, même principe, il émet un nouveau virement de 9 000 €. La méthode émet le virement et garde le résultat pour la suite.
+
+Le Then, le virement attend un conseiller, c'est l'assertion. Le texte est identique mot pour mot, pas de paramètre, et la méthode vérifie avec JUnit que le virement est en attente.
+
+Au lancement, Cucumber lit chaque step, cherche l'annotation dont le texte correspond, et appelle la méthode. Si aucun texte ne correspond, le step est signalé comme non défini. Si l'assertion échoue, le scénario est rouge. Le scénario que le métier a validé devient un test exécuté à chaque build.
+
+Point important, une step definition est réutilisable. Le même Given sert à tous les scénarios qui parlent d'un cumul déjà viré, on ne réécrit pas le code à chaque fois.
+
 ## Cucumber Expressions
+
+Les accolades dans les annotations, ce sont les Cucumber Expressions. C'est la façon de dire à Cucumber, à cet endroit du texte il y a une valeur, capture-la et convertis-la.
+
+Prenons un step un peu plus riche, il émet 3 virements de 9 000 € vers le compte "Épargne".
+
+{int} capture un entier. Le 3 arrive dans la méthode directement sous forme d'int, pas de parsing à écrire.
+
+{string} capture un texte entre guillemets. "Épargne" arrive en String, sans les guillemets.
+
+Et {montant}, ce n'est pas un type fourni par Cucumber. {int} ne sait pas lire 9 000 € avec un espace et un symbole euro. Plutôt que d'écrire 9000 dans le scénario et de dégrader le langage du métier, on déclare notre propre type de paramètre avec ParameterType. Une expression régulière dit à quoi ressemble un montant, la méthode le convertit en BigDecimal. Le nom de la méthode devient le nom du paramètre, et on peut l'utiliser dans toutes les step definitions.
+
+Il en existe d'autres, {float} pour les décimaux, {word} pour un mot sans espace, et {} qui capture n'importe quoi. Ce qu'il faut retenir, c'est que le scénario reste écrit pour le métier, et que c'est le code qui s'adapte, pas l'inverse.
 
 ## Rapports et documentation vivante
 
