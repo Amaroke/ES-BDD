@@ -19,3 +19,28 @@
   margin-left: auto;
   margin-right: auto;
 }
+
+.gk-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 1rem;
+}
+
+.gk-legend > div {
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.gk-legend code {
+  font-weight: 700;
+  margin-right: 0.5rem;
+  color: #e54600;
+}
+
+.gk-legend > .gk-on {
+  background: #fde8dd;
+  color: #002536;
+  font-weight: 600;
+}

@@ -82,9 +82,9 @@ But fonctionne comme And, il précise un résultat qui pourrait surprendre. Le p
 
 Ce scénario, le métier peut le lire et le contester. C'est exactement l'exemple qui manquait dans notre histoire, et on verra avec Cucumber qu'il est aussi exécutable.
 
-## Gherkin : Background, Outline, tags
+## Gherkin : Background, Outline
 
-Avec les mots-clés de base on écrit déjà des scénarios. Mais dès qu'on en a plusieurs sur la même règle, on se répète. Gherkin propose trois outils pour ça.
+Avec les mots-clés de base on écrit déjà des scénarios. Mais dès qu'on en a plusieurs sur la même règle, on se répète. Gherkin propose deux outils pour ça.
 
 Background, c'est le contexte commun à tous les scénarios de la feature. Le seuil de 10 000 € est vrai pour tous nos exemples, on l'écrit une seule fois. Il est rejoué avant chaque scénario.
 
@@ -92,11 +92,17 @@ Scenario Outline, c'est un modèle de scénario. Les phrases ne changent pas, se
 
 Examples, c'est le tableau qui alimente le modèle. Chaque ligne devient un scénario à part entière. Ici on retrouve les cas que le trio aurait dû poser sur la table. Un seul virement de 9 000 €, il passe. 9 000 € puis 1 000 €, on atteint pile 10 000 €, il passe aussi puisque la règle dit plus de 10 000 €. 9 000 € puis 9 000 €, il attend un conseiller. Le tableau se lit comme une table de décision, le métier peut ajouter une ligne sans toucher au reste.
 
-Les tags, c'est le @ devant une feature ou un scénario. Ils servent à classer et à filtrer. On peut lancer uniquement les scénarios @cumul, ou exclure ceux marqués @wip. Un tag posé sur la feature s'applique à tous ses scénarios.
-
 Attention quand même, un Background trop long ou un tableau de cinquante lignes rendent le scénario illisible. Si le Background dépasse quelques lignes, c'est souvent qu'il cache des détails qui n'intéressent pas le lecteur.
 
 ## Gherkin : bonnes pratiques
+
+Connaître les mots-clés ne suffit pas, on peut écrire du Gherkin parfaitement valide et totalement inutile. Trois règles font la différence, chacune avec un avant et un après.
+
+Première règle, déclaratif plutôt qu'impératif. Le scénario de gauche décrit des clics, des champs, des boutons. Il raconte comment on utilise l'écran, pas ce que fait le système. Il casse dès qu'un bouton est renommé, et surtout on ne voit plus la règle, il n'y a aucune trace du cumul. À droite, on décrit le comportement, le quoi, et on laisse le comment aux step definitions.
+
+Deuxième règle, un comportement par scénario. À gauche, un scénario fourre-tout enchaîne plusieurs When et Then. Quand il échoue, impossible de savoir quelle règle est cassée, et son titre, virements, ne dit rien. À droite, deux scénarios, un When chacun, et un titre qui annonce la règle. Si le refus du conseiller casse, le cumul reste vert et on sait exactement où chercher.
+
+Troisième règle, le langage du métier. À gauche, une table, un montant en centimes, un endpoint, un code de statut. C'est notre test illisible du début, juste déguisé en Gherkin. Personne à la conformité ne peut le relire. À droite, les mots que le métier utilise lui-même. Si le trio ne peut pas lire le scénario à voix haute en réunion, il n'a pas sa place dans le fichier feature.
 
 ## Cucumber
 
