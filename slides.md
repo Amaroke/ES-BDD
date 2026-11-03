@@ -14,7 +14,9 @@ class: text-left
 
 <div class="text-xl opacity-80 mt-6">Le BDD, Gherkin, Cucumber le tout augmenté par l'IA</div>
 
-<div class="flex gap-3 mt-14 text-sm">
+<div class="text-lg font-bold mt-10">Hugo Mathieu Steinbach</div>
+
+<div class="flex gap-3 mt-8 text-sm">
   <span class="px-3 py-1 rounded-full border border-blue-600/40 text-blue-800 bg-white/60">Métier</span>
   <span class="px-3 py-1 rounded-full border border-blue-600/40 text-blue-800 bg-white/60">Dev</span>
   <span class="px-3 py-1 rounded-full border border-blue-600/40 text-blue-800 bg-white/60">Test / QA</span>

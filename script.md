@@ -6,7 +6,7 @@
 
 - Hugo, analyste développeur à la BIL
 - Présentation BDD, Behavior Driven Development
-- Cadre, Explore & Share
+- Explore & Share décembre 2026
 
 ## Un problème courant
 
