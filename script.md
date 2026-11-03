@@ -2,7 +2,7 @@
 
 Discours de l'orateur, une section par slide, dans l'ordre du deck.
 
-## Behaviour-Driven Development
+## Parler le même langage, du besoin au code
 
 ## Accroche
 
