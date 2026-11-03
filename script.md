@@ -6,13 +6,13 @@ Pour ceux qui me connaisse pas Hugo Mathieu Steinbach, analyste développeur à 
 
 ## Une règle limpide
 
-À la Banque, une demande arrive de la conformité : « tout virement de plus de 10 000 € doit être validé par un conseiller ». Difficile de faire plus clair.
+À la Banque, une demande arrive, "tout virement de plus de 10 000 € doit être validé par un conseiller". Difficile de faire plus clair.
 
-Le dev implémente : si le montant dépasse 10 000 €, le virement part en validation. Les tests unitaires couvrent 9 999 €, 10 000 € et 10 001 €. La recette valide. On livre.
+Le dev implémente en respectant le principe de TDD : si le montant dépasse 10 000 €, le virement part en validation. Les tests couvrent 9 999 €, 10 000 € et 10 001 €. On livre.
 
-Six mois plus tard, un audit remonte un cas : un client a envoyé trois virements de 9 000 € au même bénéficiaire, dans la même journée. 27 000 € sont partis sans qu'aucun conseiller ne les voie.
+Six mois plus tard, un audit remonte un cas, un client a envoyé trois virements de 9 000 € au même bénéficiaire, dans la même journée. 27 000 € sont partis sans qu'aucun conseiller ne les voie.
 
-Pour la conformité, la règle portait évidemment sur le cumul, c'est tout l'intérêt d'un contrôle anti-fraude. Pour le dev, la phrase parlait d'un virement. Les deux lectures sont défendables. Personne n'a mal travaillé.
+Pour le métier, la règle portait évidemment sur le cumul, c'est tout l'intérêt d'un contrôle anti-fraude. Pour le dev, la phrase parlait d'un virement. Les deux lectures sont défendables. Personne n'a mal travaillé. (Bon en vrai le dev a mal travaillé et où sont les tests QA, mais c'est pas le sujet.)
 
 Ce qui a manqué, c'est une seule question posée au bon moment, avec un exemple : « et trois virements de 9 000 € dans la journée, on fait quoi ? ». Cinq minutes de discussion avant le développement, contre un incident d'audit après.
 
@@ -20,13 +20,13 @@ Ce qui a manqué, c'est une seule question posée au bon moment, avec un exemple
 
 Cette histoire n'est pas un accident isolé. Elle combine trois problèmes qu'on retrouve sur la plupart des projets.
 
-Les specs floues. Une phrase en langage naturel paraît précise à celui qui l'écrit, parce qu'il la lit avec son contexte. Le lecteur, lui, la complète avec le sien.
+Les specs floues. Une phrase en langage naturel paraît précise à celui qui l'écrit, parce qu'il la lit avec son contexte.
 
-Les tests illisibles par le métier. Le dev avait des tests, mais ils ressemblaient à `assertEquals(3, result.getStatus())`. La conformité n'aurait jamais pu les relire et dire « il manque le cumul ».
+Les tests illisibles par le métier. Le dev avait des tests, mais ils ressemblaient à `assertTrue(rule.applies(new Transfer(1_000_001L)))`. Un montant en centimes, un seul virement, aucun mot du métier. La conformité n'aurait jamais pu relire ce test et dire « il manque le cumul ».
 
 La documentation obsolète. Même quand la règle est écrite quelque part, le wiki dérive. Il annonce 10 000 €, le seuil a été relevé à 15 000 € depuis, et seul le code fait foi.
 
-Le point commun : il n'existe pas de description du comportement attendu que le métier, le dev et le test partagent et peuvent tous vérifier.
+Le point commun, il n'existe pas de description du comportement attendu que le métier, le dev et le test partagent et peuvent tous vérifier.
 
 ## Le trio
 

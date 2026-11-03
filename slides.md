@@ -39,7 +39,7 @@ class: text-left
 
 ---
 
-# Une règle limpide
+# Un problème courant
 
 <div class="text-2xl italic mt-8 mb-10">
 « Tout virement de plus de 10 000 € doit être validé par un conseiller. »
@@ -63,8 +63,8 @@ Le métier parlait d'un cumul. Le code, d'un virement.
 
 <v-clicks>
 
-- **Specs floues** : chacun complète la phrase avec sa propre évidence
-- **Tests illisibles par le métier** : `assertEquals(3, result.getStatus())`
+- **Specs floues** : chacun interprète la phrase avec son contexte et son évidence
+- **Tests illisibles par le métier** : `assertTrue(rule.applies(new Transfer(1_000_001L)))`
 - **Documentation obsolète** : le wiki dit 10 000 €, le code applique 15 000 €
 
 </v-clicks>
