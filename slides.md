@@ -495,9 +495,12 @@ public BigDecimal montant(String valeur) {
   <div :class="{ 'gk-on': $clicks === 1 }"><code>{int}</code> 3 → <code>int</code></div>
   <div :class="{ 'gk-on': $clicks === 2 }"><code>{string}</code> "Épargne" → <code>String</code></div>
   <div :class="{ 'gk-on': $clicks === 3 }"><code>{montant}</code> 9 000 € → <code>BigDecimal</code></div>
-  <div class="opacity-60 text-sm">Aussi <code>{float}</code> <code>{word}</code> <code>{}</code></div>
 </div>
 
+</div>
+
+<div class="gk-legend mt-6 items-center">
+  <div class="opacity-60">Aussi <code>{float}</code> <code>{word}</code> <code>{}</code></div>
 </div>
 
 ---
