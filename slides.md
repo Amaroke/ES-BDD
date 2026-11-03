@@ -643,7 +643,7 @@ Le wiki peut dire 10 000 €, le rapport, lui, ne peut pas mentir
   <div class="ia-icon"><ph-pencil-simple-line-duotone /></div>
   <div class="ia-label">Rédaction et revue</div>
   <div class="ia-detail">Les exemples deviennent du Gherkin, relu selon les bonnes pratiques</div>
-  <div class="ia-who">IA</div>
+  <div class="ia-who">IA + Humain</div>
 </div>
 <div v-click class="ia-card">
   <div class="ia-step">3. Automatiser</div>
