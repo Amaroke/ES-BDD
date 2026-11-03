@@ -8,23 +8,23 @@ layout: cover
 class: text-left
 ---
 
-<div class="text-sm uppercase tracking-[0.35em] opacity-60 mb-6">Behaviour-Driven Development</div>
+<div class="text-sm uppercase tracking-[0.35em] opacity-60 mb-6">Explore & Share</div>
 
-# Parler le même langage, du besoin au code
+# Behaviour-Driven Development
 
-<div class="text-xl opacity-80 mt-6">Le BDD, Gherkin, Cucumber et l'IA</div>
+<div class="text-xl opacity-80 mt-6">Le BDD, Gherkin, Cucumber le tout augmenté par l'IA</div>
 
 <div class="flex gap-3 mt-14 text-sm">
-  <span class="px-3 py-1 rounded-full border border-white/40">Métier</span>
-  <span class="px-3 py-1 rounded-full border border-white/40">Dev</span>
-  <span class="px-3 py-1 rounded-full border border-white/40">Test / QA</span>
+  <span class="px-3 py-1 rounded-full border border-blue-600/40 text-blue-800 bg-white/60">Métier</span>
+  <span class="px-3 py-1 rounded-full border border-blue-600/40 text-blue-800 bg-white/60">Dev</span>
+  <span class="px-3 py-1 rounded-full border border-blue-600/40 text-blue-800 bg-white/60">Test / QA</span>
 </div>
 
 <style>
 .slidev-layout.cover {
-  background: radial-gradient(circle at 85% 15%, #2563eb 0%, transparent 45%),
-    linear-gradient(135deg, #0b1220 0%, #13254a 100%) !important;
-  color: #f8fafc;
+  background: radial-gradient(circle at 85% 15%, #bfdbfe 0%, transparent 50%),
+    linear-gradient(135deg, #ffffff 0%, #eef4ff 100%) !important;
+  color: #0f172a;
 }
 .slidev-layout.cover h1 {
   font-size: 3.2rem;
