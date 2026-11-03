@@ -500,7 +500,7 @@ public BigDecimal montant(String valeur) {
 </div>
 
 <div class="gk-legend mt-6 items-center">
-  <div class="opacity-60">Aussi <code>{float}</code> <code>{word}</code> <code>{}</code></div>
+  <div>Aussi <code>{float}</code> <code>{word}</code> <code>{}</code></div>
 </div>
 
 ---
