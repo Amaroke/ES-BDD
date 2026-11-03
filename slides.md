@@ -139,6 +139,53 @@ Pas de description partagée du comportement attendu
 
 # Le BDD
 
+<div class="grid grid-cols-[1fr_auto_1fr] gap-6 items-center mt-6 mb-12">
+<div v-click class="bdd-card">
+  <div class="bdd-label">TDD</div>
+  <div class="bdd-question">« Le code fait-il ce que j'ai codé ? »</div>
+  <code class="bdd-code">if (amount > 10_000)</code>
+</div>
+<div v-after class="text-3xl opacity-60"><ph-arrow-right-bold /></div>
+<div v-click class="bdd-card bdd-card-accent">
+  <div class="bdd-label">BDD</div>
+  <div class="bdd-question">« Le système fait-il ce qu'on attend ? »</div>
+  <div class="bdd-example">3 virements de 9 000 € le même jour → validation</div>
+</div>
+</div>
+
+<v-clicks>
+
+- **Comportement attendu** avant l'implémentation
+- **Exemples** dans la langue du métier
+- Le trio **collabore** avant d'écrire le code
+
+</v-clicks>
+
+<style>
+.bdd-card {
+  @apply p-5 rounded-xl bg-white shadow-md border-t-4 text-center;
+  border-top-color: #002536;
+}
+.bdd-card-accent {
+  border-top-color: #e54600;
+}
+.bdd-label {
+  @apply text-xl font-bold;
+  color: #002536;
+}
+.bdd-question {
+  @apply mt-2 text-lg italic;
+}
+.bdd-code {
+  @apply inline-block mt-3 text-sm;
+}
+.bdd-example {
+  @apply mt-3 mx-auto w-fit px-4 py-1 rounded-full text-sm;
+  background: #e6eef2;
+  color: #002536;
+}
+</style>
+
 ---
 
 # Une stratégie, pas un outil

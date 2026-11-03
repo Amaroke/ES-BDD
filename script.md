@@ -44,6 +44,14 @@ Ces trois perspectives se croisent sur des exemples concrets. Dans notre histoir
 
 ## Le BDD
 
+Le BDD n'est pas né de nulle part, c'est une évolution du TDD. Avec le TDD, on écrit le test avant le code. C'est une très bonne pratique, mais le test parle uniquement pour le développeur comme on a vu dans l'exemple même avec du TDD et des tests solides, on ne vérifie pas que le système se comporte comme on l'attend. Il vérifie que le code fait ce que le dev a compris, pas forcément ce que le métier voulait.
+
+Le BDD déplace la question. On ne se demande plus "est-ce que mon code fonctionne ?" mais "est-ce que le système se comporte comme on l'attend ?"". On part du comportement attendu, décrit avec des exemples concrets, et l'implémentation vient après.
+
+Ces exemples sont écrits dans la langue du métier. "Trois virements de 9 000 € le même jour déclenchent une validation", tout le monde peut le lire, le contester et le valider, y compris la conformité.
+
+Et surtout, le BDD est une méthode de collaboration avant d'être une technique de test. Le trio se réunit, discute la règle, s'accorde sur les exemples, et seulement ensuite on écrit le code. Les tests automatisés ne sont qu'une conséquence de cette conversation.
+
 ## Une stratégie, pas un outil (partie théorique)
 
 ## Gherkin
