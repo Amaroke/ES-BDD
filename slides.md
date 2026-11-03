@@ -206,7 +206,7 @@ Pas de description partagée du comportement attendu
 </div>
 
 <div v-click class="mt-12 text-center text-xl">
-Cucumber est un outil, le BDD est un engagement d'équipe
+Cucumber et la suite de la présentation sont des outils, le BDD est un engagement d'équipe, s'il n'est pas respecté les outils ne servent à rien.
 </div>
 
 <style>
