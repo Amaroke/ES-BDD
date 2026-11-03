@@ -106,9 +106,57 @@ Troisième règle, le langage du métier. À gauche, une table, un montant en ce
 
 ## Cucumber
 
+Le scénario Gherkin, le métier le lit. Mais tel quel, il ne s'exécute pas. C'est le rôle de Cucumber, faire le pont entre le texte du fichier feature et du code Java.
+
+Le pont, ce sont les step definitions. Une méthode Java annotée avec Given, When ou Then, et dans l'annotation, le texte du step.
+
+Le Given, un client a déjà viré 9 000 € aujourd'hui. Côté Java, la même phrase dans l'annotation. Le montant est remplacé par un paramètre entre accolades, on y revient juste après. Cucumber le capture et le passe en argument à la méthode, qui enregistre le virement sur le compte.
+
+Le When, même principe, il émet un nouveau virement de 9 000 €. La méthode émet le virement et garde le résultat pour la suite.
+
+Le Then, le virement attend un conseiller, c'est l'assertion. Le texte est identique mot pour mot, pas de paramètre, et la méthode vérifie avec JUnit que le virement est en attente.
+
+Au lancement, Cucumber lit chaque step, cherche l'annotation dont le texte correspond, et appelle la méthode. Si aucun texte ne correspond, le step est signalé comme non défini. Si l'assertion échoue, le scénario est rouge. Le scénario que le métier a validé devient un test exécuté à chaque build.
+
+Point important, une step definition est réutilisable. Le même Given sert à tous les scénarios qui parlent d'un cumul déjà viré, on ne réécrit pas le code à chaque fois.
+
 ## Cucumber Expressions
 
+Les accolades dans les annotations, ce sont les Cucumber Expressions. C'est la façon de dire à Cucumber, à cet endroit du texte il y a une valeur, capture-la et convertis-la.
+
+Prenons un step un peu plus riche, il émet 3 virements de 9 000 € vers le compte "Épargne".
+
+{int} capture un entier. Le 3 arrive dans la méthode directement sous forme d'int, pas de parsing à écrire.
+
+{string} capture un texte entre guillemets. "Épargne" arrive en String, sans les guillemets.
+
+Et {montant}, ce n'est pas un type fourni par Cucumber. {int} ne sait pas lire 9 000 € avec un espace et un symbole euro. Plutôt que d'écrire 9000 dans le scénario et de dégrader le langage du métier, on déclare notre propre type de paramètre avec ParameterType. Une expression régulière dit à quoi ressemble un montant, la méthode le convertit en BigDecimal. Le nom de la méthode devient le nom du paramètre, et on peut l'utiliser dans toutes les step definitions.
+
+Il en existe d'autres, {float} pour les décimaux, {word} pour un mot sans espace, et {} qui capture n'importe quoi. Ce qu'il faut retenir, c'est que le scénario reste écrit pour le métier, et que c'est le code qui s'adapte, pas l'inverse.
+
 ## Rapports et documentation vivante
+
+Quand Cucumber exécute les scénarios, il produit un rapport. Voilà à quoi il ressemble pour notre feature de validation des virements.
+
+Ce rapport, Cucumber le génère tout seul. Une ligne de configuration, le plugin html, et à chaque exécution on obtient un seul fichier HTML, autonome, qu'on peut ouvrir dans un navigateur ou envoyer par mail. Pas de serveur, pas d'outil à installer.
+
+En haut, la feature et le bilan, trois scénarios verts, un rouge. Juste en dessous, les statistiques, le nombre de scénarios et de steps, le taux de succès et la durée d'exécution. En dessous, chaque scénario avec son statut. Les trois premiers viennent de notre Scenario Outline, une ligne du tableau Examples, un scénario dans le rapport.
+
+Le rouge, c'est notre histoire du début. 9 000 € puis 9 000 € dans la journée, le scénario attendait une validation, le code a exécuté le virement. Le rapport dit quel step a échoué, ce qui était attendu et ce qui a été obtenu. Et ce bug est détecté avant la livraison, pas six mois après en production.
+
+C'est là qu'on parle de documentation vivante. Ce rapport, c'est une documentation du comportement du système, avec trois propriétés qu'un wiki n'a pas.
+
+Elle est lisible. Ce sont les phrases écrites par le trio, le métier ou la conformité peuvent la lire sans connaître Java.
+
+Elle est exécutée. Elle n'est pas écrite une fois puis oubliée, elle est vérifiée à chaque build.
+
+Et elle est vraie. Si le code change et que la doc ne correspond plus, le build est rouge. On est obligé de corriger l'un ou l'autre.
+
+Repensez au wiki du début, qui annonçait 10 000 € alors que le code appliquait 15 000 €. Avec des scénarios exécutés, cet écart ne peut pas passer inaperçu. Le rapport ne peut pas mentir sur ce que fait le système.
+
+Ce rapport, on peut le publier à chaque build, en HTML, et le partager avec le métier.
+
+Autre avantage, les scénarios ne sont pas liés à un environnement. Ce sont les mêmes fichiers feature, on change seulement la cible. On génère un rapport en TST, puis en UAT pour la recette, et chaque rapport montre l'état du comportement sur cet environnement. On peut même aller jusqu'à la production, sur les données réelles, à condition d'avoir un user sonde, un compte technique dédié qui ne touche à aucun client réel. On vérifie alors que la règle du cumul tient vraiment là où elle compte. On verra dans la démo comment l'IA peut aussi aider à le lire et à le résumer.
 
 ## L'IA dans le cycle BDD
 

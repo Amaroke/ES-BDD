@@ -432,13 +432,199 @@ Then le virement attend un conseiller
 
 # Cucumber
 
+<div class="grid grid-cols-2 gap-6 mt-2 items-center">
+
+```gherkin {all|1|2|3|all}{at:1}
+Given un client a déjà viré 9 000 € aujourd'hui
+When il émet un nouveau virement de 9 000 €
+Then le virement attend un conseiller
+```
+
+```java {all|1-4|6-9|11-14|all}{at:1}
+@Given("un client a déjà viré {montant} aujourd'hui")
+public void dejaVire(BigDecimal montant) {
+    compte.enregistrerVirement(montant);
+}
+
+@When("il émet un nouveau virement de {montant}")
+public void emet(BigDecimal montant) {
+    virement = compte.emettre(montant);
+}
+
+@Then("le virement attend un conseiller")
+public void attendValidation() {
+    assertEquals(EN_ATTENTE, virement.statut());
+}
+```
+
+</div>
+
+<div v-click="5" class="cu-flow">
+  <span><code>.feature</code> le métier lit</span>
+  <ph-arrow-right-bold />
+  <span><code>@Given</code> <code>@When</code> <code>@Then</code> le texte fait le lien</span>
+  <ph-arrow-right-bold />
+  <span><code>compte</code> le code métier</span>
+</div>
+
+<style>
+.cu-flow {
+  @apply mt-8 mx-auto w-fit px-6 py-3 rounded-full flex items-center gap-4 text-base;
+  background: #e6eef2;
+  color: #002536;
+}
+.cu-flow code {
+  @apply font-bold;
+  color: #e54600;
+}
+</style>
+
 ---
 
 # Cucumber Expressions
 
+```gherkin
+When il émet 3 virements de 9 000 € vers le compte "Épargne"
+```
+
+<div class="grid grid-cols-[3fr_2fr] gap-6 mt-4 items-center">
+
+```java {all|1-2|1-2|4-7|all}{at:1}
+@When("il émet {int} virements de {montant} vers le compte {string}")
+public void emettre(int nombre, BigDecimal montant, String compte) {}
+
+@ParameterType("(\\d{1,3}(?: \\d{3})*) €")
+public BigDecimal montant(String valeur) {
+    return new BigDecimal(valeur.replace(" ", ""));
+}
+```
+
+<div class="gk-legend">
+  <div :class="{ 'gk-on': $clicks === 1 }"><code>{int}</code> 3 → <code>int</code></div>
+  <div :class="{ 'gk-on': $clicks === 2 }"><code>{string}</code> "Épargne" → <code>String</code></div>
+  <div :class="{ 'gk-on': $clicks === 3 }"><code>{montant}</code> 9 000 € → <code>BigDecimal</code></div>
+  <div class="opacity-60 text-sm">Aussi <code>{float}</code> <code>{word}</code> <code>{}</code></div>
+</div>
+
+</div>
+
 ---
 
 # Rapports et documentation vivante
+
+<div class="grid grid-cols-[3fr_2fr] gap-8 items-center">
+<div>
+
+<div class="rp-report">
+  <div class="rp-header">
+    <span>Feature: Validation des virements par un conseiller</span>
+    <span class="rp-summary"><span class="rp-ok">3 ✓</span> <span class="rp-ko">1 ✗</span></span>
+  </div>
+  <div class="rp-stats">
+    <div class="rp-bar"><div class="rp-bar-ok"></div></div>
+    <span>4 scénarios · 12 steps · 75 % · 0,8 s</span>
+  </div>
+  <div class="rp-scenario"><ph-check-circle-fill class="rp-ok" /> Cumul de la journée : 0 € puis 9 000 €</div>
+  <div class="rp-scenario"><ph-check-circle-fill class="rp-ok" /> Cumul de la journée : 9 000 € puis 1 000 €</div>
+  <div class="rp-scenario rp-failed">
+    <div><ph-x-circle-fill class="rp-ko" /> Cumul de la journée : 9 000 € puis 9 000 €</div>
+    <div class="rp-step">Then le virement est en attente de validation</div>
+    <div class="rp-error">attendu EN_ATTENTE, obtenu EXECUTE</div>
+  </div>
+  <div class="rp-scenario"><ph-check-circle-fill class="rp-ok" /> Refus du conseiller</div>
+</div>
+
+```properties
+cucumber.plugin=html:target/cucumber-report.html
+```
+
+</div>
+
+<div>
+
+<v-clicks>
+
+- **Lisible** : les phrases du trio
+- **Exécutée** : vérifiée à chaque build
+- **Vraie** : sinon le build est rouge
+
+</v-clicks>
+
+<div v-click class="rp-envs">
+  <span>TST</span>
+  <ph-arrow-right-bold />
+  <span>UAT</span>
+  <ph-arrow-right-bold />
+  <span>PROD</span>
+</div>
+<div v-after class="mt-2 text-center text-sm opacity-70">Mêmes scénarios, un rapport par environnement</div>
+
+</div>
+
+</div>
+
+<div v-click class="mt-6 text-center text-xl">
+Le wiki peut dire 10 000 €, le rapport, lui, ne peut pas mentir
+</div>
+
+<style>
+.rp-report {
+  @apply rounded-xl bg-white shadow-md border-t-4 overflow-hidden text-sm;
+  border-top-color: #002536;
+}
+.rp-header {
+  @apply flex justify-between items-center px-4 py-2 font-bold;
+  background: #e6eef2;
+  color: #002536;
+}
+.rp-summary {
+  @apply flex gap-3;
+}
+.rp-envs {
+  @apply mt-6 mx-auto w-fit flex items-center gap-3 text-sm;
+  color: #002536;
+}
+.rp-envs span {
+  @apply px-3 py-1 rounded-full font-bold;
+  background: #e6eef2;
+}
+.rp-stats {
+  @apply flex items-center gap-3 px-4 py-2 text-xs border-b border-gray-100;
+  color: #002536;
+}
+.rp-bar {
+  @apply flex-1 h-2 rounded-full overflow-hidden;
+  background: #e54600;
+}
+.rp-bar-ok {
+  @apply h-full;
+  width: 75%;
+  background: #15803d;
+}
+.rp-scenario {
+  @apply flex items-center gap-2 px-4 py-1 border-b border-gray-100;
+}
+.rp-failed {
+  @apply flex-col items-start;
+  background: #fde8dd;
+}
+.rp-failed > div:first-child {
+  @apply flex items-center gap-2;
+}
+.rp-step {
+  @apply ml-6 font-mono text-xs;
+}
+.rp-error {
+  @apply ml-6 font-mono text-xs font-bold;
+  color: #e54600;
+}
+.rp-ok {
+  color: #15803d;
+}
+.rp-ko {
+  color: #e54600;
+}
+</style>
 
 ---
 
