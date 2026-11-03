@@ -56,8 +56,8 @@ npm run export
 | `slides.md` | Contenu des slides |
 | `global-bottom.vue` | Logo affiché sur chaque slide |
 | `public/` | Images et vidéos servies par le site |
-| `.gitlab-ci.yml` | Déploiement sur GitLab Pages |
+| `.github/workflows/deploy.yml` | Déploiement sur GitHub Pages |
 
 ## Déploiement
 
-Le dépôt est hébergé sur GitHub et répliqué sur un GitLab. Sur GitLab, chaque push sur la branche par défaut construit la présentation et la publie sur GitLab Pages.
+Chaque push sur `main` construit la présentation et la publie sur GitHub Pages à l'adresse `https://amaroke.github.io/ES-BDD/`.
