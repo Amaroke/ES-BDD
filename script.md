@@ -1,5 +1,7 @@
 # Script
 
+À REVOIR UNE FOIS TOUT PRÉPARÉ AVEC LES ENTRAÎNEMENTS.
+
 ## Page de garde
 
 Pour ceux qui me connaisse pas, Hugo, analyste développeur à la BIL aujourd'hui je vous fais une présentation sur le BDD, le Behavior Driven Development. Dans le cadre de l'Explore & Share.
@@ -63,6 +65,22 @@ Ajouté en cours de route, ça se passe autrement. On écrit les scénarios apr�
 Cucumber, Gherkin, l'IA, tout ce qu'on va voir ensuite, ce sont des outils. Sans l'engagement du trio du début à la fin, ils ne servent à rien.
 
 ## Gherkin
+
+Pour écrire ces exemples, le BDD s'appuie sur un langage, Gherkin. Ce n'est pas un langage de programmation, c'est du texte structuré par quelques mots-clés. Les mots-clés sont en anglais, les phrases sont dans la langue du métier, ici en français.
+
+Feature, c'est la fonctionnalité qu'on décrit. Ici, la validation des virements par un conseiller.
+
+Scenario, c'est un exemple concret de cette règle. On reprend celui de l'histoire, le cumul de la journée qui dépasse 10 000 €.
+
+Given pose le contexte, ce qui est vrai avant l'action. Le client a déjà viré 9 000 € aujourd'hui, et son seuil est de 10 000 €. Le And évite de répéter Given.
+
+When, c'est l'action, l'événement qu'on teste. Un seul When par scénario, il émet un nouveau virement de 9 000 €.
+
+Then, c'est le résultat attendu, ce que le métier veut vérifier. Le virement attend la validation d'un conseiller.
+
+But fonctionne comme And, il précise un résultat qui pourrait surprendre. Le premier virement, lui, reste exécuté, on ne revient pas en arrière.
+
+Ce scénario, le métier peut le lire et le contester. C'est exactement l'exemple qui manquait dans notre histoire, et on verra avec Cucumber qu'il est aussi exécutable.
 
 ## Gherkin : Background, Outline, tags
 
