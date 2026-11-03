@@ -136,6 +136,24 @@ Il en existe d'autres, {float} pour les décimaux, {word} pour un mot sans espac
 
 ## Rapports et documentation vivante
 
+Quand Cucumber exécute les scénarios, il produit un rapport. Voilà à quoi il ressemble pour notre feature de validation des virements.
+
+En haut, la feature et le bilan, trois scénarios verts, un rouge. En dessous, chaque scénario avec son statut. Les trois premiers viennent de notre Scenario Outline, une ligne du tableau Examples, un scénario dans le rapport.
+
+Le rouge, c'est notre histoire du début. 9 000 € puis 9 000 € dans la journée, le scénario attendait une validation, le code a exécuté le virement. Le rapport dit quel step a échoué, ce qui était attendu et ce qui a été obtenu. Et ce bug est détecté avant la livraison, pas six mois après en production.
+
+C'est là qu'on parle de documentation vivante. Ce rapport, c'est une documentation du comportement du système, avec trois propriétés qu'un wiki n'a pas.
+
+Elle est lisible. Ce sont les phrases écrites par le trio, le métier ou la conformité peuvent la lire sans connaître Java.
+
+Elle est exécutée. Elle n'est pas écrite une fois puis oubliée, elle est vérifiée à chaque build.
+
+Et elle est toujours vraie. Si le code change et que la doc ne correspond plus, le build est rouge. On est obligé de corriger l'un ou l'autre.
+
+Repensez au wiki du début, qui annonçait 10 000 € alors que le code appliquait 15 000 €. Avec des scénarios exécutés, cet écart ne peut pas passer inaperçu. Le rapport ne peut pas mentir sur ce que fait le système.
+
+Ce rapport, on peut le publier à chaque build, en HTML, et le partager avec le métier. On verra dans la démo comment l'IA peut aussi aider à le lire et à le résumer.
+
 ## L'IA dans le cycle BDD
 
 ## Les skills de la démo

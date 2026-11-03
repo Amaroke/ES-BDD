@@ -512,6 +512,73 @@ public BigDecimal montant(String valeur) {
 
 # Rapports et documentation vivante
 
+<div class="grid grid-cols-[3fr_2fr] gap-8 mt-2 items-center">
+
+<div class="rp-report">
+  <div class="rp-header">
+    <span>Feature: Validation des virements par un conseiller</span>
+    <span class="rp-summary"><span class="rp-ok">3 ✓</span> <span class="rp-ko">1 ✗</span></span>
+  </div>
+  <div class="rp-scenario"><ph-check-circle-fill class="rp-ok" /> Cumul de la journée : 0 € puis 9 000 €</div>
+  <div class="rp-scenario"><ph-check-circle-fill class="rp-ok" /> Cumul de la journée : 9 000 € puis 1 000 €</div>
+  <div class="rp-scenario rp-failed">
+    <div><ph-x-circle-fill class="rp-ko" /> Cumul de la journée : 9 000 € puis 9 000 €</div>
+    <div class="rp-step">Then le virement est en attente de validation</div>
+    <div class="rp-error">attendu EN_ATTENTE, obtenu EXECUTE</div>
+  </div>
+  <div class="rp-scenario"><ph-check-circle-fill class="rp-ok" /> Refus du conseiller</div>
+</div>
+
+<div class="gk-legend">
+  <div v-click><code>Lisible</code> les phrases du trio, pas du code</div>
+  <div v-click><code>Exécutée</code> vérifiée à chaque build</div>
+  <div v-click><code>Toujours vraie</code> sinon le build est rouge</div>
+</div>
+
+</div>
+
+<div v-click class="mt-10 text-center text-xl">
+Le wiki peut dire 10 000 €, le rapport, lui, ne peut pas mentir
+</div>
+
+<style>
+.rp-report {
+  @apply rounded-xl bg-white shadow-md border-t-4 overflow-hidden text-sm;
+  border-top-color: #002536;
+}
+.rp-header {
+  @apply flex justify-between items-center px-4 py-3 font-bold;
+  background: #e6eef2;
+  color: #002536;
+}
+.rp-summary {
+  @apply flex gap-3;
+}
+.rp-scenario {
+  @apply flex items-center gap-2 px-4 py-2 border-b border-gray-100;
+}
+.rp-failed {
+  @apply flex-col items-start;
+  background: #fde8dd;
+}
+.rp-failed > div:first-child {
+  @apply flex items-center gap-2;
+}
+.rp-step {
+  @apply ml-6 font-mono text-xs;
+}
+.rp-error {
+  @apply ml-6 font-mono text-xs font-bold;
+  color: #e54600;
+}
+.rp-ok {
+  color: #15803d;
+}
+.rp-ko {
+  color: #e54600;
+}
+</style>
+
 ---
 
 # L'IA dans le cycle BDD
