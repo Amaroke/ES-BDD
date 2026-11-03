@@ -651,14 +651,13 @@ Contrairement au wiki, le rapport est vérifié à chaque exécution et peut êt
   <div class="ia-step">4. Analyser</div>
   <div class="ia-icon"><ph-chart-bar-duotone /></div>
   <div class="ia-label">Analyse des rapports</div>
-  <div class="ia-detail">Résumer les échecs et pointer la règle cassée</div>
+  <div class="ia-detail">Détecter les problèmes</div>
   <div class="ia-who">IA + Humain</div>
 </div>
 </div>
 
-<div v-click class="ia-validation">
-  <ph-seal-check-duotone class="text-2xl" />
-  Validation humaine à chaque étape, l'IA propose, le trio décide
+<div v-click class="mt-10 text-center text-xl">
+L'IA fait gagner du temps, mais chaque résultat est relu par l'équipe
 </div>
 
 <style>
@@ -694,11 +693,6 @@ Contrairement au wiki, le rapport est vérifié à chaque exécution et peut êt
   color: #002536;
 }
 .ia-who-human {
-  background: #fde8dd;
-  color: #e54600;
-}
-.ia-validation {
-  @apply mt-8 mx-auto w-fit px-6 py-3 rounded-full flex items-center gap-3 text-lg;
   background: #fde8dd;
   color: #e54600;
 }
