@@ -59,7 +59,7 @@ Le métier parlait d'un cumul et pas d'un virement !
 
 <div v-click class="mt-8 flex justify-center items-center gap-6 text-lg">
   <span class="px-5 py-2 rounded-full bg-[#e6eef2] text-[#002536]"><strong>5 min</strong> de discussion</span>
-  <span class="opacity-60">ou</span>
+  <span class="opacity-60">VS</span>
   <span class="px-5 py-2 rounded-full bg-[#fde8dd] text-[#e54600]"><strong>un incident</strong> de prod</span>
 </div>
 
