@@ -139,7 +139,7 @@ Pas de description partagée du comportement attendu
 
 # Le BDD
 
-<div class="grid grid-cols-[1fr_auto_1fr] gap-6 items-center mt-6">
+<div class="grid grid-cols-[1fr_auto_1fr] gap-6 items-center mt-6 mb-12">
 <div v-click class="bdd-card">
   <div class="bdd-label">TDD</div>
   <div class="bdd-question">« Le code fait-il ce que j'ai codé ? »</div>
