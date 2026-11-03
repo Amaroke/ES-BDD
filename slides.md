@@ -322,6 +322,125 @@ Feature: Validation des virements par un conseiller
 
 # Gherkin : bonnes pratiques
 
+<v-switch>
+<template #0>
+
+<div class="bp-title">Déclaratif plutôt qu'impératif</div>
+<div class="grid grid-cols-2 gap-6">
+<div class="bp-before">
+
+```gherkin
+Given je me connecte en tant que "client"
+And je clique sur "Nouveau virement"
+And je saisis "9000" dans "Montant"
+When je clique sur "Envoyer"
+Then je vois "Validation requise"
+```
+
+</div>
+<div class="bp-after">
+
+```gherkin
+Given un client a déjà viré 9 000 € aujourd'hui
+When il émet un nouveau virement de 9 000 €
+Then le virement attend un conseiller
+```
+
+</div>
+</div>
+
+</template>
+<template #1>
+
+<div class="bp-title">Un comportement par scénario</div>
+<div class="grid grid-cols-2 gap-6">
+<div class="bp-before">
+
+```gherkin
+Scenario: Virements
+  When il émet un virement de 9 000 €
+  Then le virement est exécuté
+  When il émet un virement de 9 000 €
+  Then le virement attend un conseiller
+  When le conseiller le refuse
+  Then le client est notifié
+```
+
+</div>
+<div class="bp-after">
+
+```gherkin
+Scenario: Cumul au-delà de 10 000 €
+  Given un client a déjà viré 9 000 €
+  When il émet un virement de 9 000 €
+  Then le virement attend un conseiller
+
+Scenario: Refus du conseiller
+  Given un virement attend un conseiller
+  When le conseiller le refuse
+  Then le client est notifié
+```
+
+</div>
+</div>
+
+</template>
+<template #2>
+
+<div class="bp-title">Le langage du métier</div>
+<div class="grid grid-cols-2 gap-6">
+<div class="bp-before">
+
+```gherkin
+Given TRANSFER.AMOUNT = 900000
+When POST /api/transfers
+Then status = "PENDING_APPROVAL"
+```
+
+</div>
+<div class="bp-after">
+
+```gherkin
+Given un client a déjà viré 9 000 € aujourd'hui
+When il émet un nouveau virement de 9 000 €
+Then le virement attend un conseiller
+```
+
+</div>
+</div>
+
+</template>
+</v-switch>
+
+<style>
+.bp-title {
+  @apply mb-6 text-2xl font-bold;
+  color: #002536;
+}
+.bp-before,
+.bp-after {
+  @apply p-4 rounded-xl bg-white shadow-md border-t-4;
+}
+.bp-before {
+  border-top-color: #e54600;
+}
+.bp-after {
+  border-top-color: #002536;
+}
+.bp-before::before,
+.bp-after::before {
+  @apply block mb-2 text-sm font-bold uppercase tracking-widest;
+}
+.bp-before::before {
+  content: 'Avant';
+  color: #e54600;
+}
+.bp-after::before {
+  content: 'Après';
+  color: #002536;
+}
+</style>
+
 ---
 
 # Cucumber

@@ -98,6 +98,14 @@ Attention quand même, un Background trop long ou un tableau de cinquante lignes
 
 ## Gherkin : bonnes pratiques
 
+Connaître les mots-clés ne suffit pas, on peut écrire du Gherkin parfaitement valide et totalement inutile. Trois règles font la différence, chacune avec un avant et un après.
+
+Première règle, déclaratif plutôt qu'impératif. Le scénario de gauche décrit des clics, des champs, des boutons. Il raconte comment on utilise l'écran, pas ce que fait le système. Il casse dès qu'un bouton est renommé, et surtout on ne voit plus la règle, il n'y a aucune trace du cumul. À droite, on décrit le comportement, le quoi, et on laisse le comment aux step definitions.
+
+Deuxième règle, un comportement par scénario. À gauche, un scénario fourre-tout enchaîne plusieurs When et Then. Quand il échoue, impossible de savoir quelle règle est cassée, et son titre, virements, ne dit rien. À droite, deux scénarios, un When chacun, et un titre qui annonce la règle. Si le refus du conseiller casse, le cumul reste vert et on sait exactement où chercher.
+
+Troisième règle, le langage du métier. À gauche, une table, un montant en centimes, un endpoint, un code de statut. C'est notre test illisible du début, juste déguisé en Gherkin. Personne à la conformité ne peut le relire. À droite, les mots que le métier utilise lui-même. Si le trio ne peut pas lire le scénario à voix haute en réunion, il n'a pas sa place dans le fichier feature.
+
 ## Cucumber
 
 ## Cucumber Expressions
