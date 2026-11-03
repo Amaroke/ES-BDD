@@ -77,33 +77,58 @@ Pas de description partagée du comportement attendu
 
 # Le trio
 
-<div class="grid grid-cols-3 gap-8 mt-12">
-<div v-click>
-
-### Métier
-
-Pourquoi cette règle ?
-
+<div class="grid grid-cols-3 gap-6 mt-8">
+<div v-click class="trio-card">
+  <div class="trio-icon"><ph-briefcase-duotone /></div>
+  <div class="trio-role">Métier</div>
+  <div class="trio-question">« Pourquoi cette règle ? »</div>
+  <div class="trio-detail">Le besoin, la règle et son intention</div>
 </div>
-<div v-click>
-
-### Dev
-
-Comment, et à quel coût ?
-
+<div v-click class="trio-card">
+  <div class="trio-icon"><ph-code-duotone /></div>
+  <div class="trio-role">Dev</div>
+  <div class="trio-question">« Comment, et à quel coût ? »</div>
+  <div class="trio-detail">La faisabilité et les contraintes du système</div>
 </div>
-<div v-click>
-
-### Test / QA
-
-Et si… ?
-
+<div v-click class="trio-card">
+  <div class="trio-icon"><ph-magnifying-glass-duotone /></div>
+  <div class="trio-role">Test / QA</div>
+  <div class="trio-question">« Et si… ? »</div>
+  <div class="trio-detail">Les cas limites qui cassent la règle</div>
 </div>
 </div>
 
-<div v-click class="mt-12 text-center text-xl">
-Avant le code, autour d'exemples concrets
+<div v-click class="trio-example">
+  <ph-arrow-down-bold class="text-[#e54600]" />
+  Un exemple partagé : <strong>3 virements de 9 000 € le même jour</strong>
 </div>
+
+<style>
+.trio-card {
+  @apply p-6 rounded-xl bg-white shadow-md border-t-4 text-center;
+  border-top-color: #e54600;
+}
+.trio-icon {
+  @apply mx-auto mb-3 w-14 h-14 rounded-full flex items-center justify-center text-3xl;
+  background: #e6eef2;
+  color: #002536;
+}
+.trio-role {
+  @apply text-xl font-bold;
+  color: #002536;
+}
+.trio-question {
+  @apply mt-2 text-lg italic;
+}
+.trio-detail {
+  @apply mt-3 text-sm opacity-70;
+}
+.trio-example {
+  @apply mt-10 mx-auto w-fit px-6 py-3 rounded-full flex items-center gap-3 text-lg;
+  background: #e6eef2;
+  color: #002536;
+}
+</style>
 
 ---
 

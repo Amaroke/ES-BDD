@@ -38,7 +38,7 @@ Le dev demande comment la mettre en œuvre et à quel coût. Calculer un cumul j
 
 Le test ou la QA cherche les cas qui cassent : « et si… ? ». C'est exactement la question qui manquait dans l'histoire.
 
-Ces trois regards ne se croisent pas sur un document, mais sur des exemples concrets. Un exemple, on peut le discuter, le contester, et plus tard l'exécuter.
+Ces trois regards ne se croisent pas sur un document, mais sur des exemples concrets. Dans notre histoire, il aurait suffi de poser celui-ci sur la table : trois virements de 9 000 € le même jour. Un exemple, on peut le discuter, le contester, et plus tard l'exécuter.
 
 ## Le BDD
 
