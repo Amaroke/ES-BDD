@@ -559,7 +559,7 @@ cucumber.plugin=html:target/cucumber-report.html
 </div>
 
 <div v-click class="mt-6 text-center text-xl">
-Le wiki peut dire 10 000 €, le rapport, lui, ne peut pas mentir
+Contrairement au wiki, le rapport est vérifié à chaque exécution
 </div>
 
 <style>
