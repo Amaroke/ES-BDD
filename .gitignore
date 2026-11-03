@@ -1,4 +1,14 @@
 CLAUDE.md
-.claude/
+/.claude/
 docs/agents/
 .scratch/
+
+CONTEXT.md
+docs/adr/
+
+node_modules/
+dist/
+.slidev/
+*-export.pdf
+*-export.pptx
+*-export/
