@@ -512,12 +512,17 @@ public BigDecimal montant(String valeur) {
 
 # Rapports et documentation vivante
 
-<div class="grid grid-cols-[3fr_2fr] gap-8 mt-2 items-center">
+<div class="grid grid-cols-[3fr_2fr] gap-8 items-center">
+<div>
 
 <div class="rp-report">
   <div class="rp-header">
     <span>Feature: Validation des virements par un conseiller</span>
     <span class="rp-summary"><span class="rp-ok">3 ✓</span> <span class="rp-ko">1 ✗</span></span>
+  </div>
+  <div class="rp-stats">
+    <div class="rp-bar"><div class="rp-bar-ok"></div></div>
+    <span>4 scénarios · 12 steps · 75 % · 0,8 s</span>
   </div>
   <div class="rp-scenario"><ph-check-circle-fill class="rp-ok" /> Cumul de la journée : 0 € puis 9 000 €</div>
   <div class="rp-scenario"><ph-check-circle-fill class="rp-ok" /> Cumul de la journée : 9 000 € puis 1 000 €</div>
@@ -529,15 +534,21 @@ public BigDecimal montant(String valeur) {
   <div class="rp-scenario"><ph-check-circle-fill class="rp-ok" /> Refus du conseiller</div>
 </div>
 
+```properties
+cucumber.plugin=html:target/cucumber-report.html
+```
+
+</div>
+
 <div class="gk-legend">
   <div v-click><code>Lisible</code> les phrases du trio, pas du code</div>
   <div v-click><code>Exécutée</code> vérifiée à chaque build</div>
-  <div v-click><code>Toujours vraie</code> sinon le build est rouge</div>
+  <div v-click><code>Vraie</code> sinon le build est rouge</div>
 </div>
 
 </div>
 
-<div v-click class="mt-10 text-center text-xl">
+<div v-click class="mt-6 text-center text-xl">
 Le wiki peut dire 10 000 €, le rapport, lui, ne peut pas mentir
 </div>
 
@@ -547,15 +558,28 @@ Le wiki peut dire 10 000 €, le rapport, lui, ne peut pas mentir
   border-top-color: #002536;
 }
 .rp-header {
-  @apply flex justify-between items-center px-4 py-3 font-bold;
+  @apply flex justify-between items-center px-4 py-2 font-bold;
   background: #e6eef2;
   color: #002536;
 }
 .rp-summary {
   @apply flex gap-3;
 }
+.rp-stats {
+  @apply flex items-center gap-3 px-4 py-2 text-xs border-b border-gray-100;
+  color: #002536;
+}
+.rp-bar {
+  @apply flex-1 h-2 rounded-full overflow-hidden;
+  background: #e54600;
+}
+.rp-bar-ok {
+  @apply h-full;
+  width: 75%;
+  background: #15803d;
+}
 .rp-scenario {
-  @apply flex items-center gap-2 px-4 py-2 border-b border-gray-100;
+  @apply flex items-center gap-2 px-4 py-1 border-b border-gray-100;
 }
 .rp-failed {
   @apply flex-col items-start;

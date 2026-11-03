@@ -138,7 +138,9 @@ Il en existe d'autres, {float} pour les décimaux, {word} pour un mot sans espac
 
 Quand Cucumber exécute les scénarios, il produit un rapport. Voilà à quoi il ressemble pour notre feature de validation des virements.
 
-En haut, la feature et le bilan, trois scénarios verts, un rouge. En dessous, chaque scénario avec son statut. Les trois premiers viennent de notre Scenario Outline, une ligne du tableau Examples, un scénario dans le rapport.
+Ce rapport, Cucumber le génère tout seul. Une ligne de configuration, le plugin html, et à chaque exécution on obtient un seul fichier HTML, autonome, qu'on peut ouvrir dans un navigateur ou envoyer par mail. Pas de serveur, pas d'outil à installer.
+
+En haut, la feature et le bilan, trois scénarios verts, un rouge. Juste en dessous, les statistiques, le nombre de scénarios et de steps, le taux de succès et la durée d'exécution. En dessous, chaque scénario avec son statut. Les trois premiers viennent de notre Scenario Outline, une ligne du tableau Examples, un scénario dans le rapport.
 
 Le rouge, c'est notre histoire du début. 9 000 € puis 9 000 € dans la journée, le scénario attendait une validation, le code a exécuté le virement. Le rapport dit quel step a échoué, ce qui était attendu et ce qui a été obtenu. Et ce bug est détecté avant la livraison, pas six mois après en production.
 
@@ -148,7 +150,7 @@ Elle est lisible. Ce sont les phrases écrites par le trio, le métier ou la con
 
 Elle est exécutée. Elle n'est pas écrite une fois puis oubliée, elle est vérifiée à chaque build.
 
-Et elle est toujours vraie. Si le code change et que la doc ne correspond plus, le build est rouge. On est obligé de corriger l'un ou l'autre.
+Et elle est vraie. Si le code change et que la doc ne correspond plus, le build est rouge. On est obligé de corriger l'un ou l'autre.
 
 Repensez au wiki du début, qui annonçait 10 000 € alors que le code appliquait 15 000 €. Avec des scénarios exécutés, cet écart ne peut pas passer inaperçu. Le rapport ne peut pas mentir sur ce que fait le système.
 
