@@ -21,7 +21,6 @@
   - 10 000 €
   - 10 001 €
   - livré
-- -> Réclamer des pouces sur Teams si d'accord avec le dev
 - Six mois après
   - 3 virements de 9 000 €
   - même bénéficiaire
@@ -46,7 +45,6 @@
   - lue avec son contexte
 - Tests illisibles
   - `assertTrue(rule.applies(new Transfer(1_000_001L)))`
-  - centimes
   - un seul virement
   - aucun mot métier
   - impossible pour la conformité de voir qu'il manque le cumul
@@ -69,13 +67,11 @@
   - cumul journalier ≠ simple test de montant
 - Test / QA
   - "et si… ?"
-  - la question manquante de l'histoire
+  - la question manquante
 - Point de rencontre
   - un exemple concret
   - 3 virements de 9 000 € le même jour
 - Un exemple se discute
-- Un exemple se conteste
-- Un exemple s'exécute
 
 ## Le BDD
 
