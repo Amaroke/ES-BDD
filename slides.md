@@ -54,7 +54,7 @@ class: text-left
 </v-clicks>
 
 <div v-click class="mt-10 text-center text-xl">
-Le métier parlait d'un cumul. Le code, d'un virement.
+Le métier parlait d'un cumul et pas d'un virement !
 </div>
 
 ---
@@ -65,12 +65,18 @@ Le métier parlait d'un cumul. Le code, d'un virement.
 
 - **Specs floues** : chacun interprète la phrase avec son contexte et son évidence
 - **Tests illisibles par le métier** : `assertTrue(rule.applies(new Transfer(1_000_001L)))`
-- **Documentation obsolète** : le wiki dit 10 000 €, le code applique 15 000 €
+- **Documentation obsolète** : le wiki dit 10 000 €, le code applique désormais 15 000 €
 
 </v-clicks>
 
-<div v-click class="mt-12 text-center text-xl">
+<div v-click class="mt-10 text-center text-xl">
 Pas de description partagée du comportement attendu
+</div>
+
+<div v-click class="mt-8 flex justify-center items-center gap-6 text-lg">
+  <span class="px-5 py-2 rounded-full bg-[#e6eef2] text-[#002536]"><strong>5 min</strong> de discussion</span>
+  <span class="opacity-60">ou</span>
+  <span class="px-5 py-2 rounded-full bg-[#fde8dd] text-[#e54600]"><strong>un incident</strong> de prod</span>
 </div>
 
 ---
@@ -99,7 +105,6 @@ Pas de description partagée du comportement attendu
 </div>
 
 <div v-click class="trio-example">
-  <ph-arrow-down-bold class="text-[#e54600]" />
   Un exemple partagé : <strong>3 virements de 9 000 € le même jour</strong>
 </div>
 

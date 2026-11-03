@@ -2,17 +2,19 @@
 
 ## Page de garde
 
-Pour ceux qui me connaisse pas Hugo Mathieu Steinbach, analyste développeur à la BIL aujourd'hui je vous fais une présentation sur le BDD, le Behavior Driven Development. Dans le cadre de l'Explore & Share.
+Pour ceux qui me connaisse pas, Hugo, analyste développeur à la BIL aujourd'hui je vous fais une présentation sur le BDD, le Behavior Driven Development. Dans le cadre de l'Explore & Share.
 
-## Une règle limpide
+## Un problème courant
 
 À la Banque, une demande arrive, "tout virement de plus de 10 000 € doit être validé par un conseiller". Difficile de faire plus clair.
 
-Le dev implémente en respectant le principe de TDD : si le montant dépasse 10 000 €, le virement part en validation. Les tests couvrent 9 999 €, 10 000 € et 10 001 €. On livre.
+Le dev implémente en respectant le principe de TDD, si le montant dépasse 10 000 €, le virement part en validation. Les tests couvrent 9 999 €, 10 000 € et 10 001 €. On livre.
 
-Six mois plus tard, un audit remonte un cas, un client a envoyé trois virements de 9 000 € au même bénéficiaire, dans la même journée. 27 000 € sont partis sans qu'aucun conseiller ne les voie.
+-> Réclamer des pouces sur Teams si on est d'accord avec le dev.
 
-Pour le métier, la règle portait évidemment sur le cumul, c'est tout l'intérêt d'un contrôle anti-fraude. Pour le dev, la phrase parlait d'un virement. Les deux lectures sont défendables. Personne n'a mal travaillé. (Bon en vrai le dev a mal travaillé et où sont les tests QA, mais c'est pas le sujet.)
+Six mois plus tard, on a un cas qui remonte, un client a envoyé trois virements de 9 000 € au même bénéficiaire, dans la même journée. 27 000 € sont partis aucun conseiller n'a approuvé.
+
+Pour le métier, la règle portait évidemment sur le cumul, c'est tout l'intérêt d'un contrôle anti-fraude. Pour le dev, la phrase parlait d'un virement. Les deux interpretations sont défendables.
 
 Ce qui a manqué, c'est une seule question posée au bon moment, avec un exemple : « et trois virements de 9 000 € dans la journée, on fait quoi ? ». Cinq minutes de discussion avant le développement, contre un incident d'audit après.
 
