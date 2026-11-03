@@ -16,7 +16,7 @@ Six mois plus tard, on a un cas qui remonte, un client a envoyé trois virements
 
 Pour le métier, la règle portait évidemment sur le cumul, c'est tout l'intérêt d'un contrôle anti-fraude. Pour le dev, la phrase parlait d'un virement. Les deux interpretations sont défendables.
 
-Ce qui a manqué, c'est une seule question posée au bon moment, avec un exemple : « et trois virements de 9 000 € dans la journée, on fait quoi ? ». Cinq minutes de discussion avant le développement, contre un incident d'audit après.
+Ce qui a manqué, c'est une seule question posée au bon moment, avec un exemple, "trois virements de 9 000 € dans la journée, c'est ok ou non ?". Cinq minutes de discussion avant le développement, contre un incident après.
 
 ## Le problème que résout le BDD
 
@@ -29,6 +29,8 @@ Les tests illisibles par le métier. Le dev avait des tests, mais ils ressemblai
 La documentation obsolète. Même quand la règle est écrite quelque part, le wiki dérive. Il annonce 10 000 €, le seuil a été relevé à 15 000 € depuis, et seul le code fait foi.
 
 Le point commun, il n'existe pas de description du comportement attendu que le métier, le dev et le test partagent et peuvent tous vérifier.
+
+Et le coût de ce manque est très déséquilibré. Avant le développement, lever l'ambiguïté prend cinq minutes de discussion. Après la mise en production, c'est un incident, un correctif en urgence et parfois un audit.
 
 ## Le trio
 
