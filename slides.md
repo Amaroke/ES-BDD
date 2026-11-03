@@ -39,7 +39,35 @@ class: text-left
 
 ---
 
-# Accroche
+# Vous avez sûrement déjà vécu ça
+
+<div class="grid grid-cols-3 gap-6 mt-10">
+<div v-click class="p-5 rounded-lg bg-blue-50">
+
+**Le métier demande**
+
+« Le client doit pouvoir annuler un virement »
+
+</div>
+<div v-click class="p-5 rounded-lg bg-blue-50">
+
+**Le dev comprend**
+
+Un bouton « Annuler » sur tous les virements
+
+</div>
+<div v-click class="p-5 rounded-lg bg-red-50">
+
+**En production**
+
+Le virement « annulé » est déjà parti
+
+</div>
+</div>
+
+<div v-click class="mt-12 text-center text-xl">
+Personne n'avait tort. Personne ne parlait du même virement.
+</div>
 
 ---
 

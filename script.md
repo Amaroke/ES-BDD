@@ -4,7 +4,21 @@ Discours de l'orateur, une section par slide, dans l'ordre du deck.
 
 ## Parler le même langage, du besoin au code
 
-## Accroche
+## Vous avez sûrement déjà vécu ça
+
+Je vais vous raconter une histoire. Elle s'est passée à la Banque, mais je suis sûr que vous en avez déjà vécu une version chez vous.
+
+Un jour, le métier remonte un besoin simple : « le client doit pouvoir annuler un virement ». La phrase est claire, tout le monde est d'accord, le ticket part en développement.
+
+Le dev fait exactement ce qui est écrit. Il ajoute un bouton « Annuler » sur l'écran de détail de chaque virement. Les tests passent, la recette valide l'écran, on livre.
+
+Quelques jours après la mise en production, les premiers appels arrivent au service client. Des clients ont cliqué sur « Annuler », l'application leur a affiché « Virement annulé », et pourtant l'argent est bien arrivé chez le bénéficiaire. Un virement immédiat, une fois émis, ne se rappelle pas.
+
+En réalité, le métier pensait uniquement aux virements programmés, ceux qui n'ont pas encore été exécutés. Pour lui, c'était évident. Pour le dev, rien dans la phrase ne le disait. Et personne n'a pensé à poser la question avec un exemple concret.
+
+Résultat : un correctif en urgence, le bouton masqué en production, deux sprints pour refaire la fonctionnalité correctement, et des clients mécontents.
+
+Personne n'avait tort. Chacun a fait son travail sérieusement. Simplement, personne ne parlait du même virement. C'est exactement ce problème que le BDD cherche à résoudre.
 
 ## Le problème que résout le BDD
 
