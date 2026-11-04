@@ -1185,13 +1185,208 @@ L'IA fait gagner du temps, mais chaque étape est controlée par l'équipe.
 
 ---
 layout: cover
+class: text-left
 ---
 
+<div class="text-sm uppercase tracking-[0.35em] opacity-60 mb-6">Explore & Share</div>
+
 # Démo Java
+
+<div class="text-xl opacity-80 mt-6">Les skills BDD en action</div>
+
+<style>
+.slidev-layout.cover {
+  background: radial-gradient(circle at 85% 15%, #bfdbfe 0%, transparent 50%),
+    linear-gradient(135deg, #ffffff 0%, #eef4ff 100%) !important;
+}
+.slidev-layout.cover,
+.slidev-layout.cover h1,
+.slidev-layout.cover div {
+  color: #0f172a !important;
+}
+.slidev-layout.cover h1 {
+  font-size: 3.2rem;
+  line-height: 1.15;
+  max-width: 80%;
+}
+</style>
+
+<!--
+- Avant la démo
+  - ES-BDD-demo ouvert dans VS Code
+  - Claude Code lancé à la racine du dépôt
+  - premier message "Reply in English" pour des réponses en anglais
+  - une branche par étape = état de départ de l'étape
+  - après chaque changement de branche `.\mvnw.cmd -q clean test-compile`
+  - target garde sinon les anciennes features
+  - prise ratée → `git reset --hard` puis `git clean -fd` et recommencer
+  - zoom VS Code 2 crans / thème clair / notifications coupées
+-->
 
 ---
 
 # Les skills de la démo
+
+<div class="grid grid-cols-2 gap-x-10 gap-y-3 mt-6 text-lg">
+<div><code>/gherkin-writer</code> user story → feature</div>
+<div><code>/gherkin-review</code> relecture du Gherkin</div>
+<div><code>/step-glue</code> step definitions Java</div>
+<div><code>/bdd-report</code> rapport en langage métier</div>
+</div>
+
+<div v-click class="mt-10 p-4 rounded-xl bg-white shadow-md">
+<div class="font-bold"><code>docs/gherkin-best-practices.md</code></div>
+<div class="opacity-70 mt-1">Référence commune, propre à l'équipe, qui évolue avec elle</div>
+</div>
+
+<div v-click class="mt-6 text-sm opacity-70">
+Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthode parmi d'autres
+<div class="mt-1">Autres exemples : <code>writing-skills</code> de Superpowers, <code>skill-creator</code> d'Anthropic</div>
+</div>
+
+<!--
+- 4 skills = une par étape du cycle vu avant
+  - gherkin-writer = user story → feature Cucumber
+  - gherkin-review = relit une feature selon les bonnes pratiques et propose une réécriture
+  - step-glue = écrit les step definitions Java des steps sans glue
+  - bdd-report = lance les tests / rapport HTML / échecs résumés en langage métier
+- Détail de chaque skill dans les 4 slides suivantes avec sa vidéo
+- Fichier des bonnes pratiques
+  - référence partagée par gherkin-writer et gherkin-review
+  - déclaratif / un comportement par scénario / langage métier...
+  - pas figé = à adapter à l'équipe et au contexte
+  - vocabulaire du domaine / conventions maison / niveau de détail
+  - évolue avec l'équipe au fil des rétros et des revues
+  - on change le fichier / les skills suivent sans être réécrits
+- Écriture des skills
+  - j'ai utilisé /writing-for-agents de Matt Pocock
+  - un skill pour écrire des skills
+  - il existe plein d'autres manières d'encadrer la création de ses skills
+  - writing-skills de Superpowers = équivalent / approche TDD
+    - scénario de test / l'agent échoue sans le skill / on écrit le skill / on vérifie
+  - skill-creator d'Anthropic = crée un skill et le mesure avec des évals
+  - l'important = des étapes claires / une condition de fin / un humain qui relit
+-->
+
+---
+
+# /gherkin-writer
+
+<div class="absolute top-14 right-14 text-xl">User story → feature Cucumber</div>
+
+<DemoVideo name="demo-gherkin-writer" />
+
+<!--
+- Premier skill = gherkin-writer
+- Rôle = user story → feature Cucumber
+- Ce que fait le skill
+  - 4 étapes / chacune avec une condition de fin
+  - règle ambiguë ou limite sans exemple = question avant d'écrire
+  - les règles métier viennent du trio
+  - rédaction selon les bonnes pratiques vues en théorie
+  - rendu = table règle → scénario + steps sans step definition
+- Étape 1 user story et gherkin-writer
+  - `git switch demo/1-gherkin-writer`
+  - aucune feature ni step definition
+  - ouvrir `demo/user-story.md`
+  - règle = seuil 10 000 € par jour et par client
+  - cumul = déjà viré + nouveau virement
+  - égal au seuil = passe sans validation
+  - tableau = exemples issus de la discussion du trio
+  - lancer `/gherkin-writer`
+  - montrer la feature créée dans `src/test/resources/features/`
+  - table règle → scénario
+  - steps sans step definition listés
+  - message = l'IA rédige / le métier relit
+-->
+
+---
+
+# /gherkin-review
+
+<div class="absolute top-14 right-14 text-xl">Feature → écarts et réécriture</div>
+
+<DemoVideo name="demo-gherkin-review" />
+
+<!--
+- Deuxième skill = gherkin-review
+- Rôle = relit une feature selon les bonnes pratiques et propose une réécriture
+- Même fichier de bonnes pratiques que gherkin-writer
+- Étape 2 gherkin-review
+  - `git switch demo/2-gherkin-review`
+  - ouvrir `demo/transfer_approval_draft.feature`
+  - écrit à la main / volontairement mauvais
+  - clics et saisies = impératif
+  - deux When et deux Then = plusieurs comportements
+  - EXECUTED et POST /api = langage technique
+  - lancer `/gherkin-review demo/transfer_approval_draft.feature`
+  - montrer les écarts règle par règle
+  - montrer la réécriture proposée
+  - refuser l'application pour garder le fichier de démo
+  - message = mêmes bonnes pratiques que la partie théorique
+-->
+
+---
+
+# /step-glue
+
+<div class="absolute top-14 right-14 text-xl">Steps undefined → step definitions Java</div>
+
+<DemoVideo name="demo-step-glue" />
+
+<!--
+- Troisième skill = step-glue
+- Rôle = écrit les step definitions Java des steps sans glue
+- Étape 3 step-glue
+  - `git switch demo/3-step-glue`
+  - feature présente / aucune step definition
+  - lancer `/step-glue`
+  - Cucumber liste les steps undefined
+  - montrer `TransferSteps.java` généré
+  - steps minces = un appel au domaine ou une assertion
+  - tests relancés = plus aucun step undefined
+  - un scénario en échec
+  - message = le dev relit / corrige / assume
+-->
+
+---
+
+# /bdd-report
+
+<div class="absolute top-14 right-14 text-xl">Tests → rapport en langage métier</div>
+
+<DemoVideo name="demo-bdd-report" />
+
+<!--
+- Quatrième skill = bdd-report
+- Rôle = lance les tests / rapport HTML / échecs résumés en langage métier
+- Étape 4 bdd-report
+  - `git switch demo/4-bdd-report`
+  - lancer `/bdd-report`
+  - script = tests + rapport HTML + résultats JSON
+  - bilan = 2 verts / 1 rouge
+  - règle cassée en phrase métier
+  - ligne 9 000 € puis 9 000 €
+  - attendu pending approval / obtenu executed
+  - cause pointée dans `Account.issue`
+  - ouvrir `target/cucumber-report.html` dans le navigateur
+  - scénario rouge déplié
+  - message = l'IA diagnostique / l'humain tranche
+- Étape 5 correction humaine
+  - `git switch demo/5-fix`
+  - ouvrir `src/main/java/com/bank/transfer/Account.java`
+  - bug = seul le nouveau montant comparé au seuil
+  - corriger la condition avec `transferredToday.add(amount).compareTo(threshold) > 0`
+  - lancer `.\mvnw.cmd test`
+  - build vert
+  - message = l'histoire du début détectée avant la prod
+- Étape 6 secours
+  - `git switch demo/6-green`
+  - version corrigée si la correction en direct échoue
+  - `.\mvnw.cmd test` = vert
+- Après la démo
+  - `git switch main`
+-->
 
 ---
 
@@ -1199,7 +1394,11 @@ layout: cover
 
 ---
 
-# Une stratégie, pas un outil
+# Conclusion
+
+<!--
+Insisté sur le "Stratégie pas outil"
+-->
 
 ---
 layout: center
