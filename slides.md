@@ -39,6 +39,13 @@ class: text-left
 }
 </style>
 
+<!--
+- Hugo
+- Analyste développeur à la BIL
+- Présentation BDD
+- Explore & Share décembre 2026
+-->
+
 ---
 
 # Un problème courant
@@ -49,9 +56,9 @@ class: text-left
 
 <v-clicks>
 
-- **Implémenté** : si montant > 10 000 €, alors validation
-- **Testé, recetté, livré** : tout est vert
-- **Six mois plus tard** : trois virements de 9 000 € le même jour, aucune validation
+- **Implémenté** : si montant > 10 000 € pour un virement, alors validation
+- **Testé & livré** : tout est vert
+- **Un mois plus tard** : trois virements de 9 000 € le même jour, aucune validation
 
 </v-clicks>
 
@@ -64,6 +71,31 @@ Le métier parlait d'un cumul et pas d'un virement !
   <span class="opacity-60">VS</span>
   <span class="px-5 py-2 rounded-full bg-[#fde8dd] text-[#e54600]"><strong>un incident</strong> de prod</span>
 </div>
+
+<!--
+- Demande du métier
+  - "tout virement de plus de 10 000 € validé par un conseiller"
+- Dev en propre en TDD
+  - montant > 10 000 € pour un virement → validation
+- Tests
+  - 9 999 €
+  - 10 000 €
+  - 10 001 €
+  - livré
+- Un mois après
+  - 3 virements de 9 000 €
+  - même bénéficiaire
+  - même jour
+- 27 000 € partis sans aucune validation
+- Métier
+  - cumul, évident pour un contrôle anti-fraude
+- Dev
+  - un seul virement, pas suffisament de contexte pour comprendre la règle
+- Deux lectures défendables
+- Manque une question avec un exemple
+  - "3 × 9 000 € dans la journée ok ou non ?"
+- 5 min de discussion avant vs un incident après
+-->
 
 ---
 
@@ -80,6 +112,25 @@ Le métier parlait d'un cumul et pas d'un virement !
 <div v-click class="mt-10 text-center text-xl">
 Pas de description partagée du comportement attendu
 </div>
+
+<!--
+- Pas un cas isolé
+- Trois problèmes courants
+- Specs floues
+  - phrase précise pour son auteur seulement
+  - lue avec son contexte
+- Tests illisibles
+  - `assertTrue(rule.applies(new Transfer(1_000_001L)))`
+  - un seul virement
+  - aucun mot métier
+  - impossible pour la conformité de voir qu'il manque le cumul
+- Doc obsolète
+  - wiki à 10 000 €
+  - code à 15 000 €
+  - seul le code fait foi
+- Point commun
+  - aucune description partagée et vérifiable du comportement attendu
+-->
 
 ---
 
@@ -107,7 +158,7 @@ Pas de description partagée du comportement attendu
 </div>
 
 <div v-click class="trio-example">
-  Un exemple partagé : <strong>3 virements de 9 000 € le même jour</strong>
+  Un scénario partagé : <strong>3 virements de 9 000 € le même jour</strong>
 </div>
 
 <style>
@@ -137,9 +188,28 @@ Pas de description partagée du comportement attendu
 }
 </style>
 
+<!--
+- Trois rôles réunis avant le code
+- Métier
+  - pourquoi la règle
+  - lutte anti-fraude
+  - cumul évident
+- Dev
+  - comment et à quel coût
+  - cumul journalier ≠ simple test de montant
+  - aide à la formulation du Gherkin
+- Test / QA
+  - "et si… ?"
+  - la question manquante
+- Point de rencontre
+  - un exemple concret
+  - 3 virements de 9 000 € le même jour
+- Un exemple se discute
+-->
+
 ---
 
-# Le BDD
+# Le BDD, évolution du TDD
 
 <div class="grid grid-cols-[1fr_auto_1fr] gap-6 items-center mt-6 mb-12">
 <div v-click class="bdd-card">
@@ -188,6 +258,25 @@ Pas de description partagée du comportement attendu
 }
 </style>
 
+<!--
+- Évolution du TDD
+- TDD
+  - test avant le code
+  - parle au dev seulement
+  - vérifie ce que le dev a compris
+  - pas ce que le métier voulait
+- BDD
+  - "le système se comporte-t-il comme attendu ?"
+  - comportement attendu d'abord
+  - implémentation ensuite
+- Exemples dans la langue du métier
+  - lisibles par la conformité
+- Collaboration avant technique de test
+- Tests automatisés = conséquence de la conversation du trio
+- Le dev implémente le code pour que les scénarios passent
+- Le dev peut toujours faire du TDD pour les parties techniques de l'implémentations
+-->
+
 ---
 
 # Une stratégie, pas un outil
@@ -196,8 +285,8 @@ Pas de description partagée du comportement attendu
 <div v-click class="strat-card">
   <div class="strat-icon"><ph-flag-checkered-duotone /></div>
   <div class="strat-label">Décidé dès le début</div>
-  <div class="strat-detail">Tenu jusqu'au bout, à chaque règle et chaque évolution</div>
-  <div class="strat-result">Des scénarios qui protègent</div>
+  <div class="strat-detail">À tenir tout au long du projet</div>
+  <div class="strat-result">Des scénarios qui définissent le comportement</div>
 </div>
 <div v-click class="strat-card strat-card-accent">
   <div class="strat-icon strat-icon-accent"><ph-warning-duotone /></div>
@@ -246,6 +335,32 @@ Cucumber et la suite de la présentation sont des outils, le BDD est un engageme
 }
 </style>
 
+<!--
+- Le BDD ne s'installe pas comme une librairie
+- Stratégie d'équipe décidée en début de projet
+- Décidé dès le début
+  - trio réuni à chaque nouvelle règle
+  - scénarios avant le code
+  - scénarios qui évoluent avec le code
+  - seuil 10 000 € → 15 000 € = scénario d'abord puis code
+  - scénarios toujours vrais
+  - comportement protégé
+- Ajouté en cours de route
+  - scénarios écrits après le code pour cocher une case
+  - abandonnés au premier rush
+  - rouges ou désactivés
+  - tests de décoration
+  - illusion de spec partagée
+- Vécu
+  - bonne idée sur le papier
+  - QA pas impliquée
+  - scénarios de devs pour devs
+  - sans le comportement attendu
+- Gherkin / Cucumber / IA = outils
+- Inutiles sans l'engagement du trio
+- Suite de la présentation en Java mais on peut utiliser différentes stacks
+-->
+
 ---
 
 # Gherkin
@@ -274,9 +389,42 @@ Feature: Validation des virements par un conseiller
 
 </div>
 
+<!--
+- Langage des exemples BDD
+- Pas un langage de programmation
+- Texte structuré par des mots-clés
+- Mots-clés en anglais
+- Phrases en français ou dans la langue du métier
+- Feature
+  - la fonctionnalité
+  - validation des virements
+- Scenario
+  - un exemple concret
+  - cumul > 10 000 €
+- Given
+  - le contexte
+  - 9 000 € déjà virés
+  - seuil 10 000 €
+- And
+  - évite de répéter Given
+- When
+  - l'action
+  - un seul par scénario
+  - nouveau virement de 9 000 €
+- Then
+  - résultat attendu
+  - validation d'un conseiller
+- But
+  - comme And pour un résultat surprenant
+  - premier virement toujours exécuté
+- Lisible et contestable par le métier
+- L'exemple manquant de l'histoire
+- Exécutable avec Cucumber juste après
+-->
+
 ---
 
-# Gherkin : Background, Outline
+# Gherkin
 
 <div class="grid grid-cols-[3fr_2fr] gap-8 mt-2 items-center">
 
@@ -300,23 +448,48 @@ Feature: Validation des virements par un conseiller
 
 <div class="gk-legend">
   <div :class="{ 'gk-on': $clicks === 1 }"><code>Background</code> le contexte commun à tous les scénarios</div>
-  <div :class="{ 'gk-on': $clicks === 2 }"><code>Scenario Outline</code> un modèle de scénario</div>
+  <div :class="{ 'gk-on': $clicks === 2 }"><code>Scenario Outline</code> un modèle de scénario permettant <code>Examples</code></div>
   <div :class="{ 'gk-on': $clicks === 3 }"><code>&lt;cumul&gt;</code> un paramètre du modèle</div>
   <div :class="{ 'gk-on': $clicks === 4 }"><code>Examples</code> une ligne, un scénario exécuté</div>
 </div>
 
 </div>
 
+<!--
+- Plusieurs scénarios sur une règle → répétitions
+- Background
+  - contexte commun à tous les scénarios
+  - seuil 10 000 € écrit une fois
+  - rejoué avant chaque scénario
+- Scenario Outline
+  - modèle de scénario permettant de générer plusieurs scénarios
+  - phrases fixes
+  - valeurs variables
+  - variables entre chevrons
+  - cumul / montant / statut
+- Examples
+  - tableau qui alimente le modèle
+  - une ligne = un scénario
+  - 9 000 € seul → exécuté
+  - 9 000 € + 1 000 € → pile 10 000 € → exécuté
+  - règle = plus de 10 000 €
+  - 9 000 € + 9 000 € → validation
+  - table de décision
+  - une ligne de plus sans toucher au reste
+  - On paramètre les valeurs en entrées et en sortie
+-->
+
+---
+clicks: 5
 ---
 
-# Gherkin : bonnes pratiques
+# Gherkin
 
-<v-switch>
-<template #0>
+<div v-if="$clicks < 2">
 
-<div class="bp-title">Déclaratif plutôt qu'impératif</div>
+<div class="bp-title">Bonnes pratiques</div>
 <div class="grid grid-cols-2 gap-6">
-<div class="bp-before">
+<div class="bp-before" data-label="Impératif" :class="{ 'bp-struck': $clicks >= 1 }">
 
 ```gherkin
 Given je me connecte en tant que "client"
@@ -327,7 +500,7 @@ Then je vois "Validation requise"
 ```
 
 </div>
-<div class="bp-after">
+<div class="bp-after" data-label="Déclaratif" :class="{ 'bp-hidden': $clicks < 1 }">
 
 ```gherkin
 Given un client a déjà viré 9 000 € aujourd'hui
@@ -338,12 +511,16 @@ Then le virement attend un conseiller
 </div>
 </div>
 
-</template>
-<template #1>
+<div class="bp-why" :class="{ 'bp-hidden': $clicks < 1 }">
+  <span>Le scénario décrit la règle, pas l'écran. Il reste vrai quand l'interface change et le métier peut le relire.</span>
+</div>
 
-<div class="bp-title">Un comportement par scénario</div>
+</div>
+<div v-if="$clicks >= 2 && $clicks < 4">
+
+<div class="bp-title">Bonnes pratiques</div>
 <div class="grid grid-cols-2 gap-6">
-<div class="bp-before">
+<div class="bp-before" data-label="Plusieurs comportements" :class="{ 'bp-struck': $clicks >= 3 }">
 
 ```gherkin
 Scenario: Virements
@@ -356,7 +533,7 @@ Scenario: Virements
 ```
 
 </div>
-<div class="bp-after">
+<div class="bp-after" data-label="Un comportement" :class="{ 'bp-hidden': $clicks < 3 }">
 
 ```gherkin
 Scenario: Cumul au-delà de 10 000 €
@@ -373,12 +550,16 @@ Scenario: Refus du conseiller
 </div>
 </div>
 
-</template>
-<template #2>
+<div class="bp-why" :class="{ 'bp-hidden': $clicks < 3 }">
+  <span>Un scénario en échec pointe une seule règle cassée. Chaque scénario se lit et s'exécute seul.</span>
+</div>
 
-<div class="bp-title">Le langage du métier</div>
+</div>
+<div v-if="$clicks >= 4">
+
+<div class="bp-title">Bonnes pratiques</div>
 <div class="grid grid-cols-2 gap-6">
-<div class="bp-before">
+<div class="bp-before" data-label="Langage technique" :class="{ 'bp-struck': $clicks >= 5 }">
 
 ```gherkin
 Given TRANSFER.AMOUNT = 900000
@@ -387,7 +568,7 @@ Then status = "PENDING_APPROVAL"
 ```
 
 </div>
-<div class="bp-after">
+<div class="bp-after" data-label="Langage métier" :class="{ 'bp-hidden': $clicks < 5 }">
 
 ```gherkin
 Given un client a déjà viré 9 000 € aujourd'hui
@@ -398,8 +579,11 @@ Then le virement attend un conseiller
 </div>
 </div>
 
-</template>
-</v-switch>
+<div class="bp-why" :class="{ 'bp-hidden': $clicks < 5 }">
+  <span>Le métier et la conformité relisent les scénarios. Les détails techniques restent dans le code des steps.</span>
+</div>
+
+</div>
 
 <style>
 .bp-title {
@@ -416,19 +600,66 @@ Then le virement attend un conseiller
 .bp-after {
   border-top-color: #002536;
 }
+.bp-before,
+.bp-after {
+  transition: opacity 0.4s;
+}
+.bp-hidden {
+  opacity: 0;
+}
+.bp-why {
+  @apply mt-6 mx-auto w-fit px-6 py-2 rounded-full flex items-center gap-3 text-base;
+  background: #e6eef2;
+  color: #002536;
+  transition: opacity 0.4s;
+}
+.bp-struck {
+  opacity: 0.5;
+}
+.bp-struck pre span {
+  text-decoration: line-through;
+  text-decoration-color: #e54600;
+  text-decoration-thickness: 2px;
+}
 .bp-before::before,
 .bp-after::before {
   @apply block mb-2 text-sm font-bold uppercase tracking-widest;
+  content: attr(data-label);
 }
 .bp-before::before {
-  content: 'Avant';
   color: #e54600;
 }
 .bp-after::before {
-  content: 'Après';
   color: #002536;
 }
 </style>
+
+<!--
+- Gherkin valide ≠ Gherkin utile
+- Trois règles avant / après
+- Déclaratif plutôt qu'impératif
+  - avant = clics / champs / boutons
+  - l'écran et pas le système
+  - casse au renommage d'un bouton
+  - plus aucune trace du cumul
+  - après = le quoi
+  - le comment va aux step definitions
+- Un comportement par scénario
+  - avant = fourre-tout
+  - plusieurs When / Then
+  - titre vide de sens
+  - échec = impossible de savoir quelle règle casse
+  - après = deux scénarios
+  - un When chacun
+  - titre = la règle
+  - refus du conseiller rouge mais cumul toujours vert
+- Le langage du métier
+  - avant = centimes / endpoint / code de statut
+  - le test illisible du début déguisé en Gherkin
+  - après = les mots du métier
+  - test = lisible à voix haute en réunion par le trio
+  - sinon hors du fichier feature
+-->
 
 ---
 
@@ -443,19 +674,19 @@ Then le virement attend un conseiller
 ```
 
 ```java {all|1-4|6-9|11-14|all}{at:1}
-@Given("un client a déjà viré {montant} aujourd'hui")
-public void dejaVire(BigDecimal montant) {
-    compte.enregistrerVirement(montant);
+@Given("un client a déjà viré {amount} aujourd'hui")
+public void alreadyTransferred(BigDecimal amount) {
+    account.recordTransfer(amount);
 }
 
-@When("il émet un nouveau virement de {montant}")
-public void emet(BigDecimal montant) {
-    virement = compte.emettre(montant);
+@When("il émet un nouveau virement de {amount}")
+public void issueTransfer(BigDecimal amount) {
+    transfer = account.issue(amount);
 }
 
 @Then("le virement attend un conseiller")
-public void attendValidation() {
-    assertEquals(EN_ATTENTE, virement.statut());
+public void awaitsApproval() {
+    assertEquals(PENDING_APPROVAL, transfer.status());
 }
 ```
 
@@ -473,6 +704,33 @@ Même phrase des deux côtés : Cucumber appelle la méthode dont l'annotation c
 }
 </style>
 
+<!--
+- Gherkin seul = lisible mais pas exécutable
+- Cucumber = pont entre le fichier feature et le code Java
+- Step definition
+  - méthode Java annotée Given / When / Then
+  - avec le texte du step
+- Given
+  - même phrase dans l'annotation
+  - montant remplacé par un paramètre entre accolades
+  - capturé et passé à la méthode
+  - virement enregistré sur le compte
+- When
+  - même principe
+  - virement émis
+  - résultat gardé
+- Then
+  - assertion
+  - texte identique mot pour mot
+  - vérification JUnit du statut
+- Exécution
+  - chaque step associé à l'annotation correspondante
+  - aucune correspondance → step non défini
+  - assertion fausse → scénario rouge
+- Scénario validé par le métier = test exécuté à chaque build
+- Step definition réutilisable dans tous les scénarios
+-->
+
 ---
 
 # Cucumber Expressions
@@ -484,19 +742,19 @@ When il émet 3 virements de 9 000 € vers le compte "Épargne"
 <div class="grid grid-cols-[3fr_2fr] gap-6 mt-4 items-center">
 
 ```java {all|1-2|1-2|4-7|all}{at:1}
-@When("il émet {int} virements de {montant} vers le compte {string}")
-public void emettre(int nombre, BigDecimal montant, String compte) {}
+@When("il émet {int} virements de {amount} vers le compte {string}")
+public void issueTransfers(int count, BigDecimal amount, String account) {}
 
 @ParameterType("(\\d{1,3}(?: \\d{3})*) €")
-public BigDecimal montant(String valeur) {
-    return new BigDecimal(valeur.replace(" ", ""));
+public BigDecimal amount(String value) {
+    return new BigDecimal(value.replace(" ", ""));
 }
 ```
 
 <div class="gk-legend">
   <div :class="{ 'gk-on': $clicks === 1 }"><code>{int}</code> 3 → <code>int</code></div>
   <div :class="{ 'gk-on': $clicks === 2 }"><code>{string}</code> "Épargne" → <code>String</code></div>
-  <div :class="{ 'gk-on': $clicks === 3 }"><code>{montant}</code> 9 000 € → <code>BigDecimal</code></div>
+  <div :class="{ 'gk-on': $clicks === 3 }"><code>{amount}</code> 9 000 € → <code>BigDecimal</code></div>
 </div>
 
 </div>
@@ -504,6 +762,124 @@ public BigDecimal montant(String valeur) {
 <div class="gk-legend mt-6 items-center">
   <div>Aussi <code>{float}</code> <code>{word}</code> <code>{}</code></div>
 </div>
+
+<!--
+- Accolades = Cucumber Expressions
+- Une valeur à capturer et convertir
+- Exemple
+  - 3 virements de 9 000 € vers le compte "Épargne"
+- {int}
+  - 3 → int
+  - pas de parsing
+- {string}
+  - "Épargne" → String
+  - sans guillemets
+- {amount}
+  - type maison
+  - pas fourni par Cucumber
+  - {int} ne lit pas 9 000 € à cause de l'espace et du symbole €
+  - écrire 9000 dégraderait le langage métier
+  - @ParameterType = regex du montant
+  - conversion en BigDecimal
+  - nom de la méthode = nom du paramètre
+  - réutilisable partout
+- Autres
+  - {float} décimaux
+  - {word} un mot
+  - {} n'importe quoi
+- Le scénario reste métier
+- Le code s'adapte
+-->
+
+---
+
+# Le contexte Cucumber
+
+<div class="ctx-grid grid grid-cols-[3fr_2fr] gap-6 mt-2 items-center">
+
+```java {all|1-4|6-10|11-14|all}{at:1}
+public class TransferContext {
+    Account account = new Account();
+    Transfer transfer;
+}
+
+public class TransferSteps {
+    private final TransferContext context;
+    public TransferSteps(TransferContext context) {
+        this.context = context;
+    }
+    @When("il émet un nouveau virement de {amount}")
+    public void issueTransfer(BigDecimal amount) {
+        context.transfer = context.account.issue(amount);
+    }
+}
+```
+
+<div class="gk-legend">
+  <div :class="{ 'gk-on': $clicks === 1 }"><code>TransferContext</code> l'état partagé par les steps</div>
+  <div :class="{ 'gk-on': $clicks === 2 }"><code>constructeur</code> contexte injecté</div>
+  <div :class="{ 'gk-on': $clicks === 3 }"><code>context</code> chaque step lit et écrit dedans</div>
+  <div :class="{ 'gk-on': $clicks === 4 }"><code>scénario</code> un contexte neuf à chaque fois</div>
+</div>
+
+</div>
+
+<div v-click="5" class="ctx-citrus">
+Avec Citrus, le <code>TestContext</code> et le <code>TestCaseRunner</code> sont fournis et injectés par <code>@CitrusResource</code>
+</div>
+
+<style>
+.ctx-grid .slidev-code {
+  font-size: 0.75em;
+}
+.ctx-citrus {
+  @apply mt-5 mx-auto w-fit px-5 py-2 rounded-full text-sm;
+  background: #e6eef2;
+  color: #002536;
+}
+</style>
+
+<!--
+- Les steps d'un scénario partagent des données
+  - le Given crée le compte
+  - le When émet le virement
+  - le Then vérifie son statut
+- Steps souvent répartis dans plusieurs classes
+- Problème = comment passer le virement d'une classe à l'autre
+- TransferContext
+  - simple classe Java
+  - l'état du scénario en cours
+  - compte et virement
+- Constructeur
+  - contexte demandé en paramètre
+  - même instance pour toutes les classes de steps
+  - Spring possible avec cucumber-spring
+- Dans le step
+  - lecture et écriture via context
+  - le When range le virement
+  - le Then le relit pour vérifier son statut
+  - pas de variable statique
+- Un contexte neuf à chaque scénario
+  - aucune fuite d'état entre scénarios
+  - scénarios indépendants
+  - exécutables dans n'importe quel ordre
+- Citrus
+  - framework Java de tests d'intégration
+  - envoie et reçoit de vrais messages
+  - HTTP / JMS / Kafka / SOAP
+  - vérifie les réponses
+  - s'intègre à Cucumber
+- Avec Citrus
+  - plus besoin d'écrire sa propre classe de contexte
+  - TestContext = le contexte fourni par Citrus
+  - recréé à chaque scénario
+  - variables nommées réutilisables dans les messages avec ${transferId}
+  - TestCaseRunner = exécute les actions send / receive / http
+  - les deux injectés par @CitrusResource
+- Même principe
+  - un état par scénario
+  - partagé entre les steps
+-->
 
 ---
 
@@ -526,7 +902,7 @@ public BigDecimal montant(String valeur) {
   <div class="rp-scenario rp-failed">
     <div><ph-x-circle-fill class="rp-ko" /> Cumul de la journée : 9 000 € puis 9 000 €</div>
     <div class="rp-step">Then le virement est en attente de validation</div>
-    <div class="rp-error">attendu EN_ATTENTE, obtenu EXECUTE</div>
+    <div class="rp-error">attendu PENDING_APPROVAL, obtenu EXECUTED</div>
   </div>
   <div class="rp-scenario"><ph-check-circle-fill class="rp-ok" /> Refus du conseiller</div>
 </div>
@@ -534,6 +910,14 @@ public BigDecimal montant(String valeur) {
 ```properties
 cucumber.plugin=html:target/cucumber-report.html
 ```
+
+<div class="rp-alt">
+  <span class="rp-alt-label">Autres outils</span>
+  <span>Allure</span>
+  <span>Serenity BDD</span>
+  <span>ExtentReports</span>
+  <span>cucumber-reporting</span>
+</div>
 
 </div>
 
@@ -543,7 +927,7 @@ cucumber.plugin=html:target/cucumber-report.html
 
 - **Lisible** : les phrases du trio
 - **Exécutée** : vérifiée à chaque build
-- **Vraie** : sinon le build est rouge
+- **Valide** : sinon le build est rouge
 
 </v-clicks>
 
@@ -560,8 +944,8 @@ cucumber.plugin=html:target/cucumber-report.html
 
 </div>
 
-<div v-click class="mt-6 text-center text-xl">
-Contrairement au wiki, le rapport est vérifié à chaque exécution et peut être ajouté à un workflow
+<div v-click class="mt-4 text-center text-lg">
+Contrairement au wiki, le rapport est vérifié à chaque exécution et peut être ajouté à un workflow.
 </div>
 
 <style>
@@ -618,10 +1002,73 @@ Contrairement au wiki, le rapport est vérifié à chaque exécution et peut êt
 .rp-ok {
   color: #15803d;
 }
+.rp-alt {
+  @apply mt-3 flex items-center gap-2 text-xs whitespace-nowrap;
+  color: #002536;
+}
+.rp-alt span:not(.rp-alt-label) {
+  @apply px-2 py-0.5 rounded-full font-bold;
+  background: #e6eef2;
+}
+.rp-alt-label {
+  @apply mr-1 opacity-70;
+}
 .rp-ko {
   color: #e54600;
 }
 </style>
+
+<!--
+- Exécution → rapport
+- Plugin html
+  - fourni avec Cucumber
+  - une ligne de config
+  - un seul fichier HTML autonome
+  - navigateur ou mail
+  - sans serveur
+- Contenu
+  - feature et bilan
+  - 3 verts / 1 rouge
+  - stats = scénarios / steps / taux de succès / durée
+  - chaque scénario avec son statut
+  - 3 premiers issus du Scenario Outline
+  - une ligne Examples = un scénario
+- Plusieurs outils possibles
+  - Allure = historique / tendances / pièces jointes
+  - Serenity BDD = documentation orientée exigences
+  - ExtentReports = tableaux de bord personnalisables
+  - cucumber-reporting = plugin Jenkins
+  - tous lisent les mêmes résultats Cucumber
+  - choix selon le besoin de l'équipe
+- Le rouge = l'histoire du début
+  - 9 000 € + 9 000 €
+  - validation attendue
+  - virement exécuté
+  - step en échec
+  - attendu vs obtenu
+  - détecté avant livraison
+  - pas un mois après en prod
+- Documentation vivante
+  - trois propriétés absentes d'un wiki
+  - lisible = phrases du trio sans Java
+  - exécutée = vérifiée à chaque build
+  - valide = écart code / doc → build rouge
+  - correction obligée
+- Wiki à 10 000 € vs code à 15 000 €
+  - écart impossible à manquer
+- Publiable à chaque build
+- Partageable avec le métier
+- Intégrable à un workflow
+- Multi-environnement
+  - mêmes fichiers feature
+  - seule la cible change
+  - TST puis UAT pour la recette
+  - un rapport par environnement
+  - prod sur données réelles avec un user sonde
+  - user sonde = compte technique sans client réel
+  - règle du cumul vérifiée là où elle compte
+- Lecture et résumé du rapport par l'IA dans la démo
+-->
 
 ---
 
@@ -659,7 +1106,7 @@ Contrairement au wiki, le rapport est vérifié à chaque exécution et peut êt
 </div>
 
 <div v-click class="mt-10 text-center text-xl">
-L'IA fait gagner du temps, mais chaque résultat est relu par l'équipe
+L'IA fait gagner du temps, mais chaque étape est controlée par l'équipe.
 </div>
 
 <style>
@@ -699,6 +1146,42 @@ L'IA fait gagner du temps, mais chaque résultat est relu par l'équipe
   color: #e54600;
 }
 </style>
+
+<!--
+- Dernier sujet avant la démo
+- Cycle
+  - découvrir
+  - formuler
+  - automatiser
+  - analyser
+- Question
+  - où l'IA aide
+  - où elle ne remplace rien
+- Découvrir = humain
+  - conversation du trio
+  - "et si 3 virements de 9 000 € ?"
+  - l'IA ignore l'intention de la conformité
+  - l'IA ignore la lutte anti-fraude
+  - sans cette étape = scénarios propres sur une règle mal comprise
+  - retour à l'histoire du début
+- Formuler = IA + humain
+  - rédaction du Gherkin à partir des exemples de la discussion
+  - revue selon les bonnes pratiques
+  - repère l'impératif et le fourre-tout
+  - relecture par le métier
+- Automatiser = IA + humain
+  - glue code
+  - step definitions
+  - code répétitif et structuré
+  - le dev relit / corrige / assume
+- Analyser = IA + humain
+  - résumé et regroupement des échecs
+  - règle cassée pointée
+  - l'humain tranche entre code / scénario / environnement
+- L'IA fait gagner du temps
+- Chaque résultat relu par l'équipe
+- Transition vers la démo
+-->
 
 ---
 layout: cover
