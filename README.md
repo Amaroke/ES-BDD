@@ -62,6 +62,7 @@ npm run export
 | --- | --- |
 | `slides.md` | Contenu des slides et discours de l'orateur en notes de présentation |
 | `global-top.vue` | Logo affiché sur chaque slide |
+| `components/DemoVideo.vue` | Lecteur des vidéos de démo de `public/videos/` |
 | `style.css` | Style global des titres et des légendes Gherkin |
 | `public/` | Images et vidéos servies par le site |
 | `.gitlab-ci.yml` | Déploiement sur GitLab Pages |
