@@ -1416,17 +1416,238 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
 
 # Ce que l'IA a fait, ce que le dev a validé
 
----
+<div class="recap mt-8">
+  <div class="recap-head recap-head-ia"><ph-robot-duotone /> IA</div>
+  <div></div>
+  <div class="recap-head recap-head-human"><ph-user-check-duotone /> Humain</div>
 
-# Conclusion
+  <div class="recap-ia">Rédige la feature depuis la story</div>
+  <div class="recap-skill">gherkin-writer</div>
+  <div class="recap-human">Le métier relit les scénarios</div>
+
+  <div class="recap-ia">Pointe les écarts, propose une réécriture</div>
+  <div class="recap-skill">gherkin-review</div>
+  <div class="recap-human">Accepte ou refuse chaque changement</div>
+
+  <div class="recap-ia">Écrit la glue, dessine l'API du domaine</div>
+  <div class="recap-skill">step-glue</div>
+  <div class="recap-human">Relit les steps, garde la glue mince</div>
+
+  <div class="recap-ia">Écrit le code métier jusqu'au vert</div>
+  <div class="recap-skill">domain-code</div>
+  <div class="recap-human">Relit le code, rien de plus que les scénarios</div>
+
+  <div class="recap-ia">Résume l'échec en langage métier</div>
+  <div class="recap-skill">bdd-report</div>
+  <div class="recap-human">Tranche entre code, scénario, environnement</div>
+</div>
+
+<style>
+.recap {
+  @apply grid gap-x-4 gap-y-2 text-sm items-stretch mx-auto;
+  grid-template-columns: 1fr auto 1fr;
+  max-width: 52rem;
+}
+.recap-head {
+  @apply font-bold uppercase tracking-widest text-xs flex items-center gap-2 pb-1;
+}
+.recap-head-ia {
+  @apply justify-end;
+  color: #002536;
+}
+.recap-head-human {
+  color: #e54600;
+}
+.recap-ia,
+.recap-human {
+  @apply px-4 py-2 rounded-lg flex items-center;
+}
+.recap-ia {
+  @apply justify-end text-right;
+  background: #e6eef2;
+  color: #002536;
+}
+.recap-human {
+  background: #fde8dd;
+  color: #7a2500;
+}
+.recap-skill {
+  @apply px-3 py-2 rounded-lg bg-white shadow-md font-mono font-bold text-xs flex items-center justify-center;
+  color: #002536;
+  min-width: 9.5rem;
+}
+.recap-accent {
+  color: #e54600;
+  font-weight: 700;
+}
+</style>
 
 <!--
-Insisté sur le "Stratégie pas outil"
+- Bilan de la démo
+- Une ligne par skill / ce que l'IA a produit / ce que l'humain a fait
+- gherkin-writer
+  - IA = feature complète à partir de la story et des exemples du trio
+  - humain = le métier relit avant toute automatisation
+  - une règle ambiguë revient en question / l'IA n'invente pas la règle
+- gherkin-review
+  - IA = écarts aux bonnes pratiques / réécriture proposée
+  - humain = rien ne change sans accord
+- step-glue
+  - IA = step definitions / appels vers un domaine qui n'existe pas encore
+  - humain = vérifie que les steps restent minces / que l'API a du sens métier
+- domain-code
+  - IA = code métier jusqu'au vert
+  - humain = relit / vérifie qu'il ne fait que ce que les scénarios demandent
+- bdd-report
+  - IA = rapport / règle cassée en phrase métier / cause probable
+  - humain = décide si c'est le code / le scénario / l'environnement
+  - c'est l'humain qui corrige
+- Message
+  - l'IA fait gagner du temps sur le répétitif
+  - la responsabilité reste à l'équipe
 -->
 
 ---
-layout: center
+
+# Une stratégie, pas un outil
+
+<div class="grid grid-cols-3 gap-6 mt-10">
+<div v-click class="concl-card">
+  <div class="concl-icon"><ph-users-three-duotone /></div>
+  <div class="concl-label">Le trio d'abord</div>
+  <div class="concl-detail">Les règles naissent de la discussion</div>
+</div>
+<div v-click class="concl-card">
+  <div class="concl-icon"><ph-scroll-duotone /></div>
+  <div class="concl-label">Les scénarios avant le code</div>
+  <div class="concl-detail">Une spec vivante, toujours vraie</div>
+</div>
+<div v-click class="concl-card concl-card-accent">
+  <div class="concl-icon concl-icon-accent"><ph-sparkle-duotone /></div>
+  <div class="concl-label">L'IA en accélérateur</div>
+  <div class="concl-detail">Elle rédige, l'équipe décide</div>
+</div>
+</div>
+
+<div v-click class="mt-12 text-center text-xl">
+Le BDD se décide dès le début et se tient jusqu'au bout.
+</div>
+
+<style>
+.concl-card {
+  @apply p-6 rounded-xl bg-white shadow-md border-t-4 text-center;
+  border-top-color: #002536;
+}
+.concl-card-accent {
+  border-top-color: #e54600;
+}
+.concl-icon {
+  @apply mx-auto mb-3 w-14 h-14 rounded-full flex items-center justify-center text-3xl;
+  background: #e6eef2;
+  color: #002536;
+}
+.concl-icon-accent {
+  background: #fde8dd;
+  color: #e54600;
+}
+.concl-label {
+  @apply text-lg font-bold leading-tight;
+  color: #002536;
+}
+.concl-detail {
+  @apply mt-2 text-sm opacity-70;
+}
+</style>
+
+<!--
+- Retour au message du début = une stratégie, pas un outil
+- Le trio d'abord
+  - l'histoire du début = 5 min de discussion auraient suffi
+  - cumul et pas virement
+  - aucune IA ne remplace cette conversation
+- Les scénarios avant le code
+  - décidé dès le début du projet
+  - scénarios qui évoluent avec le code
+  - sinon tests de décoration
+- L'IA en accélérateur
+  - rédaction / revue / glue / code / rapport
+  - chaque résultat relu par l'équipe
+- Gherkin / Cucumber / IA = outils
+- Le BDD = engagement d'équipe
+- Insister sur stratégie pas outil
+-->
+
+---
+layout: cover
+class: text-left
 ---
 
+<div class="grid grid-cols-2 gap-12 items-center">
+<div>
+
 # Merci
-## Questions ?
+
+<div class="text-2xl opacity-80 mt-4">Questions ?</div>
+
+<div class="text-sm mt-10 space-y-1">
+<div class="font-bold uppercase tracking-widest text-xs opacity-60 mb-2">Dépôts</div>
+<div><a href="https://gitlab.its4u-group.com:8443/techlead/presentations/bdd-slides">Présentation, techlead/presentations/bdd-slides</a></div>
+<div><a href="https://gitlab.its4u-group.com:8443/techlead/demo/cucumber">Démo, techlead/demo/cucumber</a></div>
+<div class="text-xs opacity-60 mt-1">gitlab.its4u-group.com</div>
+</div>
+
+</div>
+<div class="text-sm space-y-1">
+<div class="font-bold uppercase tracking-widest text-xs opacity-60 mb-2">BDD</div>
+<div><a href="https://dannorth.net/introducing-bdd/">Introducing BDD, Dan North</a></div>
+<div><a href="https://cucumber.io/docs/bdd/">cucumber.io/docs/bdd</a></div>
+<div><a href="https://cucumber.io/docs/gherkin/reference/">Référence Gherkin</a></div>
+<div><a href="https://alexsoyes.com/bdd-behavior-driven-development/">alexsoyes.com, le BDD</a></div>
+<div class="h-4"></div>
+<div class="font-bold uppercase tracking-widest text-xs opacity-60 mb-2">IA et skills</div>
+<div><a href="https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview">Agent Skills, Anthropic</a></div>
+<div><a href="https://agentskills.io/">agentskills.io</a></div>
+<div><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></div>
+<div><a href="https://github.com/obra/superpowers">obra/superpowers</a></div>
+<div><a href="https://mcpmarket.com/">mcpmarket.com</a></div>
+</div>
+</div>
+
+<style>
+.slidev-layout.cover {
+  background: radial-gradient(circle at 85% 15%, #bfdbfe 0%, transparent 50%),
+    linear-gradient(135deg, #ffffff 0%, #eef4ff 100%) !important;
+}
+.slidev-layout.cover,
+.slidev-layout.cover h1,
+.slidev-layout.cover div {
+  color: #0f172a !important;
+}
+.slidev-layout.cover h1 {
+  font-size: 3.2rem;
+  line-height: 1.15;
+}
+.slidev-layout.cover a {
+  color: #002536 !important;
+  border-bottom-color: #e54600;
+}
+</style>
+
+<!--
+- Merci
+- Questions
+- Dépôts
+  - GitLab ITS4U
+  - bdd-slides = la présentation / Slidev / notes de présentation
+  - cucumber = projet Maven de la démo / skills de démo / branches par étape
+- Sources BDD
+  - Dan North = l'article qui a lancé le BDD
+  - documentation Cucumber = BDD et référence Gherkin
+  - alexsoyes = article en français pour démarrer
+- Sources IA
+  - Agent Skills = la doc officielle / format SKILL.md
+  - agentskills.io = le standard ouvert
+  - mattpocock/skills = writing-for-agents utilisé pour la démo
+  - obra/superpowers = writing-skills / approche TDD
+  - mcpmarket.com = catalogue de serveurs MCP et de skills
+-->
