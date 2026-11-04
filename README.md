@@ -19,6 +19,13 @@ La présentation se déroule en deux parties.
 - projet Maven avec Cucumber et JUnit 5 sur un domaine de virement bancaire
 - des skills d'agent IA pour rédiger le Gherkin, le relire, générer les step definitions et produire le rapport
 - présentée en séquences enregistrées
+- le code vit dans le dépôt [ES-BDD-demo](https://github.com/Amaroke/ES-BDD-demo)
+
+Pour récupérer la démo et lancer ses tests, voir le README de ce dépôt.
+
+```bash
+git clone https://github.com/Amaroke/ES-BDD-demo.git
+```
 
 ## Prérequis
 
@@ -53,8 +60,7 @@ npm run export
 
 | Chemin | Rôle |
 | --- | --- |
-| `slides.md` | Contenu des slides |
-| `script.md` | Discours de l'orateur, une section par slide |
+| `slides.md` | Contenu des slides et discours de l'orateur en notes de présentation |
 | `global-top.vue` | Logo affiché sur chaque slide |
 | `style.css` | Style global des titres et des légendes Gherkin |
 | `public/` | Images et vidéos servies par le site |
