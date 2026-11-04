@@ -1231,6 +1231,7 @@ class: text-left
 <div><code>/gherkin-writer</code> user story → feature</div>
 <div><code>/gherkin-review</code> relecture du Gherkin</div>
 <div><code>/step-glue</code> step definitions Java</div>
+<div><code>/domain-code</code> code métier depuis les tests</div>
 <div><code>/bdd-report</code> rapport en langage métier</div>
 </div>
 
@@ -1245,12 +1246,17 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
 </div>
 
 <!--
-- 4 skills = une par étape du cycle vu avant
+- 5 skills = une par étape du cycle vu avant
   - gherkin-writer = user story → feature Cucumber
-  - gherkin-review = relit une feature selon les bonnes pratiques et propose une réécriture
-  - step-glue = écrit les step definitions Java des steps sans glue
+  - gherkin-review = relit la feature selon les bonnes pratiques et propose une réécriture
+  - step-glue = écrit les step definitions Java / appelle le domaine voulu même s'il n'existe pas encore
+  - domain-code = écrit le code métier à partir des tests jusqu'au vert
   - bdd-report = lance les tests / rapport HTML / échecs résumés en langage métier
-- Détail de chaque skill dans les 4 slides suivantes avec sa vidéo
+- Approche outside-in
+  - on part du besoin / la feature
+  - la glue dessine l'API du domaine
+  - le code métier vient en dernier / seulement ce que les scénarios demandent
+- Détail de chaque skill dans les 5 slides suivantes avec sa vidéo
 - Fichier des bonnes pratiques
   - référence partagée par gherkin-writer et gherkin-review
   - déclaratif / un comportement par scénario / langage métier...
@@ -1287,7 +1293,7 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
   - rendu = table règle → scénario + steps sans step definition
 - Étape 1 user story et gherkin-writer
   - `git switch demo/1-gherkin-writer`
-  - aucune feature ni step definition
+  - ni feature / ni step definition / ni code métier
   - ouvrir `demo/user-story.md`
   - règle = seuil 10 000 € par jour et par client
   - cumul = déjà viré + nouveau virement
@@ -1314,16 +1320,13 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
 - Même fichier de bonnes pratiques que gherkin-writer
 - Étape 2 gherkin-review
   - `git switch demo/2-gherkin-review`
-  - ouvrir `demo/transfer_approval_draft.feature`
-  - écrit à la main / volontairement mauvais
-  - clics et saisies = impératif
-  - deux When et deux Then = plusieurs comportements
-  - EXECUTED et POST /api = langage technique
-  - lancer `/gherkin-review demo/transfer_approval_draft.feature`
-  - montrer les écarts règle par règle
-  - montrer la réécriture proposée
-  - refuser l'application pour garder le fichier de démo
-  - message = mêmes bonnes pratiques que la partie théorique
+  - feature écrite à l'étape 1
+  - lancer `/gherkin-review`
+  - grille règle × scénario
+  - montrer les écarts éventuels règle par règle
+  - réécriture proposée / question si une info métier manque
+  - le fichier change seulement après accord
+  - message = le scénario est validé avant toute ligne de code
 -->
 
 ---
@@ -1339,14 +1342,42 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
 - Rôle = écrit les step definitions Java des steps sans glue
 - Étape 3 step-glue
   - `git switch demo/3-step-glue`
-  - feature présente / aucune step definition
+  - feature relue / aucune step definition / aucun code métier
   - lancer `/step-glue`
   - Cucumber liste les steps undefined
-  - montrer `TransferSteps.java` généré
+  - montrer `TransferSteps.java` / `TransferContext.java` / `ParameterTypes.java`
   - steps minces = un appel au domaine ou une assertion
-  - tests relancés = plus aucun step undefined
-  - un scénario en échec
-  - message = le dev relit / corrige / assume
+  - le domaine n'existe pas = la glue appelle l'API que le scénario raconte
+  - fin = ça ne compile pas / seuls les symboles du domaine manquent
+  - liste des symboles manquants = entrée de domain-code
+  - message = le test dessine le code avant qu'il existe
+-->
+
+---
+
+# /domain-code
+
+<div class="absolute top-14 right-14 text-xl">Tests rouges → code métier vert</div>
+
+<DemoVideo name="demo-domain-code" />
+
+<!--
+- Quatrième skill = domain-code
+- Rôle = écrit le code métier à partir des scénarios et de la glue
+- Ce que fait le skill
+  - part du rouge = erreurs de compilation + scénarios en échec
+  - relit la user story pour relier chaque règle à ses scénarios
+  - fait compiler / puis une règle à la fois / tests relancés à chaque fois
+  - seulement ce que les scénarios demandent / noms du vocabulaire métier
+  - ne touche ni aux features ni aux steps = c'est la spec
+  - rendu = table règle → fichier et ligne
+- Étape 4 domain-code
+  - `git switch demo/4-domain-code`
+  - lancer `/domain-code`
+  - montrer `Account` / `Transfer` / `TransferStatus` créés
+  - build vert / 3 scénarios passent
+  - table règle → ligne = on sait où vit chaque règle
+  - message = le code existe parce qu'un scénario le demande
 -->
 
 ---
@@ -1358,10 +1389,13 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
 <DemoVideo name="demo-bdd-report" />
 
 <!--
-- Quatrième skill = bdd-report
+- Cinquième skill = bdd-report
 - Rôle = lance les tests / rapport HTML / échecs résumés en langage métier
-- Étape 4 bdd-report
-  - `git switch demo/4-bdd-report`
+- Étape 5 bdd-report
+  - `git switch demo/5-bdd-report`
+  - régression introduite à la main
+  - dans `Account.issue` commenter la règle du cumul journalier
+  - seul le nouveau montant comparé au seuil
   - lancer `/bdd-report`
   - script = tests + rapport HTML + résultats JSON
   - bilan = 2 verts / 1 rouge
@@ -1372,18 +1406,8 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
   - ouvrir `target/cucumber-report.html` dans le navigateur
   - scénario rouge déplié
   - message = l'IA diagnostique / l'humain tranche
-- Étape 5 correction humaine
-  - `git switch demo/5-fix`
-  - ouvrir `src/main/java/com/bank/transfer/Account.java`
-  - bug = seul le nouveau montant comparé au seuil
-  - corriger la condition avec `transferredToday.add(amount).compareTo(threshold) > 0`
-  - lancer `.\mvnw.cmd test`
-  - build vert
+  - remettre la règle / `.\mvnw.cmd test` = vert
   - message = l'histoire du début détectée avant la prod
-- Étape 6 secours
-  - `git switch demo/6-green`
-  - version corrigée si la correction en direct échoue
-  - `.\mvnw.cmd test` = vert
 - Après la démo
   - `git switch main`
 -->
