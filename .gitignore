@@ -12,3 +12,4 @@ dist/
 *-export.pdf
 *-export.pptx
 *-export/
+.env

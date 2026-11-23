@@ -825,7 +825,9 @@ public class TransferSteps {
 </div>
 
 <div v-click="5" class="ctx-citrus">
-Avec Citrus, le <code>TestContext</code> et le <code>TestCaseRunner</code> sont fournis et injectés par <code>@CitrusResource</code>
+<div><b>Citrus</b> framework Java de tests d'intégration branché sur Cucumber : les steps envoient et reçoivent de vrais messages (HTTP, Kafka, JMS)</div>
+<div class="mt-1">Contexte fourni : <code>TestContext</code> et <code>TestCaseRunner</code> injectés par <code>@CitrusResource</code></div>
+<div class="mt-1"><code>runner.when(send(virements).message().body(...))</code> puis <code>runner.then(receive(statuts)...)</code></div>
 </div>
 
 <style>
@@ -833,7 +835,7 @@ Avec Citrus, le <code>TestContext</code> et le <code>TestCaseRunner</code> sont 
   font-size: 0.75em;
 }
 .ctx-citrus {
-  @apply mt-5 mx-auto w-fit px-5 py-2 rounded-full text-sm;
+  @apply mt-4 mx-auto w-fit px-5 py-2 rounded-xl text-sm;
   background: #e6eef2;
   color: #002536;
 }
@@ -865,10 +867,11 @@ Avec Citrus, le <code>TestContext</code> et le <code>TestCaseRunner</code> sont 
   - exécutables dans n'importe quel ordre
 - Citrus
   - framework Java de tests d'intégration
+  - teste l'application de l'extérieur / comme un vrai client
   - envoie et reçoit de vrais messages
   - HTTP / JMS / Kafka / SOAP
   - vérifie les réponses
-  - s'intègre à Cucumber
+  - s'intègre à Cucumber / mêmes features / mêmes steps
 - Avec Citrus
   - plus besoin d'écrire sa propre classe de contexte
   - TestContext = le contexte fourni par Citrus
@@ -876,6 +879,19 @@ Avec Citrus, le <code>TestContext</code> et le <code>TestCaseRunner</code> sont 
   - variables nommées réutilisables dans les messages avec ${transferId}
   - TestCaseRunner = exécute les actions send / receive / http
   - les deux injectés par @CitrusResource
+- Exemple avec Kafka
+  - un endpoint Citrus par topic
+  - @CitrusEndpoint + @KafkaEndpointConfig(topic = "virements")
+  - When = send / publie un vrai message JSON dans virements
+  - le vrai service consomme / applique la règle / publie le statut dans statuts
+  - Then = receive / attend le message jusqu'au timeout
+  - compare le JSON reçu au JSON attendu
+  - @ignore@ pour un champ variable comme une date
+  - écart = scénario rouge avec le diff du message
+  - Kafka souvent lancé dans un conteneur pendant les tests (Testcontainers)
+- Même feature
+  - test unitaire du domaine avec Cucumber seul
+  - test d'intégration avec Citrus
 - Même principe
   - un état par scénario
   - partagé entre les steps
@@ -1414,148 +1430,72 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
 
 ---
 
-# Ce que l'IA a fait, ce que le dev a validé
+# Bilan de la démo
 
-<div class="recap mt-8">
-  <div class="recap-head recap-head-ia"><ph-robot-duotone /> IA</div>
-  <div></div>
-  <div class="recap-head recap-head-human"><ph-user-check-duotone /> Humain</div>
+<div class="recap">
 
-  <div class="recap-ia">Rédige la feature depuis la story</div>
-  <div class="recap-skill">gherkin-writer</div>
-  <div class="recap-human">Le métier relit les scénarios</div>
+| Skill | Ce que l'IA a produit | Ce que j'ai vérifié |
+| --- | --- | --- |
+| `gherkin-writer` | la feature depuis la story | le seuil de 10 000 € et le cas pile égal |
+| `gherkin-review` | une liste d'écarts et une réécriture | chaque changement, accepté ou refusé |
+| `step-glue` | `TransferSteps`, `TransferContext` | aucune logique métier dans les steps |
+| `domain-code` | `Account`, `Transfer`, `TransferStatus` | rien de plus que ce que testent les scénarios |
+| `bdd-report` | le rapport et la règle cassée en clair | la cause : code, scénario ou environnement |
 
-  <div class="recap-ia">Pointe les écarts, propose une réécriture</div>
-  <div class="recap-skill">gherkin-review</div>
-  <div class="recap-human">Accepte ou refuse chaque changement</div>
-
-  <div class="recap-ia">Écrit la glue, dessine l'API du domaine</div>
-  <div class="recap-skill">step-glue</div>
-  <div class="recap-human">Relit les steps, garde la glue mince</div>
-
-  <div class="recap-ia">Écrit le code métier jusqu'au vert</div>
-  <div class="recap-skill">domain-code</div>
-  <div class="recap-human">Relit le code, rien de plus que les scénarios</div>
-
-  <div class="recap-ia">Résume l'échec en langage métier</div>
-  <div class="recap-skill">bdd-report</div>
-  <div class="recap-human">Tranche entre code, scénario, environnement</div>
 </div>
 
 <style>
 .recap {
-  @apply grid gap-x-4 gap-y-2 text-sm items-stretch mx-auto;
-  grid-template-columns: 1fr auto 1fr;
-  max-width: 52rem;
+  @apply mt-8 text-sm;
 }
-.recap-head {
-  @apply font-bold uppercase tracking-widest text-xs flex items-center gap-2 pb-1;
-}
-.recap-head-ia {
-  @apply justify-end;
+.recap code {
   color: #002536;
-}
-.recap-head-human {
-  color: #e54600;
-}
-.recap-ia,
-.recap-human {
-  @apply px-4 py-2 rounded-lg flex items-center;
-}
-.recap-ia {
-  @apply justify-end text-right;
-  background: #e6eef2;
-  color: #002536;
-}
-.recap-human {
-  background: #fde8dd;
-  color: #7a2500;
-}
-.recap-skill {
-  @apply px-3 py-2 rounded-lg bg-white shadow-md font-mono font-bold text-xs flex items-center justify-center;
-  color: #002536;
-  min-width: 9.5rem;
-}
-.recap-accent {
-  color: #e54600;
-  font-weight: 700;
 }
 </style>
 
 <!--
 - Bilan de la démo
-- Une ligne par skill / ce que l'IA a produit / ce que l'humain a fait
+- Une ligne par skill / ce que l'IA a produit / ce que j'ai vérifié moi
 - gherkin-writer
-  - IA = feature complète à partir de la story et des exemples du trio
-  - humain = le métier relit avant toute automatisation
+  - feature complète à partir de la story et des exemples du trio
+  - relue par le métier avant toute automatisation
   - une règle ambiguë revient en question / l'IA n'invente pas la règle
 - gherkin-review
-  - IA = écarts aux bonnes pratiques / réécriture proposée
-  - humain = rien ne change sans accord
+  - écarts aux bonnes pratiques / réécriture proposée
+  - rien ne change sans accord
 - step-glue
-  - IA = step definitions / appels vers un domaine qui n'existe pas encore
-  - humain = vérifie que les steps restent minces / que l'API a du sens métier
+  - step definitions / appels vers un domaine qui n'existe pas encore
+  - je vérifie que les steps restent minces / que l'API a du sens métier
 - domain-code
-  - IA = code métier jusqu'au vert
-  - humain = relit / vérifie qu'il ne fait que ce que les scénarios demandent
+  - code métier jusqu'au vert
+  - je vérifie qu'il ne fait que ce que les scénarios demandent
 - bdd-report
-  - IA = rapport / règle cassée en phrase métier / cause probable
-  - humain = décide si c'est le code / le scénario / l'environnement
-  - c'est l'humain qui corrige
-- Message
-  - l'IA fait gagner du temps sur le répétitif
-  - la responsabilité reste à l'équipe
+  - rapport / règle cassée en phrase métier / cause probable
+  - je décide si c'est le code / le scénario / l'environnement
+  - c'est moi qui corrige
+- L'IA fait gagner du temps sur le répétitif
+- La responsabilité reste à l'équipe
 -->
 
 ---
 
 # Une stratégie, pas un outil
 
-<div class="grid grid-cols-3 gap-6 mt-10">
-<div v-click class="concl-card">
-  <div class="concl-icon"><ph-users-three-duotone /></div>
-  <div class="concl-label">Le trio d'abord</div>
-  <div class="concl-detail">Les règles naissent de la discussion</div>
-</div>
-<div v-click class="concl-card">
-  <div class="concl-icon"><ph-scroll-duotone /></div>
-  <div class="concl-label">Les scénarios avant le code</div>
-  <div class="concl-detail">Une spec vivante, toujours vraie</div>
-</div>
-<div v-click class="concl-card concl-card-accent">
-  <div class="concl-icon concl-icon-accent"><ph-sparkle-duotone /></div>
-  <div class="concl-label">L'IA en accélérateur</div>
-  <div class="concl-detail">Elle rédige, l'équipe décide</div>
-</div>
-</div>
+<v-clicks>
 
-<div v-click class="mt-12 text-center text-xl">
-Le BDD se décide dès le début et se tient jusqu'au bout.
-</div>
+1. Avant le code, le trio se met d'accord sur des exemples
+2. Ces exemples deviennent les scénarios, relus par le métier
+3. Les scénarios tournent à chaque build, sinon ils ne servent à rien
+4. L'IA peut écrire chaque étape, quelqu'un relit chaque ligne
+
+</v-clicks>
 
 <style>
-.concl-card {
-  @apply p-6 rounded-xl bg-white shadow-md border-t-4 text-center;
-  border-top-color: #002536;
+.slidev-layout ol {
+  @apply mt-8 text-xl;
 }
-.concl-card-accent {
-  border-top-color: #e54600;
-}
-.concl-icon {
-  @apply mx-auto mb-3 w-14 h-14 rounded-full flex items-center justify-center text-3xl;
-  background: #e6eef2;
-  color: #002536;
-}
-.concl-icon-accent {
-  background: #fde8dd;
-  color: #e54600;
-}
-.concl-label {
-  @apply text-lg font-bold leading-tight;
-  color: #002536;
-}
-.concl-detail {
-  @apply mt-2 text-sm opacity-70;
+.slidev-layout ol li {
+  @apply mb-4;
 }
 </style>
 
@@ -1566,15 +1506,16 @@ Le BDD se décide dès le début et se tient jusqu'au bout.
   - cumul et pas virement
   - aucune IA ne remplace cette conversation
 - Les scénarios avant le code
-  - décidé dès le début du projet
+  - relus par le métier
+  - c'est la spec
+- À chaque build
   - scénarios qui évoluent avec le code
   - sinon tests de décoration
-- L'IA en accélérateur
+- L'IA
   - rédaction / revue / glue / code / rapport
   - chaque résultat relu par l'équipe
-- Gherkin / Cucumber / IA = outils
+- Gherkin / Cucumber / Citrus / IA = outils
 - Le BDD = engagement d'équipe
-- Insister sur stratégie pas outil
 -->
 
 ---
