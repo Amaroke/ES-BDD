@@ -1385,17 +1385,19 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
   - relit la user story pour relier chaque règle à ses scénarios
   - s'appuie sur /tdd de Matt Pocock
     - seams = les méthodes du domaine que la glue appelle
-    - je valide les seams et la liste des tests avant toute ligne
   - fait compiler / puis une règle à la fois
-    - test unitaire rouge / code minimal / vert
+    - me demande quelle règle implémenter
+    - écrit le test unitaire / le montre rouge
+    - je valide le test avant tout code métier
+    - code minimal / vert
   - seulement ce que les scénarios demandent / noms du vocabulaire métier
   - ne touche ni aux features ni aux steps = c'est la spec
   - rendu = table règle → test → fichier et ligne
 - Étape 4 domain-code
   - `git switch demo/4-domain-code`
   - lancer `/domain-code`
-  - valider les seams proposés
-  - montrer chaque test unitaire rouge puis vert
+  - choisir la règle à implémenter à chaque tour
+  - valider chaque test rouge / puis le voir passer au vert
   - montrer `Customer` / `Transfer` / `TransferStatus` créés
   - build vert / tests unitaires + 3 scénarios passent
   - table règle → ligne = on sait où vit chaque règle
@@ -1445,7 +1447,7 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
 | `gherkin-writer` | la feature depuis la story | le seuil de 10 000 € et le cas pile égal |
 | `gherkin-review` | une liste d'écarts et une réécriture | chaque changement, accepté ou refusé |
 | `step-glue` | `TransferSteps`, `TransferContext` | aucune logique métier dans les steps |
-| `domain-code` | les tests unitaires puis `Customer`, `Transfer`, `TransferStatus` | les seams testés, rien de plus que ce que demandent les scénarios |
+| `domain-code` | les tests unitaires puis `Customer`, `Transfer`, `TransferStatus` | chaque test avant son code, rien de plus que ce que demandent les scénarios |
 | `bdd-report` | le rapport et la règle cassée en clair | la cause : code, scénario ou environnement |
 
 </div>
@@ -1473,7 +1475,7 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
   - step definitions / appels vers un domaine qui n'existe pas encore
   - je vérifie que les steps restent minces / que l'API a du sens métier
 - domain-code
-  - tests unitaires aux seams validés / puis code métier jusqu'au vert
+  - je choisis chaque règle / je valide chaque test avant le code métier
   - je vérifie qu'il ne fait que ce que les scénarios demandent
 - bdd-report
   - rapport / règle cassée en phrase métier / cause probable
