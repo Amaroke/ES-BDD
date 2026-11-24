@@ -1247,7 +1247,7 @@ class: text-left
 <div><code>/gherkin-writer</code> user story → feature</div>
 <div><code>/gherkin-review</code> relecture du Gherkin</div>
 <div><code>/step-glue</code> step definitions Java</div>
-<div><code>/domain-code</code> code métier depuis les tests</div>
+<div><code>/domain-code</code> code métier en TDD</div>
 <div><code>/bdd-report</code> rapport en langage métier</div>
 </div>
 
@@ -1266,7 +1266,7 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
   - gherkin-writer = user story → feature Cucumber
   - gherkin-review = relit la feature selon les bonnes pratiques et propose une réécriture
   - step-glue = écrit les step definitions Java / appelle le domaine voulu même s'il n'existe pas encore
-  - domain-code = écrit le code métier à partir des tests jusqu'au vert
+  - domain-code = écrit le code métier en TDD avec /tdd de Matt Pocock jusqu'au vert
   - bdd-report = lance les tests / rapport HTML / échecs résumés en langage métier
 - Approche outside-in
   - on part du besoin / la feature
@@ -1373,27 +1373,33 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
 
 # /domain-code
 
-<div class="absolute top-14 right-14 text-xl">Tests rouges → code métier vert</div>
+<div class="absolute top-14 right-14 text-xl">Glue rouge → TDD → code métier vert</div>
 
 <DemoVideo name="demo-domain-code" />
 
 <!--
 - Quatrième skill = domain-code
-- Rôle = écrit le code métier à partir des scénarios et de la glue
+- Rôle = écrit le code métier à partir des scénarios et de la glue / en TDD
 - Ce que fait le skill
   - part du rouge = erreurs de compilation + scénarios en échec
   - relit la user story pour relier chaque règle à ses scénarios
-  - fait compiler / puis une règle à la fois / tests relancés à chaque fois
+  - s'appuie sur /tdd de Matt Pocock
+    - seams = les méthodes du domaine que la glue appelle
+    - je valide les seams et la liste des tests avant toute ligne
+  - fait compiler / puis une règle à la fois
+    - test unitaire rouge / code minimal / vert
   - seulement ce que les scénarios demandent / noms du vocabulaire métier
   - ne touche ni aux features ni aux steps = c'est la spec
-  - rendu = table règle → fichier et ligne
+  - rendu = table règle → test → fichier et ligne
 - Étape 4 domain-code
   - `git switch demo/4-domain-code`
   - lancer `/domain-code`
-  - montrer `Account` / `Transfer` / `TransferStatus` créés
-  - build vert / 3 scénarios passent
+  - valider les seams proposés
+  - montrer chaque test unitaire rouge puis vert
+  - montrer `Customer` / `Transfer` / `TransferStatus` créés
+  - build vert / tests unitaires + 3 scénarios passent
   - table règle → ligne = on sait où vit chaque règle
-  - message = le code existe parce qu'un scénario le demande
+  - message = BDD dehors / TDD dedans / le code existe parce qu'un test le demande
 -->
 
 ---
@@ -1410,7 +1416,7 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
 - Étape 5 bdd-report
   - `git switch demo/5-bdd-report`
   - régression introduite à la main
-  - dans `Account.issue` commenter la règle du cumul journalier
+  - dans `Customer.issueTransfer` commenter la règle du cumul journalier
   - seul le nouveau montant comparé au seuil
   - lancer `/bdd-report`
   - script = tests + rapport HTML + résultats JSON
@@ -1418,7 +1424,7 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
   - règle cassée en phrase métier
   - ligne 9 000 € puis 9 000 €
   - attendu pending approval / obtenu executed
-  - cause pointée dans `Account.issue`
+  - cause pointée dans `Customer.issueTransfer`
   - ouvrir `target/cucumber-report.html` dans le navigateur
   - scénario rouge déplié
   - message = l'IA diagnostique / l'humain tranche
@@ -1439,7 +1445,7 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
 | `gherkin-writer` | la feature depuis la story | le seuil de 10 000 € et le cas pile égal |
 | `gherkin-review` | une liste d'écarts et une réécriture | chaque changement, accepté ou refusé |
 | `step-glue` | `TransferSteps`, `TransferContext` | aucune logique métier dans les steps |
-| `domain-code` | `Account`, `Transfer`, `TransferStatus` | rien de plus que ce que testent les scénarios |
+| `domain-code` | les tests unitaires puis `Customer`, `Transfer`, `TransferStatus` | les seams testés, rien de plus que ce que demandent les scénarios |
 | `bdd-report` | le rapport et la règle cassée en clair | la cause : code, scénario ou environnement |
 
 </div>
@@ -1467,7 +1473,7 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
   - step definitions / appels vers un domaine qui n'existe pas encore
   - je vérifie que les steps restent minces / que l'API a du sens métier
 - domain-code
-  - code métier jusqu'au vert
+  - tests unitaires aux seams validés / puis code métier jusqu'au vert
   - je vérifie qu'il ne fait que ce que les scénarios demandent
 - bdd-report
   - rapport / règle cassée en phrase métier / cause probable
@@ -1588,7 +1594,7 @@ class: text-left
 - Sources IA
   - Agent Skills = la doc officielle / format SKILL.md
   - agentskills.io = le standard ouvert
-  - mattpocock/skills = writing-for-agents utilisé pour la démo
+  - mattpocock/skills = writing-for-agents et tdd utilisés pour la démo
   - obra/superpowers = writing-skills / approche TDD
   - mcpmarket.com = catalogue de serveurs MCP et de skills
 -->
