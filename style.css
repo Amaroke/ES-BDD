@@ -1,5 +1,13 @@
+:root {
+  --navy: #002536;
+  --navy-soft: #e6eef2;
+  --accent: #e54600;
+  --accent-soft: #fde8dd;
+  --success: #15803d;
+}
+
 .slidev-layout h1 {
-  color: #002536;
+  color: var(--navy);
   font-weight: 700;
   letter-spacing: -0.01em;
   margin-bottom: 1.5rem;
@@ -12,12 +20,34 @@
   height: 4px;
   margin-top: 0.75rem;
   border-radius: 2px;
-  background: #e54600;
+  background: var(--accent);
 }
 
 .slidev-layout.center h1::after {
   margin-left: auto;
   margin-right: auto;
+}
+
+.slidev-layout.cover {
+  background: radial-gradient(circle at 85% 15%, #bfdbfe 0%, transparent 50%),
+    linear-gradient(135deg, #ffffff 0%, #eef4ff 100%) !important;
+}
+
+.slidev-layout.cover,
+.slidev-layout.cover h1,
+.slidev-layout.cover div {
+  color: #0f172a !important;
+}
+
+.slidev-layout.cover h1 {
+  font-size: 3.2rem;
+  line-height: 1.15;
+  max-width: 80%;
+}
+
+.slidev-layout.cover a {
+  color: var(--navy) !important;
+  border-bottom-color: var(--accent);
 }
 
 .gk-legend {
@@ -36,11 +66,11 @@
 .gk-legend code {
   font-weight: 700;
   margin-right: 0.5rem;
-  color: #e54600;
+  color: var(--accent);
 }
 
 .gk-legend > .gk-on {
-  background: #fde8dd;
-  color: #002536;
+  background: var(--accent-soft);
+  color: var(--navy);
   font-weight: 600;
 }

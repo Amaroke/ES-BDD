@@ -22,23 +22,6 @@ class: text-left
   <span class="px-3 py-1 rounded-full border border-blue-600/40 text-blue-800 bg-white/60">Test / QA</span>
 </div>
 
-<style>
-.slidev-layout.cover {
-  background: radial-gradient(circle at 85% 15%, #bfdbfe 0%, transparent 50%),
-    linear-gradient(135deg, #ffffff 0%, #eef4ff 100%) !important;
-}
-.slidev-layout.cover,
-.slidev-layout.cover h1,
-.slidev-layout.cover div {
-  color: #0f172a !important;
-}
-.slidev-layout.cover h1 {
-  font-size: 3.2rem;
-  line-height: 1.15;
-  max-width: 80%;
-}
-</style>
-
 <!--
 - Hugo
 - Analyste développeur à la BIL
@@ -67,9 +50,9 @@ Le métier parlait d'un cumul et pas d'un virement !
 </div>
 
 <div v-click class="mt-8 flex justify-center items-center gap-6 text-lg">
-  <span class="px-5 py-2 rounded-full bg-[#e6eef2] text-[#002536]"><strong>5 min</strong> de discussion</span>
+  <span class="px-5 py-2 rounded-full bg-[var(--navy-soft)] text-[var(--navy)]"><strong>5 min</strong> de discussion</span>
   <span class="opacity-60">VS</span>
-  <span class="px-5 py-2 rounded-full bg-[#fde8dd] text-[#e54600]"><strong>un incident</strong> de prod</span>
+  <span class="px-5 py-2 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]"><strong>un incident</strong> de prod</span>
 </div>
 
 <!--
@@ -90,7 +73,7 @@ Le métier parlait d'un cumul et pas d'un virement !
 - Métier
   - cumul, évident pour un contrôle anti-fraude
 - Dev
-  - un seul virement, pas suffisament de contexte pour comprendre la règle
+  - un seul virement, pas suffisamment de contexte pour comprendre la règle
 - Deux lectures défendables
 - Manque une question avec un exemple
   - "3 × 9 000 € dans la journée ok ou non ?"
@@ -164,16 +147,16 @@ Pas de description partagée du comportement attendu
 <style>
 .trio-card {
   @apply p-6 rounded-xl bg-white shadow-md border-t-4 text-center;
-  border-top-color: #e54600;
+  border-top-color: var(--accent);
 }
 .trio-icon {
   @apply mx-auto mb-3 w-14 h-14 rounded-full flex items-center justify-center text-3xl;
-  background: #e6eef2;
-  color: #002536;
+  background: var(--navy-soft);
+  color: var(--navy);
 }
 .trio-role {
   @apply text-xl font-bold;
-  color: #002536;
+  color: var(--navy);
 }
 .trio-question {
   @apply mt-2 text-lg italic;
@@ -183,8 +166,8 @@ Pas de description partagée du comportement attendu
 }
 .trio-example {
   @apply mt-10 mx-auto w-fit px-6 py-3 rounded-full flex items-center gap-3 text-lg;
-  background: #e6eef2;
-  color: #002536;
+  background: var(--navy-soft);
+  color: var(--navy);
 }
 </style>
 
@@ -236,14 +219,14 @@ Pas de description partagée du comportement attendu
 <style>
 .bdd-card {
   @apply p-5 rounded-xl bg-white shadow-md border-t-4 text-center;
-  border-top-color: #002536;
+  border-top-color: var(--navy);
 }
 .bdd-card-accent {
-  border-top-color: #e54600;
+  border-top-color: var(--accent);
 }
 .bdd-label {
   @apply text-xl font-bold;
-  color: #002536;
+  color: var(--navy);
 }
 .bdd-question {
   @apply mt-2 text-lg italic;
@@ -253,8 +236,8 @@ Pas de description partagée du comportement attendu
 }
 .bdd-example {
   @apply mt-3 mx-auto w-fit px-4 py-1 rounded-full text-sm;
-  background: #e6eef2;
-  color: #002536;
+  background: var(--navy-soft);
+  color: var(--navy);
 }
 </style>
 
@@ -274,7 +257,7 @@ Pas de description partagée du comportement attendu
 - Collaboration avant technique de test
 - Tests automatisés = conséquence de la conversation du trio
 - Le dev implémente le code pour que les scénarios passent
-- Le dev peut toujours faire du TDD pour les parties techniques de l'implémentations
+- Le dev peut toujours faire du TDD pour les parties techniques de l'implémentation
 -->
 
 ---
@@ -303,35 +286,35 @@ Cucumber et la suite de la présentation sont des outils, le BDD est un engageme
 <style>
 .strat-card {
   @apply p-6 rounded-xl bg-white shadow-md border-t-4 text-center;
-  border-top-color: #002536;
+  border-top-color: var(--navy);
 }
 .strat-card-accent {
-  border-top-color: #e54600;
+  border-top-color: var(--accent);
 }
 .strat-icon {
   @apply mx-auto mb-3 w-14 h-14 rounded-full flex items-center justify-center text-3xl;
-  background: #e6eef2;
-  color: #002536;
+  background: var(--navy-soft);
+  color: var(--navy);
 }
 .strat-icon-accent {
-  background: #fde8dd;
-  color: #e54600;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 .strat-label {
   @apply text-xl font-bold;
-  color: #002536;
+  color: var(--navy);
 }
 .strat-detail {
   @apply mt-2 text-sm opacity-70;
 }
 .strat-result {
   @apply mt-4 mx-auto w-fit px-4 py-1 rounded-full text-sm font-bold;
-  background: #e6eef2;
-  color: #002536;
+  background: var(--navy-soft);
+  color: var(--navy);
 }
 .strat-result-accent {
-  background: #fde8dd;
-  color: #e54600;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 </style>
 
@@ -374,7 +357,7 @@ Feature: Validation des virements par un conseiller
     Given un client a déjà viré 9 000 € aujourd'hui
     And son seuil sans validation est de 10 000 €
     When il émet un nouveau virement de 9 000 €
-    Then le virement attend la validation d'un conseiller
+    Then le virement attend un conseiller
     But le premier virement reste exécuté
 ```
 
@@ -437,13 +420,13 @@ Feature: Validation des virements par un conseiller
   Scenario Outline: Cumul de la journée
     Given un client a déjà viré <cumul> aujourd'hui
     When il émet un nouveau virement de <montant>
-    Then le virement est <statut>
+    Then le virement <statut>
 
     Examples:
-      | cumul   | montant | statut                   |
-      | 0 €     | 9 000 € | exécuté                  |
-      | 9 000 € | 1 000 € | exécuté                  |
-      | 9 000 € | 9 000 € | en attente de validation |
+      | cumul   | montant | statut               |
+      | 0 €     | 9 000 € | est exécuté          |
+      | 9 000 € | 1 000 € | est exécuté          |
+      | 9 000 € | 9 000 € | attend un conseiller |
 ```
 
 <div class="gk-legend">
@@ -588,17 +571,17 @@ Then le virement attend un conseiller
 <style>
 .bp-title {
   @apply mb-6 text-2xl font-bold;
-  color: #002536;
+  color: var(--navy);
 }
 .bp-before,
 .bp-after {
   @apply p-4 rounded-xl bg-white shadow-md border-t-4;
 }
 .bp-before {
-  border-top-color: #e54600;
+  border-top-color: var(--accent);
 }
 .bp-after {
-  border-top-color: #002536;
+  border-top-color: var(--navy);
 }
 .bp-before,
 .bp-after {
@@ -609,8 +592,8 @@ Then le virement attend un conseiller
 }
 .bp-why {
   @apply mt-6 mx-auto w-fit px-6 py-2 rounded-full flex items-center gap-3 text-base;
-  background: #e6eef2;
-  color: #002536;
+  background: var(--navy-soft);
+  color: var(--navy);
   transition: opacity 0.4s;
 }
 .bp-struck {
@@ -618,7 +601,7 @@ Then le virement attend un conseiller
 }
 .bp-struck pre span {
   text-decoration: line-through;
-  text-decoration-color: #e54600;
+  text-decoration-color: var(--accent);
   text-decoration-thickness: 2px;
 }
 .bp-before::before,
@@ -627,10 +610,10 @@ Then le virement attend un conseiller
   content: attr(data-label);
 }
 .bp-before::before {
-  color: #e54600;
+  color: var(--accent);
 }
 .bp-after::before {
-  color: #002536;
+  color: var(--navy);
 }
 </style>
 
@@ -676,12 +659,12 @@ Then le virement attend un conseiller
 ```java {all|1-4|6-9|11-14|all}{at:1}
 @Given("un client a déjà viré {amount} aujourd'hui")
 public void alreadyTransferred(BigDecimal amount) {
-    account.recordTransfer(amount);
+    customer.recordExecutedTransfer(amount);
 }
 
 @When("il émet un nouveau virement de {amount}")
 public void issueTransfer(BigDecimal amount) {
-    transfer = account.issue(amount);
+    transfer = customer.issueTransfer(amount);
 }
 
 @Then("le virement attend un conseiller")
@@ -699,8 +682,8 @@ Même phrase des deux côtés : Cucumber appelle la méthode dont l'annotation c
 <style>
 .cu-flow {
   @apply mt-8 mx-auto w-fit px-6 py-3 rounded-full text-lg;
-  background: #e6eef2;
-  color: #002536;
+  background: var(--navy-soft);
+  color: var(--navy);
 }
 </style>
 
@@ -714,7 +697,7 @@ Même phrase des deux côtés : Cucumber appelle la méthode dont l'annotation c
   - même phrase dans l'annotation
   - montant remplacé par un paramètre entre accolades
   - capturé et passé à la méthode
-  - virement enregistré sur le compte
+  - virement enregistré pour le client
 - When
   - même principe
   - virement émis
@@ -799,7 +782,7 @@ public BigDecimal amount(String value) {
 
 ```java {all|1-4|6-10|11-14|all}{at:1}
 public class TransferContext {
-    Account account = new Account();
+    Customer customer = new Customer();
     Transfer transfer;
 }
 
@@ -810,7 +793,7 @@ public class TransferSteps {
     }
     @When("il émet un nouveau virement de {amount}")
     public void issueTransfer(BigDecimal amount) {
-        context.transfer = context.account.issue(amount);
+        context.transfer = context.customer.issueTransfer(amount);
     }
 }
 ```
@@ -836,14 +819,14 @@ public class TransferSteps {
 }
 .ctx-citrus {
   @apply mt-4 mx-auto w-fit px-5 py-2 rounded-xl text-sm;
-  background: #e6eef2;
-  color: #002536;
+  background: var(--navy-soft);
+  color: var(--navy);
 }
 </style>
 
 <!--
 - Les steps d'un scénario partagent des données
-  - le Given crée le compte
+  - le Given crée le client
   - le When émet le virement
   - le Then vérifie son statut
 - Steps souvent répartis dans plusieurs classes
@@ -851,7 +834,7 @@ public class TransferSteps {
 - TransferContext
   - simple classe Java
   - l'état du scénario en cours
-  - compte et virement
+  - client et virement
 - Constructeur
   - contexte demandé en paramètre
   - même instance pour toutes les classes de steps
@@ -911,13 +894,13 @@ public class TransferSteps {
   </div>
   <div class="rp-stats">
     <div class="rp-bar"><div class="rp-bar-ok"></div></div>
-    <span>4 scénarios · 12 steps · 75 % · 0,8 s</span>
+    <span>4 scénarios · 15 steps · 75 % · 0,8 s</span>
   </div>
   <div class="rp-scenario"><ph-check-circle-fill class="rp-ok" /> Cumul de la journée : 0 € puis 9 000 €</div>
   <div class="rp-scenario"><ph-check-circle-fill class="rp-ok" /> Cumul de la journée : 9 000 € puis 1 000 €</div>
   <div class="rp-scenario rp-failed">
     <div><ph-x-circle-fill class="rp-ko" /> Cumul de la journée : 9 000 € puis 9 000 €</div>
-    <div class="rp-step">Then le virement est en attente de validation</div>
+    <div class="rp-step">Then le virement attend un conseiller</div>
     <div class="rp-error">attendu PENDING_APPROVAL, obtenu EXECUTED</div>
   </div>
   <div class="rp-scenario"><ph-check-circle-fill class="rp-ok" /> Refus du conseiller</div>
@@ -967,43 +950,43 @@ Contrairement au wiki, le rapport est vérifié à chaque exécution et peut êt
 <style>
 .rp-report {
   @apply rounded-xl bg-white shadow-md border-t-4 overflow-hidden text-sm;
-  border-top-color: #002536;
+  border-top-color: var(--navy);
 }
 .rp-header {
   @apply flex justify-between items-center px-4 py-2 font-bold;
-  background: #e6eef2;
-  color: #002536;
+  background: var(--navy-soft);
+  color: var(--navy);
 }
 .rp-summary {
   @apply flex gap-3;
 }
 .rp-envs {
   @apply mt-6 mx-auto w-fit flex items-center gap-3 text-sm;
-  color: #002536;
+  color: var(--navy);
 }
 .rp-envs span {
   @apply px-3 py-1 rounded-full font-bold;
-  background: #e6eef2;
+  background: var(--navy-soft);
 }
 .rp-stats {
   @apply flex items-center gap-3 px-4 py-2 text-xs border-b border-gray-100;
-  color: #002536;
+  color: var(--navy);
 }
 .rp-bar {
   @apply flex-1 h-2 rounded-full overflow-hidden;
-  background: #e54600;
+  background: var(--accent);
 }
 .rp-bar-ok {
   @apply h-full;
   width: 75%;
-  background: #15803d;
+  background: var(--success);
 }
 .rp-scenario {
   @apply flex items-center gap-2 px-4 py-1 border-b border-gray-100;
 }
 .rp-failed {
   @apply flex-col items-start;
-  background: #fde8dd;
+  background: var(--accent-soft);
 }
 .rp-failed > div:first-child {
   @apply flex items-center gap-2;
@@ -1013,24 +996,24 @@ Contrairement au wiki, le rapport est vérifié à chaque exécution et peut êt
 }
 .rp-error {
   @apply ml-6 font-mono text-xs font-bold;
-  color: #e54600;
+  color: var(--accent);
 }
 .rp-ok {
-  color: #15803d;
+  color: var(--success);
 }
 .rp-alt {
   @apply mt-3 flex items-center gap-2 text-xs whitespace-nowrap;
-  color: #002536;
+  color: var(--navy);
 }
 .rp-alt span:not(.rp-alt-label) {
   @apply px-2 py-0.5 rounded-full font-bold;
-  background: #e6eef2;
+  background: var(--navy-soft);
 }
 .rp-alt-label {
   @apply mr-1 opacity-70;
 }
 .rp-ko {
-  color: #e54600;
+  color: var(--accent);
 }
 </style>
 
@@ -1122,44 +1105,44 @@ Contrairement au wiki, le rapport est vérifié à chaque exécution et peut êt
 </div>
 
 <div v-click class="mt-10 text-center text-xl">
-L'IA fait gagner du temps, mais chaque étape est controlée par l'équipe.
+L'IA fait gagner du temps, mais chaque étape est contrôlée par l'équipe.
 </div>
 
 <style>
 .ia-card {
   @apply p-4 rounded-xl bg-white shadow-md border-t-4 text-center flex flex-col items-center;
-  border-top-color: #002536;
+  border-top-color: var(--navy);
 }
 .ia-card-human {
-  border-top-color: #e54600;
+  border-top-color: var(--accent);
 }
 .ia-step {
   @apply text-xs uppercase tracking-widest opacity-60 mb-3;
 }
 .ia-icon {
   @apply w-12 h-12 rounded-full flex items-center justify-center text-2xl mb-3;
-  background: #e6eef2;
-  color: #002536;
+  background: var(--navy-soft);
+  color: var(--navy);
 }
 .ia-icon-human {
-  background: #fde8dd;
-  color: #e54600;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 .ia-label {
   @apply text-lg font-bold leading-tight;
-  color: #002536;
+  color: var(--navy);
 }
 .ia-detail {
   @apply mt-2 text-sm opacity-70 flex-1;
 }
 .ia-who {
   @apply mt-4 px-3 py-1 rounded-full text-xs font-bold;
-  background: #e6eef2;
-  color: #002536;
+  background: var(--navy-soft);
+  color: var(--navy);
 }
 .ia-who-human {
-  background: #fde8dd;
-  color: #e54600;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 </style>
 
@@ -1209,23 +1192,6 @@ class: text-left
 # Démo Java
 
 <div class="text-xl opacity-80 mt-6">Les skills BDD en action</div>
-
-<style>
-.slidev-layout.cover {
-  background: radial-gradient(circle at 85% 15%, #bfdbfe 0%, transparent 50%),
-    linear-gradient(135deg, #ffffff 0%, #eef4ff 100%) !important;
-}
-.slidev-layout.cover,
-.slidev-layout.cover h1,
-.slidev-layout.cover div {
-  color: #0f172a !important;
-}
-.slidev-layout.cover h1 {
-  font-size: 3.2rem;
-  line-height: 1.15;
-  max-width: 80%;
-}
-</style>
 
 <!--
 - Avant la démo
@@ -1447,7 +1413,7 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
 | --- | --- | --- |
 | `gherkin-writer` | la feature depuis la story | le seuil de 10 000 € et le cas pile égal |
 | `gherkin-review` | une liste d'écarts et une réécriture | chaque changement, accepté ou refusé |
-| `step-glue` | `TransferSteps`, `TransferContext` | aucune logique métier dans les steps |
+| `step-glue` | `TransferSteps`, `TransferContext`, `ParameterTypes` | aucune logique métier dans les steps |
 | `domain-code` | `Customer`, `Transfer`, `TransferStatus`, scénario par scénario | chaque ajout, rien de plus que ce que demandent les scénarios |
 | `bdd-report` | le rapport et la règle cassée en clair | la cause : code, scénario ou environnement |
 
@@ -1458,7 +1424,7 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
   @apply mt-8 text-sm;
 }
 .recap code {
-  color: #002536;
+  color: var(--navy);
 }
 </style>
 
@@ -1562,26 +1528,6 @@ class: text-left
 <div><a href="https://mcpmarket.com/">mcpmarket.com</a></div>
 </div>
 </div>
-
-<style>
-.slidev-layout.cover {
-  background: radial-gradient(circle at 85% 15%, #bfdbfe 0%, transparent 50%),
-    linear-gradient(135deg, #ffffff 0%, #eef4ff 100%) !important;
-}
-.slidev-layout.cover,
-.slidev-layout.cover h1,
-.slidev-layout.cover div {
-  color: #0f172a !important;
-}
-.slidev-layout.cover h1 {
-  font-size: 3.2rem;
-  line-height: 1.15;
-}
-.slidev-layout.cover a {
-  color: #002536 !important;
-  border-bottom-color: #e54600;
-}
-</style>
 
 <!--
 - Merci

@@ -1,13 +1,8 @@
 # ES-BDD
 
-Présentation sur le Behaviour-Driven Development, réalisée avec [Slidev](https://sli.dev).
+Présentation sur le Behaviour-Driven Development, réalisée avec Slidev.
 
-La démo montrée pendant la présentation vit dans le dépôt [ES-BDD-demo](https://github.com/Amaroke/ES-BDD-demo). Les deux dépôts se clonent côte à côte.
-
-```bash
-git clone https://github.com/Amaroke/ES-BDD.git
-git clone https://github.com/Amaroke/ES-BDD-demo.git
-```
+La démo montrée pendant la présentation vit dans le dépôt ES-BDD-demo. Les deux dépôts se clonent côte à côte.
 
 ## Lancer la présentation
 
