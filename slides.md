@@ -1373,7 +1373,7 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
 
 # /domain-code
 
-<div class="absolute top-14 right-14 text-xl">Glue rouge → TDD → code métier vert</div>
+<div class="absolute top-14 right-14 text-xl">Scénarios rouges → TDD → code métier vert</div>
 
 <DemoVideo name="demo-domain-code" />
 
@@ -1384,24 +1384,25 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
   - part du rouge = erreurs de compilation + scénarios en échec
   - relit la user story pour relier chaque règle à ses scénarios
   - s'appuie sur /tdd de Matt Pocock
-    - seams = les méthodes du domaine que la glue appelle
-  - fait compiler / puis une règle à la fois
-    - me demande quelle règle implémenter
-    - écrit le test unitaire / le montre rouge
-    - je valide le test avant tout code métier
+    - les scénarios sont les tests rouges / pas de test unitaire en doublon
+  - fait compiler / puis un scénario à la fois
+    - me demande quel scénario faire passer
+    - le montre rouge pour la bonne raison
     - code minimal / vert
+    - je valide le code avant le scénario suivant
+  - cas non couvert = scénario proposé / ajouté seulement si j'accepte
   - seulement ce que les scénarios demandent / noms du vocabulaire métier
   - ne touche ni aux features ni aux steps = c'est la spec
-  - rendu = table règle → test → fichier et ligne
+  - rendu = table règle → scénarios → fichier et ligne
 - Étape 4 domain-code
   - `git switch demo/4-domain-code`
   - lancer `/domain-code`
-  - choisir la règle à implémenter à chaque tour
-  - valider chaque test rouge / puis le voir passer au vert
+  - choisir le scénario à faire passer à chaque tour
+  - le voir rouge / puis vert / valider le code ajouté
   - montrer `Customer` / `Transfer` / `TransferStatus` créés
-  - build vert / tests unitaires + 3 scénarios passent
+  - build vert / 3 scénarios passent
   - table règle → ligne = on sait où vit chaque règle
-  - message = BDD dehors / TDD dedans / le code existe parce qu'un test le demande
+  - message = les scénarios pilotent le TDD / le code existe parce qu'un scénario le demande
 -->
 
 ---
@@ -1447,7 +1448,7 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
 | `gherkin-writer` | la feature depuis la story | le seuil de 10 000 € et le cas pile égal |
 | `gherkin-review` | une liste d'écarts et une réécriture | chaque changement, accepté ou refusé |
 | `step-glue` | `TransferSteps`, `TransferContext` | aucune logique métier dans les steps |
-| `domain-code` | les tests unitaires puis `Customer`, `Transfer`, `TransferStatus` | chaque test avant son code, rien de plus que ce que demandent les scénarios |
+| `domain-code` | `Customer`, `Transfer`, `TransferStatus`, scénario par scénario | chaque ajout, rien de plus que ce que demandent les scénarios |
 | `bdd-report` | le rapport et la règle cassée en clair | la cause : code, scénario ou environnement |
 
 </div>
@@ -1475,7 +1476,7 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
   - step definitions / appels vers un domaine qui n'existe pas encore
   - je vérifie que les steps restent minces / que l'API a du sens métier
 - domain-code
-  - je choisis chaque règle / je valide chaque test avant le code métier
+  - je choisis chaque scénario / je valide le code avant le suivant
   - je vérifie qu'il ne fait que ce que les scénarios demandent
 - bdd-report
   - rapport / règle cassée en phrase métier / cause probable
