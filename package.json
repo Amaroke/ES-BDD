@@ -8,7 +8,7 @@
     "export": "slidev export slides.md --with-clicks --format pdf"
   },
   "devDependencies": {
-    "@slidev/cli": "^53.1.0",
+    "@slidev/cli": "^53.2.0",
     "@slidev/theme-seriph": "^0.25.0",
     "sirv": "^3.0.2"
   },
