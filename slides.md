@@ -22,13 +22,6 @@ class: text-left
   <span class="px-3 py-1 rounded-full border border-blue-600/40 text-blue-800 bg-white/60">Test / QA</span>
 </div>
 
-<!--
-- Hugo
-- Analyste développeur à la BIL
-- Présentation BDD
-- Explore & Share décembre 2026
--->
-
 ---
 
 # Un problème courant
@@ -55,31 +48,6 @@ Le métier parlait d'un cumul et pas d'un virement !
   <span class="px-5 py-2 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]"><strong>un incident</strong> de prod</span>
 </div>
 
-<!--
-- Demande du métier
-  - "tout virement de plus de 10 000 € validé par un conseiller"
-- Dev en propre en TDD
-  - montant > 10 000 € pour un virement → validation
-- Tests
-  - 9 999 €
-  - 10 000 €
-  - 10 001 €
-  - livré
-- Un mois après
-  - 3 virements de 9 000 €
-  - même bénéficiaire
-  - même jour
-- 27 000 € partis sans aucune validation
-- Métier
-  - cumul, évident pour un contrôle anti-fraude
-- Dev
-  - un seul virement, pas suffisamment de contexte pour comprendre la règle
-- Deux lectures défendables
-- Manque une question avec un exemple
-  - "3 × 9 000 € dans la journée ok ou non ?"
-- 5 min de discussion avant vs un incident après
--->
-
 ---
 
 # Le problème que résout le BDD
@@ -95,25 +63,6 @@ Le métier parlait d'un cumul et pas d'un virement !
 <div v-click class="mt-10 text-center text-xl">
 Pas de description partagée du comportement attendu
 </div>
-
-<!--
-- Pas un cas isolé
-- Trois problèmes courants
-- Specs floues
-  - phrase précise pour son auteur seulement
-  - lue avec son contexte
-- Tests illisibles
-  - `assertTrue(rule.applies(new Transfer(1_000_001L)))`
-  - un seul virement
-  - aucun mot métier
-  - impossible pour la conformité de voir qu'il manque le cumul
-- Doc obsolète
-  - wiki à 10 000 €
-  - code à 15 000 €
-  - seul le code fait foi
-- Point commun
-  - aucune description partagée et vérifiable du comportement attendu
--->
 
 ---
 
@@ -171,25 +120,6 @@ Pas de description partagée du comportement attendu
 }
 </style>
 
-<!--
-- Trois rôles réunis avant le code
-- Métier
-  - pourquoi la règle
-  - lutte anti-fraude
-  - cumul évident
-- Dev
-  - comment et à quel coût
-  - cumul journalier ≠ simple test de montant
-  - aide à la formulation du Gherkin
-- Test / QA
-  - "et si… ?"
-  - la question manquante
-- Point de rencontre
-  - un exemple concret
-  - 3 virements de 9 000 € le même jour
-- Un exemple se discute
--->
-
 ---
 
 # Le BDD, évolution du TDD
@@ -240,25 +170,6 @@ Pas de description partagée du comportement attendu
   color: var(--navy);
 }
 </style>
-
-<!--
-- Évolution du TDD
-- TDD
-  - test avant le code
-  - parle au dev seulement
-  - vérifie ce que le dev a compris
-  - pas ce que le métier voulait
-- BDD
-  - "le système se comporte-t-il comme attendu ?"
-  - comportement attendu d'abord
-  - implémentation ensuite
-- Exemples dans la langue du métier
-  - lisibles par la conformité
-- Collaboration avant technique de test
-- Tests automatisés = conséquence de la conversation du trio
-- Le dev implémente le code pour que les scénarios passent
-- Le dev peut toujours faire du TDD pour les parties techniques de l'implémentation
--->
 
 ---
 
@@ -318,35 +229,60 @@ Cucumber et la suite de la présentation sont des outils, le BDD est un engageme
 }
 </style>
 
-<!--
-- Le BDD ne s'installe pas comme une librairie
-- Stratégie d'équipe décidée en début de projet
-- Décidé dès le début
-  - trio réuni à chaque nouvelle règle
-  - scénarios avant le code
-  - scénarios qui évoluent avec le code
-  - seuil 10 000 € → 15 000 € = scénario d'abord puis code
-  - scénarios toujours vrais
-  - comportement protégé
-- Ajouté en cours de route
-  - scénarios écrits après le code pour cocher une case
-  - abandonnés au premier rush
-  - rouges ou désactivés
-  - tests de décoration
-  - illusion de spec partagée
-- Vécu
-  - bonne idée sur le papier
-  - QA pas impliquée
-  - scénarios de devs pour devs
-  - sans le comportement attendu
-- Gherkin / Cucumber / IA = outils
-- Inutiles sans l'engagement du trio
-- Suite de la présentation en Java mais on peut utiliser différentes stacks
--->
+---
+
+# Les outils
+
+<div class="grid grid-cols-5 gap-4 mt-12">
+<div class="tool-card">
+  <Logo file="gherkin.svg" />
+  <div class="tool-label">Gherkin</div>
+  <div class="tool-detail">Le langage des scénarios</div>
+</div>
+<div class="tool-card">
+  <Logo file="cucumber.svg" />
+  <div class="tool-label">Cucumber</div>
+  <div class="tool-detail">Exécute les scénarios comme des tests</div>
+</div>
+<div class="tool-card">
+  <Logo file="citrus.png" />
+  <div class="tool-label">Citrus</div>
+  <div class="tool-detail">Teste les échanges de messages entre systèmes</div>
+</div>
+<div class="tool-card">
+  <Logo file="allure.svg" />
+  <div class="tool-label">Allure</div>
+  <div class="tool-detail">Présente les résultats dans un rapport</div>
+</div>
+<div class="tool-card">
+  <Logo file="claude.svg" />
+  <div class="tool-label">IA</div>
+  <div class="tool-detail">Assiste l'équipe à chaque étape</div>
+</div>
+</div>
+
+<style>
+.tool-card {
+  @apply p-5 rounded-xl bg-white shadow-md border-t-4 text-center flex flex-col items-center;
+  border-top-color: var(--navy);
+}
+.tool-card .logo {
+  @apply h-14 max-w-full object-contain;
+}
+.tool-label {
+  @apply mt-4 text-xl font-bold;
+  color: var(--navy);
+}
+.tool-detail {
+  @apply mt-2 text-sm opacity-70;
+}
+</style>
 
 ---
 
 # Gherkin
+
+<div class="slide-logos"><Logo file="gherkin.svg" /></div>
 
 <div class="grid grid-cols-[3fr_2fr] gap-8 mt-4 items-center">
 
@@ -372,42 +308,11 @@ Feature: Validation des virements par un conseiller
 
 </div>
 
-<!--
-- Langage des exemples BDD
-- Pas un langage de programmation
-- Texte structuré par des mots-clés
-- Mots-clés en anglais
-- Phrases en français ou dans la langue du métier
-- Feature
-  - la fonctionnalité
-  - validation des virements
-- Scenario
-  - un exemple concret
-  - cumul > 10 000 €
-- Given
-  - le contexte
-  - 9 000 € déjà virés
-  - seuil 10 000 €
-- And
-  - évite de répéter Given
-- When
-  - l'action
-  - un seul par scénario
-  - nouveau virement de 9 000 €
-- Then
-  - résultat attendu
-  - validation d'un conseiller
-- But
-  - comme And pour un résultat surprenant
-  - premier virement toujours exécuté
-- Lisible et contestable par le métier
-- L'exemple manquant de l'histoire
-- Exécutable avec Cucumber juste après
--->
-
 ---
 
 # Gherkin
+
+<div class="slide-logos"><Logo file="gherkin.svg" /></div>
 
 <div class="grid grid-cols-[3fr_2fr] gap-8 mt-2 items-center">
 
@@ -438,35 +343,13 @@ Feature: Validation des virements par un conseiller
 
 </div>
 
-<!--
-- Plusieurs scénarios sur une règle → répétitions
-- Background
-  - contexte commun à tous les scénarios
-  - seuil 10 000 € écrit une fois
-  - rejoué avant chaque scénario
-- Scenario Outline
-  - modèle de scénario permettant de générer plusieurs scénarios
-  - phrases fixes
-  - valeurs variables
-  - variables entre chevrons
-  - cumul / montant / statut
-- Examples
-  - tableau qui alimente le modèle
-  - une ligne = un scénario
-  - 9 000 € seul → exécuté
-  - 9 000 € + 1 000 € → pile 10 000 € → exécuté
-  - règle = plus de 10 000 €
-  - 9 000 € + 9 000 € → validation
-  - table de décision
-  - une ligne de plus sans toucher au reste
-  - On paramètre les valeurs en entrées et en sortie
--->
-
 ---
 clicks: 5
 ---
 
 # Gherkin
+
+<div class="slide-logos"><Logo file="gherkin.svg" /></div>
 
 <div v-if="$clicks < 2">
 
@@ -617,36 +500,11 @@ Then le virement attend un conseiller
 }
 </style>
 
-<!--
-- Gherkin valide ≠ Gherkin utile
-- Trois règles avant / après
-- Déclaratif plutôt qu'impératif
-  - avant = clics / champs / boutons
-  - l'écran et pas le système
-  - casse au renommage d'un bouton
-  - plus aucune trace du cumul
-  - après = le quoi
-  - le comment va aux step definitions
-- Un comportement par scénario
-  - avant = fourre-tout
-  - plusieurs When / Then
-  - titre vide de sens
-  - échec = impossible de savoir quelle règle casse
-  - après = deux scénarios
-  - un When chacun
-  - titre = la règle
-  - refus du conseiller rouge mais cumul toujours vert
-- Le langage du métier
-  - avant = centimes / endpoint / code de statut
-  - le test illisible du début déguisé en Gherkin
-  - après = les mots du métier
-  - test = lisible à voix haute en réunion par le trio
-  - sinon hors du fichier feature
--->
-
 ---
 
 # Cucumber
+
+<div class="slide-logos"><Logo file="cucumber.svg" /><Logo file="java.svg" /></div>
 
 <div class="grid grid-cols-2 gap-6 mt-2 items-center">
 
@@ -687,36 +545,11 @@ Même phrase des deux côtés : Cucumber appelle la méthode dont l'annotation c
 }
 </style>
 
-<!--
-- Gherkin seul = lisible mais pas exécutable
-- Cucumber = pont entre le fichier feature et le code Java
-- Step definition
-  - méthode Java annotée Given / When / Then
-  - avec le texte du step
-- Given
-  - même phrase dans l'annotation
-  - montant remplacé par un paramètre entre accolades
-  - capturé et passé à la méthode
-  - virement enregistré pour le client
-- When
-  - même principe
-  - virement émis
-  - résultat gardé
-- Then
-  - assertion
-  - texte identique mot pour mot
-  - vérification JUnit du statut
-- Exécution
-  - chaque step associé à l'annotation correspondante
-  - aucune correspondance → step non défini
-  - assertion fausse → scénario rouge
-- Scénario validé par le métier = test exécuté à chaque build
-- Step definition réutilisable dans tous les scénarios
--->
-
 ---
 
 # Cucumber Expressions
+
+<div class="slide-logos"><Logo file="cucumber.svg" /><Logo file="java.svg" /></div>
 
 ```gherkin
 When il émet 3 virements de 9 000 € vers le compte "Épargne"
@@ -725,7 +558,7 @@ When il émet 3 virements de 9 000 € vers le compte "Épargne"
 <div class="grid grid-cols-[3fr_2fr] gap-6 mt-4 items-center">
 
 ```java {all|1-2|1-2|4-7|all}{at:1}
-@When("il émet {int} virements de {amount} vers le compte {string}")
+@When("il émet {count} virements de {amount} vers le compte {account}")
 public void issueTransfers(int count, BigDecimal amount, String account) {}
 
 @ParameterType("(\\d{1,3}(?: \\d{3})*) €")
@@ -735,8 +568,8 @@ public BigDecimal amount(String value) {
 ```
 
 <div class="gk-legend">
-  <div :class="{ 'gk-on': $clicks === 1 }"><code>{int}</code> 3 → <code>int</code></div>
-  <div :class="{ 'gk-on': $clicks === 2 }"><code>{string}</code> "Épargne" → <code>String</code></div>
+  <div :class="{ 'gk-on': $clicks === 1 }"><code>{count}</code> 3 → <code>int</code></div>
+  <div :class="{ 'gk-on': $clicks === 2 }"><code>{account}</code> "Épargne" → <code>String</code></div>
   <div :class="{ 'gk-on': $clicks === 3 }"><code>{amount}</code> 9 000 € → <code>BigDecimal</code></div>
 </div>
 
@@ -746,37 +579,11 @@ public BigDecimal amount(String value) {
   <div>Aussi <code>{float}</code> <code>{word}</code> <code>{}</code></div>
 </div>
 
-<!--
-- Accolades = Cucumber Expressions
-- Une valeur à capturer et convertir
-- Exemple
-  - 3 virements de 9 000 € vers le compte "Épargne"
-- {int}
-  - 3 → int
-  - pas de parsing
-- {string}
-  - "Épargne" → String
-  - sans guillemets
-- {amount}
-  - type maison
-  - pas fourni par Cucumber
-  - {int} ne lit pas 9 000 € à cause de l'espace et du symbole €
-  - écrire 9000 dégraderait le langage métier
-  - @ParameterType = regex du montant
-  - conversion en BigDecimal
-  - nom de la méthode = nom du paramètre
-  - réutilisable partout
-- Autres
-  - {float} décimaux
-  - {word} un mot
-  - {} n'importe quoi
-- Le scénario reste métier
-- Le code s'adapte
--->
-
 ---
 
 # Le contexte Cucumber
+
+<div class="slide-logos"><Logo file="cucumber.svg" /><Logo file="java.svg" /></div>
 
 <div class="ctx-grid grid grid-cols-[3fr_2fr] gap-6 mt-2 items-center">
 
@@ -803,14 +610,18 @@ public class TransferSteps {
   <div :class="{ 'gk-on': $clicks === 2 }"><code>constructeur</code> contexte injecté</div>
   <div :class="{ 'gk-on': $clicks === 3 }"><code>context</code> chaque step lit et écrit dedans</div>
   <div :class="{ 'gk-on': $clicks === 4 }"><code>scénario</code> un contexte neuf à chaque fois</div>
+  <div v-click="5">N'oubliez pas de nettoyer la base entre deux scénarios !</div>
 </div>
 
 </div>
 
 <div v-click="5" class="ctx-citrus">
-<div><b>Citrus</b> framework Java de tests d'intégration branché sur Cucumber : les steps envoient et reçoivent de vrais messages (HTTP, Kafka, JMS)</div>
+<Logo file="citrus.png" />
+<div>
+<div><b>Citrus</b> framework Java de tests d'intégration branché sur Cucumber : les steps envoient et reçoivent de vrais messages (HTTP, Kafka, BDD)</div>
 <div class="mt-1">Contexte fourni : <code>TestContext</code> et <code>TestCaseRunner</code> injectés par <code>@CitrusResource</code></div>
 <div class="mt-1"><code>runner.when(send(virements).message().body(...))</code> puis <code>runner.then(receive(statuts)...)</code></div>
+</div>
 </div>
 
 <style>
@@ -818,71 +629,17 @@ public class TransferSteps {
   font-size: 0.75em;
 }
 .ctx-citrus {
-  @apply mt-4 mx-auto w-fit px-5 py-2 rounded-xl text-sm;
+  @apply mt-2 mx-auto w-fit px-5 py-1 rounded-xl text-xs flex items-center gap-4;
   background: var(--navy-soft);
   color: var(--navy);
 }
 </style>
 
-<!--
-- Les steps d'un scénario partagent des données
-  - le Given crée le client
-  - le When émet le virement
-  - le Then vérifie son statut
-- Steps souvent répartis dans plusieurs classes
-- Problème = comment passer le virement d'une classe à l'autre
-- TransferContext
-  - simple classe Java
-  - l'état du scénario en cours
-  - client et virement
-- Constructeur
-  - contexte demandé en paramètre
-  - même instance pour toutes les classes de steps
-  - Spring possible avec cucumber-spring
-- Dans le step
-  - lecture et écriture via context
-  - le When range le virement
-  - le Then le relit pour vérifier son statut
-  - pas de variable statique
-- Un contexte neuf à chaque scénario
-  - aucune fuite d'état entre scénarios
-  - scénarios indépendants
-  - exécutables dans n'importe quel ordre
-- Citrus
-  - framework Java de tests d'intégration
-  - teste l'application de l'extérieur / comme un vrai client
-  - envoie et reçoit de vrais messages
-  - HTTP / JMS / Kafka / SOAP
-  - vérifie les réponses
-  - s'intègre à Cucumber / mêmes features / mêmes steps
-- Avec Citrus
-  - plus besoin d'écrire sa propre classe de contexte
-  - TestContext = le contexte fourni par Citrus
-  - recréé à chaque scénario
-  - variables nommées réutilisables dans les messages avec ${transferId}
-  - TestCaseRunner = exécute les actions send / receive / http
-  - les deux injectés par @CitrusResource
-- Exemple avec Kafka
-  - un endpoint Citrus par topic
-  - @CitrusEndpoint + @KafkaEndpointConfig(topic = "virements")
-  - When = send / publie un vrai message JSON dans virements
-  - le vrai service consomme / applique la règle / publie le statut dans statuts
-  - Then = receive / attend le message jusqu'au timeout
-  - compare le JSON reçu au JSON attendu
-  - @ignore@ pour un champ variable comme une date
-  - écart = scénario rouge avec le diff du message
-  - Kafka souvent lancé dans un conteneur pendant les tests (Testcontainers)
-- Même feature
-  - test unitaire du domaine avec Cucumber seul
-  - test d'intégration avec Citrus
-- Même principe
-  - un état par scénario
-  - partagé entre les steps
--->
-
 ---
 
 # Rapports et documentation vivante
+
+<div class="slide-logos"><Logo file="allure.svg" /></div>
 
 <div class="grid grid-cols-[3fr_2fr] gap-8 items-center">
 <div>
@@ -894,7 +651,7 @@ public class TransferSteps {
   </div>
   <div class="rp-stats">
     <div class="rp-bar"><div class="rp-bar-ok"></div></div>
-    <span>4 scénarios · 15 steps · 75 % · 0,8 s</span>
+    <span>4 scénarios · 16 steps · 75 % · 0,8 s</span>
   </div>
   <div class="rp-scenario"><ph-check-circle-fill class="rp-ok" /> Cumul de la journée : 0 € puis 9 000 €</div>
   <div class="rp-scenario"><ph-check-circle-fill class="rp-ok" /> Cumul de la journée : 9 000 € puis 1 000 €</div>
@@ -912,7 +669,7 @@ cucumber.plugin=html:target/cucumber-report.html
 
 <div class="rp-alt">
   <span class="rp-alt-label">Autres outils</span>
-  <span>Allure</span>
+  <span class="inline-flex items-center gap-1"><Logo file="allure.svg" class="!h-4" />Allure</span>
   <span>Serenity BDD</span>
   <span>ExtentReports</span>
   <span>cucumber-reporting</span>
@@ -944,7 +701,7 @@ cucumber.plugin=html:target/cucumber-report.html
 </div>
 
 <div v-click class="mt-4 text-center text-lg">
-Contrairement au wiki, le rapport est vérifié à chaque exécution et peut être ajouté à un workflow.
+Contrairement au wiki, le rapport est régénéré à chaque exécution.
 </div>
 
 <style>
@@ -1017,61 +774,11 @@ Contrairement au wiki, le rapport est vérifié à chaque exécution et peut êt
 }
 </style>
 
-<!--
-- Exécution → rapport
-- Plugin html
-  - fourni avec Cucumber
-  - une ligne de config
-  - un seul fichier HTML autonome
-  - navigateur ou mail
-  - sans serveur
-- Contenu
-  - feature et bilan
-  - 3 verts / 1 rouge
-  - stats = scénarios / steps / taux de succès / durée
-  - chaque scénario avec son statut
-  - 3 premiers issus du Scenario Outline
-  - une ligne Examples = un scénario
-- Plusieurs outils possibles
-  - Allure = historique / tendances / pièces jointes
-  - Serenity BDD = documentation orientée exigences
-  - ExtentReports = tableaux de bord personnalisables
-  - cucumber-reporting = plugin Jenkins
-  - tous lisent les mêmes résultats Cucumber
-  - choix selon le besoin de l'équipe
-- Le rouge = l'histoire du début
-  - 9 000 € + 9 000 €
-  - validation attendue
-  - virement exécuté
-  - step en échec
-  - attendu vs obtenu
-  - détecté avant livraison
-  - pas un mois après en prod
-- Documentation vivante
-  - trois propriétés absentes d'un wiki
-  - lisible = phrases du trio sans Java
-  - exécutée = vérifiée à chaque build
-  - valide = écart code / doc → build rouge
-  - correction obligée
-- Wiki à 10 000 € vs code à 15 000 €
-  - écart impossible à manquer
-- Publiable à chaque build
-- Partageable avec le métier
-- Intégrable à un workflow
-- Multi-environnement
-  - mêmes fichiers feature
-  - seule la cible change
-  - TST puis UAT pour la recette
-  - un rapport par environnement
-  - prod sur données réelles avec un user sonde
-  - user sonde = compte technique sans client réel
-  - règle du cumul vérifiée là où elle compte
-- Lecture et résumé du rapport par l'IA dans la démo
--->
-
 ---
 
 # L'IA dans le cycle BDD
+
+<div class="slide-logos"><Logo file="claude.svg" /></div>
 
 <div class="grid grid-cols-4 gap-4 mt-4">
 <div v-click class="ia-card ia-card-human">
@@ -1104,8 +811,12 @@ Contrairement au wiki, le rapport est vérifié à chaque exécution et peut êt
 </div>
 </div>
 
-<div v-click class="mt-10 text-center text-xl">
-L'IA fait gagner du temps, mais chaque étape est contrôlée par l'équipe.
+<div v-click class="ia-gain">
+  <span>L'IA fait le travail répétitif</span>
+  <ph-arrow-right-bold />
+  <span>L'équipe gagne du temps</span>
+  <ph-arrow-right-bold />
+  <span>Le BDD devient plus facile à adopter</span>
 </div>
 
 <style>
@@ -1140,47 +851,23 @@ L'IA fait gagner du temps, mais chaque étape est contrôlée par l'équipe.
   background: var(--navy-soft);
   color: var(--navy);
 }
+.ia-gain {
+  @apply mt-6 flex justify-center items-center gap-3 text-base font-bold whitespace-nowrap;
+  color: var(--navy);
+}
+.ia-gain span {
+  @apply px-4 py-2 rounded-full;
+  background: var(--navy-soft);
+}
+.ia-gain span:last-child {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
 .ia-who-human {
   background: var(--accent-soft);
   color: var(--accent);
 }
 </style>
-
-<!--
-- Dernier sujet avant la démo
-- Cycle
-  - découvrir
-  - formuler
-  - automatiser
-  - analyser
-- Question
-  - où l'IA aide
-  - où elle ne remplace rien
-- Découvrir = humain
-  - conversation du trio
-  - "et si 3 virements de 9 000 € ?"
-  - l'IA ignore l'intention de la conformité
-  - l'IA ignore la lutte anti-fraude
-  - sans cette étape = scénarios propres sur une règle mal comprise
-  - retour à l'histoire du début
-- Formuler = IA + humain
-  - rédaction du Gherkin à partir des exemples de la discussion
-  - revue selon les bonnes pratiques
-  - repère l'impératif et le fourre-tout
-  - relecture par le métier
-- Automatiser = IA + humain
-  - glue code
-  - step definitions
-  - code répétitif et structuré
-  - le dev relit / corrige / assume
-- Analyser = IA + humain
-  - résumé et regroupement des échecs
-  - règle cassée pointée
-  - l'humain tranche entre code / scénario / environnement
-- L'IA fait gagner du temps
-- Chaque résultat relu par l'équipe
-- Transition vers la démo
--->
 
 ---
 layout: cover
@@ -1193,264 +880,67 @@ class: text-left
 
 <div class="text-xl opacity-80 mt-6">Les skills BDD en action</div>
 
-<!--
-- Avant la démo
-  - ES-BDD-demo ouvert dans VS Code
-  - Claude Code lancé à la racine du dépôt
-  - premier message "Reply in English" pour des réponses en anglais
-  - une branche par étape = état de départ de l'étape
-  - après chaque changement de branche `.\mvnw.cmd -q clean test-compile`
-  - target garde sinon les anciennes features
-  - prise ratée → `git reset --hard` puis `git clean -fd` et recommencer
-  - zoom VS Code 2 crans / thème clair / notifications coupées
--->
+<div class="flex items-center gap-6 mt-10"><Logo file="claude.svg" /><Logo file="cucumber.svg" /><Logo file="java.svg" /></div>
+
+---
+transition: fade
+---
+
+# Le déroulé de la démo
+
+<DemoSteps />
+
+---
+transition: fade
+---
+
+# Le déroulé de la démo
+
+<DemoSteps :current="1" />
+
+---
+transition: fade
+---
+
+# Le déroulé de la démo
+
+<DemoSteps :current="2" />
+
+---
+transition: fade
+---
+
+# Le déroulé de la démo
+
+<DemoSteps :current="3" />
+
+---
+transition: fade
+---
+
+# Le déroulé de la démo
+
+<DemoSteps :current="4" />
 
 ---
 
-# Les skills de la démo
+# Le déroulé de la démo
 
-<div class="grid grid-cols-2 gap-x-10 gap-y-3 mt-6 text-lg">
-<div><code>/gherkin-writer</code> user story → feature</div>
-<div><code>/gherkin-review</code> relecture du Gherkin</div>
-<div><code>/step-glue</code> step definitions Java</div>
-<div><code>/domain-code</code> code métier en TDD</div>
-<div><code>/bdd-report</code> rapport en langage métier</div>
-</div>
+<DemoSteps :current="5" />
 
-<div v-click class="mt-10 p-4 rounded-xl bg-white shadow-md">
+---
+
+# Aller plus loin avec les skills
+
+<div class="mt-8 p-4 rounded-xl bg-white shadow-md">
 <div class="font-bold"><code>docs/gherkin-best-practices.md</code></div>
 <div class="opacity-70 mt-1">Référence commune, propre à l'équipe, qui évolue avec elle</div>
 </div>
 
-<div v-click class="mt-6 text-sm opacity-70">
+<div class="mt-8">
 Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthode parmi d'autres
-<div class="mt-1">Autres exemples : <code>writing-skills</code> de Superpowers, <code>skill-creator</code> d'Anthropic</div>
+<div class="mt-2">Autres exemples : <code>writing-skills</code> de Superpowers, <code>skill-creator</code> d'Anthropic</div>
 </div>
-
-<!--
-- 5 skills = une par étape du cycle vu avant
-  - gherkin-writer = user story → feature Cucumber
-  - gherkin-review = relit la feature selon les bonnes pratiques et propose une réécriture
-  - step-glue = écrit les step definitions Java / appelle le domaine voulu même s'il n'existe pas encore
-  - domain-code = écrit le code métier en TDD avec /tdd de Matt Pocock jusqu'au vert
-  - bdd-report = lance les tests / rapport HTML / échecs résumés en langage métier
-- Approche outside-in
-  - on part du besoin / la feature
-  - la glue dessine l'API du domaine
-  - le code métier vient en dernier / seulement ce que les scénarios demandent
-- Détail de chaque skill dans les 5 slides suivantes avec sa vidéo
-- Fichier des bonnes pratiques
-  - référence partagée par gherkin-writer et gherkin-review
-  - déclaratif / un comportement par scénario / langage métier...
-  - pas figé = à adapter à l'équipe et au contexte
-  - vocabulaire du domaine / conventions maison / niveau de détail
-  - évolue avec l'équipe au fil des rétros et des revues
-  - on change le fichier / les skills suivent sans être réécrits
-- Écriture des skills
-  - j'ai utilisé /writing-for-agents de Matt Pocock
-  - un skill pour écrire des skills
-  - il existe plein d'autres manières d'encadrer la création de ses skills
-  - writing-skills de Superpowers = équivalent / approche TDD
-    - scénario de test / l'agent échoue sans le skill / on écrit le skill / on vérifie
-  - skill-creator d'Anthropic = crée un skill et le mesure avec des évals
-  - l'important = des étapes claires / une condition de fin / un humain qui relit
--->
-
----
-
-# /gherkin-writer
-
-<div class="absolute top-14 right-14 text-xl">User story → feature Cucumber</div>
-
-<DemoVideo name="demo-gherkin-writer" />
-
-<!--
-- Premier skill = gherkin-writer
-- Rôle = user story → feature Cucumber
-- Ce que fait le skill
-  - 4 étapes / chacune avec une condition de fin
-  - règle ambiguë ou limite sans exemple = question avant d'écrire
-  - les règles métier viennent du trio
-  - rédaction selon les bonnes pratiques vues en théorie
-  - rendu = table règle → scénario + steps sans step definition
-- Étape 1 user story et gherkin-writer
-  - `git switch demo/1-gherkin-writer`
-  - ni feature / ni step definition / ni code métier
-  - ouvrir `demo/user-story.md`
-  - règle = seuil 10 000 € par jour et par client
-  - cumul = déjà viré + nouveau virement
-  - égal au seuil = passe sans validation
-  - tableau = exemples issus de la discussion du trio
-  - lancer `/gherkin-writer`
-  - montrer la feature créée dans `src/test/resources/features/`
-  - table règle → scénario
-  - steps sans step definition listés
-  - message = l'IA rédige / le métier relit
--->
-
----
-
-# /gherkin-review
-
-<div class="absolute top-14 right-14 text-xl">Feature → écarts et réécriture</div>
-
-<DemoVideo name="demo-gherkin-review" />
-
-<!--
-- Deuxième skill = gherkin-review
-- Rôle = relit une feature selon les bonnes pratiques et propose une réécriture
-- Même fichier de bonnes pratiques que gherkin-writer
-- Étape 2 gherkin-review
-  - `git switch demo/2-gherkin-review`
-  - feature écrite à l'étape 1
-  - lancer `/gherkin-review`
-  - grille règle × scénario
-  - montrer les écarts éventuels règle par règle
-  - réécriture proposée / question si une info métier manque
-  - le fichier change seulement après accord
-  - message = le scénario est validé avant toute ligne de code
--->
-
----
-
-# /step-glue
-
-<div class="absolute top-14 right-14 text-xl">Steps undefined → step definitions Java</div>
-
-<DemoVideo name="demo-step-glue" />
-
-<!--
-- Troisième skill = step-glue
-- Rôle = écrit les step definitions Java des steps sans glue
-- Étape 3 step-glue
-  - `git switch demo/3-step-glue`
-  - feature relue / aucune step definition / aucun code métier
-  - lancer `/step-glue`
-  - Cucumber liste les steps undefined
-  - montrer `TransferSteps.java` / `TransferContext.java` / `ParameterTypes.java`
-  - steps minces = un appel au domaine ou une assertion
-  - le domaine n'existe pas = la glue appelle l'API que le scénario raconte
-  - fin = ça ne compile pas / seuls les symboles du domaine manquent
-  - liste des symboles manquants = entrée de domain-code
-  - message = le test dessine le code avant qu'il existe
--->
-
----
-
-# /domain-code
-
-<div class="absolute top-14 right-14 text-xl">Scénarios rouges → TDD → code métier vert</div>
-
-<DemoVideo name="demo-domain-code" />
-
-<!--
-- Quatrième skill = domain-code
-- Rôle = écrit le code métier à partir des scénarios et de la glue / en TDD
-- Ce que fait le skill
-  - part du rouge = erreurs de compilation + scénarios en échec
-  - relit la user story pour relier chaque règle à ses scénarios
-  - s'appuie sur /tdd de Matt Pocock
-    - les scénarios sont les tests rouges / pas de test unitaire en doublon
-  - fait compiler / puis un scénario à la fois
-    - me demande quel scénario faire passer
-    - le montre rouge pour la bonne raison
-    - code minimal / vert
-    - je valide le code avant le scénario suivant
-  - cas non couvert = scénario proposé / ajouté seulement si j'accepte
-  - seulement ce que les scénarios demandent / noms du vocabulaire métier
-  - ne touche ni aux features ni aux steps = c'est la spec
-  - rendu = table règle → scénarios → fichier et ligne
-- Étape 4 domain-code
-  - `git switch demo/4-domain-code`
-  - lancer `/domain-code`
-  - choisir le scénario à faire passer à chaque tour
-  - le voir rouge / puis vert / valider le code ajouté
-  - montrer `Customer` / `Transfer` / `TransferStatus` créés
-  - build vert / 3 scénarios passent
-  - table règle → ligne = on sait où vit chaque règle
-  - message = les scénarios pilotent le TDD / le code existe parce qu'un scénario le demande
--->
-
----
-
-# /bdd-report
-
-<div class="absolute top-14 right-14 text-xl">Tests → rapport en langage métier</div>
-
-<DemoVideo name="demo-bdd-report" />
-
-<!--
-- Cinquième skill = bdd-report
-- Rôle = lance les tests / rapport HTML / échecs résumés en langage métier
-- Étape 5 bdd-report
-  - `git switch demo/5-bdd-report`
-  - régression introduite à la main
-  - dans `Customer.issueTransfer` commenter la règle du cumul journalier
-  - seul le nouveau montant comparé au seuil
-  - lancer `/bdd-report`
-  - script = tests + rapport HTML + résultats JSON
-  - bilan = 2 verts / 1 rouge
-  - règle cassée en phrase métier
-  - ligne 9 000 € puis 9 000 €
-  - attendu pending approval / obtenu executed
-  - cause pointée dans `Customer.issueTransfer`
-  - ouvrir `target/cucumber-report.html` dans le navigateur
-  - scénario rouge déplié
-  - message = l'IA diagnostique / l'humain tranche
-  - remettre la règle / `.\mvnw.cmd test` = vert
-  - message = l'histoire du début détectée avant la prod
-- Après la démo
-  - `git switch main`
--->
-
----
-
-# Bilan de la démo
-
-<div class="recap">
-
-| Skill | Ce que l'IA a produit | Ce que j'ai vérifié |
-| --- | --- | --- |
-| `gherkin-writer` | la feature depuis la story | le seuil de 10 000 € et le cas pile égal |
-| `gherkin-review` | une liste d'écarts et une réécriture | chaque changement, accepté ou refusé |
-| `step-glue` | `TransferSteps`, `TransferContext`, `ParameterTypes` | aucune logique métier dans les steps |
-| `domain-code` | `Customer`, `Transfer`, `TransferStatus`, scénario par scénario | chaque ajout, rien de plus que ce que demandent les scénarios |
-| `bdd-report` | le rapport et la règle cassée en clair | la cause : code, scénario ou environnement |
-
-</div>
-
-<style>
-.recap {
-  @apply mt-8 text-sm;
-}
-.recap code {
-  color: var(--navy);
-}
-</style>
-
-<!--
-- Bilan de la démo
-- Une ligne par skill / ce que l'IA a produit / ce que j'ai vérifié moi
-- gherkin-writer
-  - feature complète à partir de la story et des exemples du trio
-  - relue par le métier avant toute automatisation
-  - une règle ambiguë revient en question / l'IA n'invente pas la règle
-- gherkin-review
-  - écarts aux bonnes pratiques / réécriture proposée
-  - rien ne change sans accord
-- step-glue
-  - step definitions / appels vers un domaine qui n'existe pas encore
-  - je vérifie que les steps restent minces / que l'API a du sens métier
-- domain-code
-  - je choisis chaque scénario / je valide le code avant le suivant
-  - je vérifie qu'il ne fait que ce que les scénarios demandent
-- bdd-report
-  - rapport / règle cassée en phrase métier / cause probable
-  - je décide si c'est le code / le scénario / l'environnement
-  - c'est moi qui corrige
-- L'IA fait gagner du temps sur le répétitif
-- La responsabilité reste à l'équipe
--->
 
 ---
 
@@ -1473,25 +963,6 @@ Skills écrits avec <code>/writing-for-agents</code> de Matt Pocock, une méthod
   @apply mb-4;
 }
 </style>
-
-<!--
-- Retour au message du début = une stratégie, pas un outil
-- Le trio d'abord
-  - l'histoire du début = 5 min de discussion auraient suffi
-  - cumul et pas virement
-  - aucune IA ne remplace cette conversation
-- Les scénarios avant le code
-  - relus par le métier
-  - c'est la spec
-- À chaque build
-  - scénarios qui évoluent avec le code
-  - sinon tests de décoration
-- L'IA
-  - rédaction / revue / glue / code / rapport
-  - chaque résultat relu par l'équipe
-- Gherkin / Cucumber / Citrus / IA = outils
-- Le BDD = engagement d'équipe
--->
 
 ---
 layout: cover
@@ -1528,22 +999,3 @@ class: text-left
 <div><a href="https://mcpmarket.com/">mcpmarket.com</a></div>
 </div>
 </div>
-
-<!--
-- Merci
-- Questions
-- Dépôts
-  - GitLab ITS4U
-  - bdd-slides = la présentation / Slidev / notes de présentation
-  - cucumber = projet Maven de la démo / skills de démo / branches par étape
-- Sources BDD
-  - Dan North = l'article qui a lancé le BDD
-  - documentation Cucumber = BDD et référence Gherkin
-  - alexsoyes = article en français pour démarrer
-- Sources IA
-  - Agent Skills = la doc officielle / format SKILL.md
-  - agentskills.io = le standard ouvert
-  - mattpocock/skills = writing-for-agents et tdd utilisés pour la démo
-  - obra/superpowers = writing-skills / approche TDD
-  - mcpmarket.com = catalogue de serveurs MCP et de skills
--->

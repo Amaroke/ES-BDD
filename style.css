@@ -72,5 +72,22 @@
 .gk-legend > .gk-on {
   background: var(--accent-soft);
   color: var(--navy);
-  font-weight: 600;
+}
+
+.logo {
+  height: 2.25rem;
+  width: auto;
+}
+
+.slide-logos {
+  position: absolute;
+  top: 2.5rem;
+  right: 3.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.slide-logos .logo {
+  height: 3rem;
 }

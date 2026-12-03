@@ -9,8 +9,7 @@
   },
   "devDependencies": {
     "@slidev/cli": "^53.2.0",
-    "@slidev/theme-seriph": "^0.25.0",
-    "sirv": "^3.0.2"
+    "@slidev/theme-seriph": "^0.25.0"
   },
   "overrides": {
     "dompurify": "^3.4.17"
