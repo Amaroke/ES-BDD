@@ -558,7 +558,7 @@ When il émet 3 virements de 9 000 € vers le compte "Épargne"
 <div class="grid grid-cols-[3fr_2fr] gap-6 mt-4 items-center">
 
 ```java {all|1-2|1-2|4-7|all}{at:1}
-@When("il émet {count} virements de {amount} vers le compte {account}")
+@When("il émet {int} virements de {amount} vers le compte {string}")
 public void issueTransfers(int count, BigDecimal amount, String account) {}
 
 @ParameterType("(\\d{1,3}(?: \\d{3})*) €")
@@ -568,8 +568,8 @@ public BigDecimal amount(String value) {
 ```
 
 <div class="gk-legend">
-  <div :class="{ 'gk-on': $clicks === 1 }"><code>{count}</code> 3 → <code>int</code></div>
-  <div :class="{ 'gk-on': $clicks === 2 }"><code>{account}</code> "Épargne" → <code>String</code></div>
+  <div :class="{ 'gk-on': $clicks === 1 }"><code>{int}</code> 3 → <code>int</code></div>
+  <div :class="{ 'gk-on': $clicks === 2 }"><code>{string}</code> "Épargne" → <code>String</code></div>
   <div :class="{ 'gk-on': $clicks === 3 }"><code>{amount}</code> 9 000 € → <code>BigDecimal</code></div>
 </div>
 
