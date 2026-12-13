@@ -978,9 +978,9 @@ class: text-left
 
 <div class="text-sm mt-10 space-y-1">
 <div class="font-bold uppercase tracking-widest text-xs opacity-60 mb-2">Dépôts</div>
-<div><a href="https://gitlab.its4u-group.com:8443/techlead/presentations/bdd-slides">Présentation, techlead/presentations/bdd-slides</a></div>
-<div><a href="https://gitlab.its4u-group.com:8443/techlead/demo/cucumber">Démo, techlead/demo/cucumber</a></div>
-<div class="text-xs opacity-60 mt-1">gitlab.its4u-group.com</div>
+<div><a href="https://github.com/Amaroke/ES-BDD">Présentation, Amaroke/ES-BDD</a></div>
+<div><a href="https://github.com/Amaroke/ES-BDD-demo">Démo, Amaroke/ES-BDD-demo</a></div>
+<div class="text-xs opacity-60 mt-1">github.com</div>
 </div>
 
 </div>
